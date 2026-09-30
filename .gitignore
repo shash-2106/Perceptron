@@ -1,0 +1,21 @@
+# Data
+data/
+runs/
+
+# Images and Archives
+*.tar.gz
+*.zip
+*.jpg
+*.png
+*.jpeg
+
+# Environments
+.env
+
+# Model Weights
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

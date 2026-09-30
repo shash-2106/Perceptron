@@ -1,0 +1,9 @@
+# IDD-AW Domain Configuration
+classes:
+  - car
+  - motorcycle
+  - rider
+  - person
+  - bus
+  - truck
+  - auto_rickshaw
