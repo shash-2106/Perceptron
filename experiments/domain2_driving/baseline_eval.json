@@ -1,0 +1,62 @@
+{
+  "weights": "runs/detect/experiments/driving/baseline_run/weights/best.pt",
+  "data_config": "configs/domain2_idd.yaml",
+  "split": "val",
+  "overall": {
+    "precision": 0.7659,
+    "recall": 0.5841,
+    "mAP50": 0.6543,
+    "mAP50_95": 0.4725
+  },
+  "per_class": {
+    "car": {
+      "class_id": 0,
+      "precision": 0.8267,
+      "recall": 0.8439,
+      "mAP50": 0.8861,
+      "mAP50_95": 0.6992
+    },
+    "motorcycle": {
+      "class_id": 1,
+      "precision": 0.7980,
+      "recall": 0.4499,
+      "mAP50": 0.5400,
+      "mAP50_95": 0.2664
+    },
+    "rider": {
+      "class_id": 2,
+      "precision": 0.8006,
+      "recall": 0.3973,
+      "mAP50": 0.4831,
+      "mAP50_95": 0.2689
+    },
+    "person": {
+      "class_id": 3,
+      "precision": 0.7342,
+      "recall": 0.3755,
+      "mAP50": 0.4495,
+      "mAP50_95": 0.2471
+    },
+    "bus": {
+      "class_id": 4,
+      "precision": 0.6615,
+      "recall": 0.7101,
+      "mAP50": 0.7514,
+      "mAP50_95": 0.6578
+    },
+    "truck": {
+      "class_id": 5,
+      "precision": 0.6880,
+      "recall": 0.6050,
+      "mAP50": 0.6834,
+      "mAP50_95": 0.5300
+    },
+    "auto_rickshaw": {
+      "class_id": 6,
+      "precision": 0.8526,
+      "recall": 0.7069,
+      "mAP50": 0.7870,
+      "mAP50_95": 0.6378
+    }
+  }
+}

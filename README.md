@@ -1,83 +1,258 @@
 # Closed-Loop Agentic Perception Stress-Testing
 
-Across Two Domains: Industrial PCB Defects & Autonomous Driving under Adverse Weather
+**Dual Domains**: Industrial PCB Defects (`DeepPCB`) & Autonomous Driving under Adverse Weather (`IDD-AW`)
 
 ---
 
 ## 1. Project Overview & Core Concept
 
-**Closed-Loop Agentic Perception Stress-Testing** is an LLM-orchestrated autonomous testing framework designed to expose and remediate vulnerabilities in visual perception models (YOLO). Rather than relying on passive test suites, an agentic loop actively explores failure modes, generates targeted adversarial and edge-case scenarios, verifies true detector failures via a Vision-Language Model (VLM) judge, logs hard cases into structured storage, and triggers policy-governed retraining cycles to iteratively harden the perception system.
+**Closed-Loop Agentic Perception Stress-Testing** is an LLM-orchestrated autonomous testing framework designed to systematically expose, isolate, and remediate vulnerabilities in visual perception models (YOLO). Rather than relying on passive test suites, an agentic loop actively explores failure modes, generates targeted adversarial edge cases via generative models (NVIDIA Cosmos NIM API & procedural fallbacks), verifies true detector failures using a Vision-Language Model (VLM) judge, catalogs failure modes into a hard-case store, and triggers policy-governed retraining cycles to iteratively harden the perception model.
 
-### Dual-Domain Evaluation
-* **Domain 1: Industrial PCB Surface Defect Detection (`DeepPCB`)**
-  * High-precision defect identification (e.g., `open`, `short`, `mousebite`, `spur`, `copper`, `pin-hole`) on printed circuit boards under varied lighting, scaling, and manufacturing variations.
-* **Domain 2: Unstructured Autonomous Driving under Adverse Weather (`IDD-AW`)**
-  * Object detection (`car`, `motorcycle`, `rider`, `person`, `bus`, `truck`, `auto_rickshaw`) in complex Indian driving environments characterized by adverse weather (dense fog, heavy rain, low-light/night conditions, reflections, glare, and dust).
-
----
-
-## 2. Architectural Layers & Technology Mapping
-
-| Layer | Technology / Framework | Role & Responsibility |
-|---|---|---|
-| **Orchestration & Decision** | **LangChain** + **LangGraph** | Stateful agent graph managing cyclic transitions, failure mode exploration, historical memory, and execution checkpointing. |
-| **Scenario Generation** | **NVIDIA Cosmos** NIMs (build.nvidia.com) & Diffusion/Procedural Fallbacks | Synthesizes photorealistic adverse conditions, domain corruptions, and edge-case imagery based on targeted prompts. |
-| **Perception Layer** | **Ultralytics YOLO (v8 / v11)** | Standard object detection models generating bounding boxes, class predictions, and confidence scores across benchmark domains. |
-| **Verification & Failure Analysis** | **IoU Rules Engine** + **VLM Judge** (GPT-4o / Nemotron-Vision) | Dual-mode validation: rule-based IoU/confidence thresholds cross-referenced with VLM verification to filter hallucinations and isolate true false positives/negatives. |
-| **Hard-Case Store** | Structured Local Storage / Metadata DB | Catalogs hard test samples with metadata: source image, generator prompt, failure taxonomy, predicted vs. ground-truth bounding boxes, confidence scores, and checkpoint ID. |
-| **Retraining Pipeline** | Automated Ultralytics Training Loop | Triggers fine-tuning policies when hard-case quotas are met, followed by standardized mAP@50 and mAP@50:95 benchmark evaluations against fixed validation splits. |
-
----
-
-## 3. Agentic Workflow Loop
-
-```text
-[Agent / LangGraph State] 
-      │ (selects under-tested failure mode from history)
-      ▼
-[Scenario Generator (NVIDIA Cosmos / Fallback)]
-      │ (synthesizes degraded / edge-case image)
-      ▼
-[Perception Model (YOLO Detector)]
-      │ (outputs bounding boxes & confidence scores)
-      ▼
-[Failure Analysis / VLM Judge]
-      │ (verifies true false-positives / false-negatives)
-      ▼
-[Hard-Case Store & Metric Evaluator]
-      │ (logs failure metadata)
-      ▼
-[Controlled Retraining Trigger] ──> [New Model Checkpoint & Evaluation] ──> (Loop Repeats)
+```
+       ┌──────────────────────────────────────────────────────────┐
+       │                LangGraph Orchestrator Loop               │
+       └────────────────────────────┬─────────────────────────────┘
+                                    │ Generates targeted prompt
+                                    ▼
+       ┌──────────────────────────────────────────────────────────┐
+       │   Scenario Generator (NVIDIA Cosmos NIM / Fallbacks)     │
+       │   - Dense fog, heavy rain, night glare, motion blur      │
+       └────────────────────────────┬─────────────────────────────┘
+                                    │ Synthetic / edge-case image
+                                    ▼
+       ┌──────────────────────────────────────────────────────────┐
+       │             Perception Layer (YOLOv8m)                   │
+       │   - Bounding boxes, class predictions, confidences       │
+       └────────────────────────────┬─────────────────────────────┘
+                                    │ Predictions vs Ground Truth
+                                    ▼
+       ┌──────────────────────────────────────────────────────────┐
+       │           VLM Judge & Failure Verification               │
+       │   - Filters false positives & flags authentic misses     │
+       └────────────────────────────┬─────────────────────────────┘
+                                    │ Verified hard failure
+                                    ▼
+       ┌──────────────────────────────────────────────────────────┐
+       │           Hard-Case Store & Metric Evaluator             │
+       │   - Logs failure taxonomy, IoU, class, and metadata      │
+       └────────────────────────────┬─────────────────────────────┘
+                                    │ Retraining threshold reached
+                                    ▼
+       ┌──────────────────────────────────────────────────────────┐
+       │         Controlled Retraining & Benchmark Eval           │
+       │   - Re-evaluates against fixed validation splits         │
+       └──────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 4. Agent Tooling Interface
+## 2. Project Status & Roadmap
 
-The LangGraph closed-loop orchestrator interacts with system components through standard `@tool` interfaces defined in `src/agent/tools.py`:
-
-* `generate_scenario(prompt: str, domain: str) -> str`: Calls NVIDIA Cosmos NIM API (or procedural fallbacks) to generate synthetic edge-case imagery corresponding to the requested prompt.
-* `run_perception(image_path: str, domain: str) -> dict`: Executes inference with the active YOLO checkpoint on the specified image and returns bounding boxes, labels, and confidences.
-* `analyze_failure(image_path: str, detections: list, ground_truth: list) -> dict`: Evaluates predictions using IoU thresholds and prompts the VLM Judge to confirm authentic detection errors vs. annotation artifacts.
-* `save_hard_case(image_path: str, failure_meta: dict) -> bool`: Commits verified hard samples and failure metadata (prompt, IoU, classes, confidence, checkpoint) to the hard-case repository.
-* `get_test_history(domain: str) -> list`: Retrieves previously executed stress-test scenarios and failure statistics to guide exploration of under-tested failure domains.
-* `evaluate_model(checkpoint_path: str, domain: str) -> dict`: Benchmarks a given model checkpoint on canonical test sets, producing mAP, precision, and recall metrics.
-* `start_training(domain: str, hard_cases_dir: str) -> str`: Triggers supervised fine-tuning incorporating collected hard cases and outputs a new model checkpoint path.
+| Phase | Milestone | Status | Key Deliverables |
+|---|---|---|---|
+| **Phase 1** | Project Setup & Architecture | **Completed** | Unified directory layout, configs, requirements, git structure. |
+| **Phase 2** | Baseline Model Training & Shared Evaluation | **Completed** | Standardized preprocessors, YOLOv8m baselines trained on both domains, unified JSON metric logging, evaluation script. |
+| **Phase 3** | NVIDIA Cosmos NIM API Integration & Fallbacks | **In Progress** | Cosmos API client, procedural corruption fallbacks (fog, rain, low-light), prompt engineering based on baseline weak spots. |
+| **Phase 4** | Closed-Loop Agentic Workflow | **Planned** | LangGraph cyclic state machine, tool definitions, automated failure triage. |
+| **Phase 5** | Hard-Case Curation & Retraining Loop | **Planned** | Structured hard-case storage, iterative fine-tuning trigger, regression testing. |
+| **Phase 6** | Shared UI & Demonstration | **Planned** | Interactive Streamlit/React dashboard visualizing before/after stress-testing. |
 
 ---
 
-## 5. Dataset Setup, License & Academic Citation
+## 3. Baseline Benchmark Results (Phase 2)
 
-### Indian Driving Dataset (IDD-AW) License Constraints
-This project utilizes the IDD-AW dataset. The dataset is strictly for non-commercial research use only and cannot be redistributed.
+Both baseline models were trained using **Ultralytics YOLOv8m** for **15 epochs** at image resolution **$640 \times 640$** on fixed validation splits.
 
-* No raw or modified images/datasets can be committed, distributed, or tracked in git (derivative works are restricted to abstract representations such as trained weights, metrics, and configs).
-* All raw images and processed datasets must stay strictly local in `data/` and be ignored.
-* Any presentation/visualization tooling must respect the privacy clause (prohibiting face identification, vehicle identification, or displaying raw faces/license plates).
+### Overall Domain Summary
 
-### Dataset Setup Guide
-1. Register and obtain an access token from the INSAAN portal: [insaan.iiit.ac.in](https://insaan.iiit.ac.in).
-2. Download the dataset into `data/raw/` using `scripts/download_idd_aw.sh`.
+| Domain | Dataset | Task | Train / Val Images | Instances | Precision | Recall | mAP@50 | mAP@50-95 | Baseline Artifact |
+|---|---|---|---|---|---|---|---|---|---|
+| **Domain 1** | DeepPCB | Industrial Defect Detection | 1,000 / 500 | 4,772 | **88.34%** | **83.10%** | **86.49%** | **25.85%** | [`experiments/domain1_pcb/baseline_eval.json`](experiments/domain1_pcb/baseline_eval.json) |
+| **Domain 2** | IDD-AW | Adverse Weather Driving | 3,430 / 475 | 4,149 (val) | **76.59%** | **58.41%** | **65.43%** | **47.25%** | [`experiments/domain2_driving/baseline_eval.json`](experiments/domain2_driving/baseline_eval.json) |
 
-### Citation
-Please cite the IDD paper and portal (insaan.iiit.ac.in) if you use this repository in academic works.
+### Per-Class Performance Breakdown
+
+#### Domain 1: DeepPCB (Industrial Defect Detection)
+* **High Performers**: `copper` (94.05% mAP50), `pin-hole` (92.21% mAP50), `mousebite` (86.26% mAP50)
+* **Challenging**: `open` (81.14% mAP50), `spur` (81.11% mAP50), `short` (84.19% mAP50)
+
+#### Domain 2: IDD-AW (Autonomous Driving under Adverse Weather)
+* **High Performers**: `car` (88.61% mAP50), `auto_rickshaw` (78.70% mAP50), `bus` (75.14% mAP50), `truck` (68.34% mAP50)
+* **Vulnerable Road Users (Stress-Testing Target)**:
+  * `person`: **37.55% Recall** (44.95% mAP50)
+  * `rider`: **39.73% Recall** (48.31% mAP50)
+  * `motorcycle`: **44.99% Recall** (54.00% mAP50)
+
+> [!IMPORTANT]
+> **Key Finding for Phase 3**: Under adverse conditions (dense fog, night glare, water reflections), vulnerable road users (`person`, `rider`, `motorcycle`) suffer severe recall drops (<45%). The generative agent in Phase 3 will specifically synthesize adversarial prompts targeting pedestrians in rain spray and riders obscured by fog.
+
+---
+
+## 4. Team Member Quickstart Guide
+
+### 4.1. Environment Setup
+
+Clone the repository and install dependencies:
+```bash
+git clone <repo-url>
+cd Perceptron
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure environment variables
+cp .env.example .env
+# Open .env and add:
+# NVIDIA_API_KEY=your_key_here
+```
+
+### 4.2. Dataset Preparation
+
+#### Domain 1: DeepPCB
+```bash
+python src/perception/convert_pcb.py
+```
+
+#### Domain 2: IDD-AW (Indian Driving Dataset - Adverse Weather)
+1. Download `iddaw.tar.gz` from the official [INSAAN portal](https://insaan.iiit.ac.in).
+2. Unpack into `data/raw/IDDAW/`:
+   ```bash
+   mkdir -p data/raw/IDDAW
+   tar -xzf iddaw.tar.gz -C data/raw/IDDAW/
+   ```
+3. Run the conversion script to parse polygon JSON annotations into normalized YOLO format:
+   ```bash
+   python src/perception/convert_idd_aw.py \
+       --raw-dir data/raw/IDDAW \
+       --output-dir data/processed/idd_aw
+   ```
+   *Output*: 3,430 training images, 475 validation images, 34,373 bounding boxes across 7 classes (`car`, `motorcycle`, `rider`, `person`, `bus`, `truck`, `auto_rickshaw`) covering 4 weather conditions (`FOG`, `LOWLIGHT`, `RAIN`, `SNOW`).
+
+4. *(Optional)* Create an ultra-compact package for cloud/Colab training:
+   ```bash
+   python scripts/export_yolo_package.py \
+       --input-dir data/processed/idd_aw \
+       --output-zip iddaw_yolo.zip
+   ```
+   *Compression*: Downsamples $2048 \times 1536$ PNGs to native $640 \times 640$ JPEG (quality 85). Compresses the 19 GB dataset down to ~185 MB with **0% degradation** in bounding box coordinate accuracy.
+
+### 4.3. Baseline Model Training
+
+#### Local Training
+```bash
+# Domain 1: Industrial PCB
+python run_baseline.py --domain pcb --epochs 15 --batch 16
+
+# Domain 2: Driving
+python run_baseline.py --domain driving --epochs 15 --batch 16
+```
+
+#### Google Colab GPU Training (Recommended for Domain 2)
+Training YOLOv8m on laptops without dedicated NVIDIA GPUs can lead to thermal throttling. Use [`notebooks/02_domain2_baseline.ipynb`](notebooks/02_domain2_baseline.ipynb) on Google Colab (Tesla T4 GPU):
+- Total training time: ~25 minutes (0.419 hours).
+- Checkpoints saved to `runs/detect/experiments/driving/baseline_run/weights/best.pt`.
+
+#### Live Training Monitor
+Track training progress in real-time in a separate terminal:
+```bash
+python scripts/sync_metrics.py --domain driving --interval 15
+```
+
+### 4.4. Shared Model Evaluation
+
+Run standardized evaluation on any trained checkpoint to output benchmark JSON metrics:
+```bash
+python scripts/run_eval.py \
+    --weights runs/detect/experiments/driving/baseline_run/weights/best.pt \
+    --data configs/domain2_idd.yaml \
+    --output experiments/domain2_driving/baseline_eval.json \
+    --split val
+```
+
+---
+
+## 5. Repository Structure
+
+```text
+Perceptron/
+├── configs/
+│   ├── domain1_pcb.yaml           # DeepPCB dataset configuration (6 classes)
+│   └── domain2_idd.yaml           # IDD-AW dataset configuration (7 classes)
+├── experiments/
+│   ├── domain1_pcb/
+│   │   └── baseline_eval.json     # Verified DeepPCB baseline metrics (mAP: 86.49%)
+│   └── domain2_driving/
+│       ├── baseline_eval.json     # Verified IDD-AW baseline metrics (mAP: 65.43%)
+│       └── baseline_report.md     # Detailed per-class analysis & weather insights
+├── notebooks/
+│   ├── 01_domain1_baseline.ipynb  # DeepPCB pipeline & training workflow
+│   ├── 02_domain2_baseline.ipynb  # IDD-AW pipeline, Colab GPU training & eval
+│   └── 03_cosmos_api_sanity.ipynb # NVIDIA Cosmos NIM API verification & tests
+├── scripts/
+│   ├── download_idd_aw.sh         # Helper script for raw IDD-AW archive
+│   ├── export_yolo_package.py     # 100x dataset compressor (640x640 JPEG exporter)
+│   ├── run_eval.py                # Universal benchmark evaluator (JSON output)
+│   └── sync_metrics.py            # Real-time epoch-by-epoch training monitor
+├── src/
+│   ├── agent/                     # LangGraph closed-loop orchestrator & tools
+│   ├── generation/                # Cosmos NIM API & procedural visual fallbacks
+│   ├── perception/
+│   │   ├── convert_idd_aw.py      # Polygon JSON to normalized YOLO label converter
+│   │   ├── convert_pcb.py         # DeepPCB annotation preprocessor
+│   │   ├── detector.py            # YOLODetector wrapper class
+│   │   └── metrics.py             # Metric computation & unified JSON serialization
+│   └── utils/                     # General utilities and helpers
+├── .env.example                   # Template for environment variables (API keys)
+├── .gitignore                     # Git ignore rules (weights, data, raw archives)
+├── README.md                      # Primary project documentation & team onboarding
+├── requirements.txt               # Python package dependencies
+└── run_baseline.py                # CLI runner for baseline training
+```
+
+---
+
+## 6. Shared Perception Module API
+
+The `src/perception/` package provides reusable classes for all team members:
+
+```python
+from src.perception.detector import YOLODetector
+
+# 1. Initialize detector
+detector = YOLODetector(
+    weights_path="runs/detect/experiments/driving/baseline_run/weights/best.pt",
+    conf_thresh=0.25,
+    iou_thresh=0.45
+)
+
+# 2. Run inference
+detections = detector.predict("path/to/test_image.jpg")
+# Returns list of dicts: [{"class_id": 0, "class_name": "car", "confidence": 0.89, "bbox_xyxy": [x1, y1, x2, y2]}]
+
+# 3. Draw bounding boxes
+annotated_img = detector.visualize("path/to/test_image.jpg", detections)
+```
+
+---
+
+## 7. Dataset License & Academic Compliance
+
+### Indian Driving Dataset (IDD-AW)
+This repository uses the IDD-AW dataset under strict academic non-commercial research terms:
+* **No Image Redistribution**: Raw or modified dataset images must never be committed to git or hosted publicly. All datasets reside strictly in local `data/` (ignored by `.gitignore`).
+* **Privacy Protections**: Visualizations must strictly avoid public identification of faces, vehicle license plates, or individual identities.
+* **Citation**: If referencing IDD-AW in publications, cite the original IDD and IDD-AW publications via [insaan.iiit.ac.in](https://insaan.iiit.ac.in).
+
+---
+
+## 8. Git Commit Guidelines
+
+When committing to this repository:
+1. **Never commit binary weights**: `*.pt`, `*.onnx`, and `*.engine` are excluded via `.gitignore`. Store checkpoints locally in `runs/`.
+2. **Never commit raw data**: Ensure `data/` and all archives (`*.zip`, `*.tar.gz`) remain untracked.
+3. **Commit evaluation metrics**: Always record benchmark runs using `scripts/run_eval.py` into `experiments/{domain}/baseline_eval.json`.
+4. **Secrets protection**: Never commit `.env` or credentials. Use `.env.example` as a template.

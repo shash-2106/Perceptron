@@ -1,9 +1,13 @@
-# IDD-AW Domain Configuration
-classes:
-  - car
-  - motorcycle
-  - rider
-  - person
-  - bus
-  - truck
-  - auto_rickshaw
+# IDD-AW (Autonomous Driving under Adverse Weather) Configuration
+path: data/processed/idd_aw
+train: images/train
+val: images/val
+
+names:
+  0: car
+  1: motorcycle
+  2: rider
+  3: person
+  4: bus
+  5: truck
+  6: auto_rickshaw

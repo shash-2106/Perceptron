@@ -1,6 +1,11 @@
-# Data
+# Data and Runs
 data/
 runs/
+
+# Operating System & IDE
+.DS_Store
+.idea/
+.vscode/
 
 # Images and Archives
 *.tar.gz
@@ -9,13 +14,20 @@ runs/
 *.png
 *.jpeg
 
-# Environments
+# Environments and Secrets
 .env
+.env.local
 
 # Model Weights
 *.pt
+*.onnx
+*.engine
 
 # Python
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Local documents and symlinks
+*.pdf
+experiments/**/baseline_run
