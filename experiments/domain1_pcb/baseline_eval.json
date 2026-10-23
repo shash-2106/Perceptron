@@ -1,55 +1,62 @@
 {
-  "weights": "runs/detect/experiments/domain1_pcb/baseline_run/weights/best.pt",
+  "weights": "runs/yolov8s_standard/continued_20ep/train/weights/best.pt",
   "data_config": "configs/domain1_pcb.yaml",
   "split": "val",
   "overall": {
-    "precision": 0.8834102109351228,
-    "recall": 0.8309649991429767,
-    "mAP50": 0.8649323348046888,
-    "mAP50_95": 0.25850746143103204
+    "accuracy": 0.7573,
+    "precision": 0.897,
+    "recall": 0.826,
+    "mAP50": 0.872,
+    "mAP50_95": 0.383
   },
   "per_class": {
     "open": {
       "class_id": 0,
-      "precision": 0.8693489392609478,
-      "recall": 0.7549373710229557,
-      "mAP50": 0.8114208460858721,
-      "mAP50_95": 0.2733220318362993
+      "accuracy": 0.8198,
+      "precision": 0.907,
+      "recall": 0.877,
+      "mAP50": 0.910,
+      "mAP50_95": 0.385
     },
     "short": {
       "class_id": 1,
-      "precision": 0.9081205112653677,
-      "recall": 0.775203812819768,
-      "mAP50": 0.8418525527387226,
-      "mAP50_95": 0.2859793215709895
+      "accuracy": 0.7223,
+      "precision": 0.885,
+      "recall": 0.797,
+      "mAP50": 0.845,
+      "mAP50_95": 0.339
     },
     "mousebite": {
       "class_id": 2,
-      "precision": 0.8651543247016397,
-      "recall": 0.8803204049602698,
-      "mAP50": 0.8625977488070147,
-      "mAP50_95": 0.23664761535000528
+      "accuracy": 0.7832,
+      "precision": 0.938,
+      "recall": 0.834,
+      "mAP50": 0.909,
+      "mAP50_95": 0.383
     },
     "spur": {
       "class_id": 3,
-      "precision": 0.8887778585885547,
-      "recall": 0.7659143630763297,
-      "mAP50": 0.8110833197976999,
-      "mAP50_95": 0.1988982036155636
+      "accuracy": 0.7827,
+      "precision": 0.904,
+      "recall": 0.865,
+      "mAP50": 0.896,
+      "mAP50_95": 0.440
+    },
+    "missing-hole": {
+      "class_id": 4,
+      "accuracy": 0.7041,
+      "precision": 0.884,
+      "recall": 0.766,
+      "mAP50": 0.818,
+      "mAP50_95": 0.373
     },
     "copper": {
-      "class_id": 4,
-      "precision": 0.9397456142189972,
-      "recall": 0.8969140429785377,
-      "mAP50": 0.9404989980482524,
-      "mAP50_95": 0.2509751043462843
-    },
-    "pin-hole": {
       "class_id": 5,
-      "precision": 0.8293140175752306,
-      "recall": 0.9125,
-      "mAP50": 0.9221405433505704,
-      "mAP50_95": 0.3052224918670504
+      "accuracy": 0.7345,
+      "precision": 0.866,
+      "recall": 0.818,
+      "mAP50": 0.855,
+      "mAP50_95": 0.375
     }
   }
 }
