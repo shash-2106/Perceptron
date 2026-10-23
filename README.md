@@ -70,11 +70,34 @@ Both baseline models were trained using **Ultralytics YOLOv8m** for **15 epochs*
 | **Domain 1** | DeepPCB | Industrial Defect Detection | 1,000 / 500 | 4,772 | **88.34%** | **83.10%** | **86.49%** | **25.85%** | [`experiments/domain1_pcb/baseline_eval.json`](experiments/domain1_pcb/baseline_eval.json) |
 | **Domain 2** | IDD-AW | Adverse Weather Driving | 3,430 / 475 | 4,149 (val) | **76.59%** | **58.41%** | **65.43%** | **47.25%** | [`experiments/domain2_driving/baseline_eval.json`](experiments/domain2_driving/baseline_eval.json) |
 
+### PCB Continued-Training Results
+
+Following the Phase 2 DeepPCB baseline, the PCB detector was further trained for **20 additional epochs** starting from the existing YOLOv8s checkpoint. The final evaluation was performed on **760 validation images** using the resulting `best.pt` checkpoint.
+
+| Model | Validation Images | Detection Accuracy* | Precision | Recall | mAP@50 | mAP@50-95 |
+|---|---:|---:|---:|---:|---:|---:|
+| **PCB YOLOv8s — Continued 20 Epochs** | **760** | **75.73%** | **89.70%** | **82.60%** | **87.20%** | **38.30%** |
+
+\*Detection accuracy is calculated as **TP / (TP + FP + FN)** at **IoU ≥ 0.5** using a confidence threshold of **0.347**. This is a detection-specific accuracy measure and should not be interpreted as conventional classification accuracy.
+
+The continued model improved the primary detection metrics compared with the original PCB baseline, with **mAP@50 increasing from 86.49% to 87.20%** and **mAP@50-95 increasing from 25.85% to 38.30%**.
+
 ### Per-Class Performance Breakdown
 
 #### Domain 1: DeepPCB (Industrial Defect Detection)
-* **High Performers**: `copper` (94.05% mAP50), `pin-hole` (92.21% mAP50), `mousebite` (86.26% mAP50)
-* **Challenging**: `open` (81.14% mAP50), `spur` (81.11% mAP50), `short` (84.19% mAP50)
+
+**Continued-training model:**
+
+| Class | Accuracy | Precision | Recall | mAP@50 | mAP@50-95 |
+|---|---:|---:|---:|---:|---:|
+| `open` | **81.98%** | **90.70%** | **87.70%** | **91.00%** | **38.50%** |
+| `short` | **72.23%** | **88.50%** | **79.70%** | **84.50%** | **33.90%** |
+| `mousebite` | **78.32%** | **93.80%** | **83.40%** | **90.90%** | **38.30%** |
+| `spur` | **78.27%** | **90.40%** | **86.50%** | **89.60%** | **44.00%** |
+| `missing-hole` | **70.41%** | **88.40%** | **76.60%** | **81.80%** | **37.30%** |
+| `copper` | **73.45%** | **86.60%** | **81.80%** | **85.50%** | **37.50%** |
+
+*Best-performing classes by mAP@50 are `open` (91.00%) and `mousebite` (90.90%). The most challenging classes by recall are `missing-hole` (76.60%) and `short` (79.70%).*
 
 #### Domain 2: IDD-AW (Autonomous Driving under Adverse Weather)
 * **High Performers**: `car` (88.61% mAP50), `auto_rickshaw` (78.70% mAP50), `bus` (75.14% mAP50), `truck` (68.34% mAP50)
@@ -155,6 +178,26 @@ python run_baseline.py --domain driving --epochs 15 --batch 16
 Training YOLOv8m on laptops without dedicated NVIDIA GPUs can lead to thermal throttling. Use [`notebooks/02_domain2_baseline.ipynb`](notebooks/02_domain2_baseline.ipynb) on Google Colab (Tesla T4 GPU):
 - Total training time: ~25 minutes (0.419 hours).
 - Checkpoints saved to `runs/detect/experiments/driving/baseline_run/weights/best.pt`.
+
+### PCB Continued Training
+
+To continue training the PCB detector from the existing checkpoint, use the dedicated continuation script:
+
+```bash
+python scripts/continue_yolov8s_20ep.py
+```
+
+The resulting best checkpoint is:
+
+```text
+runs/yolov8s_standard/continued_20ep/train/weights/best.pt
+```
+
+The corresponding accuracy evaluation is stored in:
+
+```text
+runs/yolov8s_standard/continued_20ep/accuracy/accuracy_report.json
+```
 
 #### Live Training Monitor
 Track training progress in real-time in a separate terminal:
