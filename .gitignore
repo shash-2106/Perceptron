@@ -27,7 +27,9 @@ runs/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-
+iddaw_yolov8_baseline/
 # Local documents and symlinks
 *.pdf
 experiments/**/baseline_run
+.venv/
+artifacts/

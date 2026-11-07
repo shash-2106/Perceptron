@@ -1,0 +1,17 @@
+campaign:
+  campaign_id: driving_adverse_weather_001
+  domain: driving
+  objective: >-
+    Improve robustness under adverse conditions, focusing on missed vulnerable
+    road users such as pedestrians, riders and motorcyclists.
+  max_iterations: 10
+  allow_retraining: false
+
+models:
+  driving_weights: experiments/domain2_driving/best.pt
+  pcb_weights: experiments/domain1_pcb/best.pt
+
+storage:
+  scenario_root: artifacts/scenarios
+  database_path: database/experiments.db
+  checkpoint_path: database/langgraph_checkpoints.sqlite
