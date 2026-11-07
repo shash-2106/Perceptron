@@ -16,3 +16,4 @@ python-dotenv>=1,<2
 
 # Testing
 pytest>=8,<10
+Pillow

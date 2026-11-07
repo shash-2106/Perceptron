@@ -1,0 +1,44 @@
+{
+  "image_id": "groq_smoke_test_fn",
+  "image_path": "C:\\Users\\SHRADD~1\\AppData\\Local\\Temp\\tmp4wdwvdra\\synthetic_case.png",
+  "status": "verified_failure",
+  "failure_types": [
+    "missed_detection"
+  ],
+  "failure_counts": {
+    "missed_detection": 1
+  },
+  "matches": [],
+  "failures": [
+    {
+      "error_type": "missed_detection",
+      "prediction_indices": [],
+      "ground_truth_indices": [
+        0
+      ],
+      "iou": null,
+      "details": "No prediction matched this ground-truth object."
+    }
+  ],
+  "matching_config": {
+    "iou_threshold": 0.5,
+    "localization_iou_threshold": 0.1,
+    "duplicate_iou_threshold": 0.5
+  },
+  "requires_human_review": false,
+  "vlm_adjudication": {
+    "status": "verified_failure",
+    "requires_human_review": false,
+    "decisions": [
+      {
+        "failure_index": 0,
+        "decision": "confirmed",
+        "reason": "The ground truth box [180, 120, 360, 340] corresponds to the red square visible in the upper-left quadrant of the image. Since the predictions list is empty, this object was indeed missed."
+      }
+    ],
+    "annotation_issue": false,
+    "reasoning": "The image clearly contains a red square at the location specified by the ground truth annotation. The model failed to detect this object, resulting in a confirmed missed detection.",
+    "model": "qwen/qwen3.8-27b",
+    "provider": "groq"
+  }
+}
