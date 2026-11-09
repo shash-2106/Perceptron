@@ -1,6 +1,7 @@
 """Unified Cosmos-first / OpenCV-fallback scenario generation interface."""
 from __future__ import annotations
 
+import os
 import random
 import uuid
 from pathlib import Path
@@ -188,4 +189,3 @@ def generate_scenario(
 
     temp_path.unlink(missing_ok=True)
     return record
-

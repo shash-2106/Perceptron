@@ -11,6 +11,13 @@ from src.generation.manual_ingestion import ManualCosmosIngestor
 from src.generation.manager import UnifiedScenarioManager
 from src.generation.fallbacks import ProceduralFallback
 from src.generation.qwen_editor import QwenImageEditor
+from src.generation.core_generator import (
+    CampaignConfig,
+    CoreGenerator,
+    GeneratedSample,
+    GenerationFailure,
+    IterationResult,
+)
 
 __all__ = [
     "BaseScenarioGenerator",
@@ -20,6 +27,10 @@ __all__ = [
     "ManualCosmosIngestor",
     "UnifiedScenarioManager",
     "ProceduralFallback",
-    "QwenImageEditor"
+    "QwenImageEditor",
+    "CampaignConfig",
+    "CoreGenerator",
+    "GeneratedSample",
+    "GenerationFailure",
+    "IterationResult",
 ]
-
