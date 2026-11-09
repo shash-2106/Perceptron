@@ -20,6 +20,10 @@ DOMAIN_CONFIGS = {
 }
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
+def _project_root() -> Path:
+    """Return the repository root, independent of the current working directory."""
+    return Path(__file__).resolve().parents[2]
+
 
 class ScenarioGenerationError(RuntimeError):
     pass
@@ -34,29 +38,56 @@ def _normalise_domain(domain: str) -> str:
     raise ValueError("domain must be 'driving' or 'pcb'")
 
 
-def _find_source_image(domain: str, source_image_path: str | Path | None, seed: int | None) -> Path:
+
+def _find_source_image(
+    domain: str,
+    source_image_path: str | Path | None,
+    seed: int | None,
+) -> Path:
     if source_image_path:
-        path = Path(source_image_path)
+        path = Path(source_image_path).expanduser().resolve()
         if not path.is_file():
             raise FileNotFoundError(path)
         return path
 
+    project_root = _project_root()
     config_path = DOMAIN_CONFIGS[domain]
-    # YOLO data YAML's path is relative to the project root in this repository.
+
+    if not config_path.is_absolute():
+        config_path = project_root / config_path
+
     import yaml
+
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+
     dataset_root = Path(config["path"])
     if not dataset_root.is_absolute():
-        dataset_root = (Path.cwd() / dataset_root).resolve()
+        dataset_root = project_root / dataset_root
+
     train_split = Path(config["train"])
-    image_root = train_split if train_split.is_absolute() else dataset_root / train_split
-    candidates = [p for p in image_root.rglob("*") if p.suffix.lower() in IMAGE_SUFFIXES] if image_root.exists() else []
+    image_root = (
+        train_split
+        if train_split.is_absolute()
+        else dataset_root / train_split
+    )
+
+    candidates = (
+        [
+            path
+            for path in image_root.rglob("*")
+            if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+        ]
+        if image_root.is_dir()
+        else []
+    )
+
     if not candidates:
         raise ScenarioGenerationError(
-            f"No source images found in {image_root}. Provide source_image_path or configure the dataset."
+            f"No source images found in {image_root}. "
+            "Provide source_image_path or configure the dataset."
         )
-    rng = random.Random(seed)
-    return rng.choice(candidates)
+
+    return random.Random(seed).choice(candidates).resolve()
 
 
 def _find_yolo_annotation(image_path: Path) -> Path | None:
@@ -130,20 +161,30 @@ def generate_scenario(
     if image is None or image.size == 0:
         raise ScenarioGenerationError(f"Generated scenario image is invalid: {temp_path}")
 
-    record = repo.save(temp_path, {
-        "scenario_id": scenario_id,
-        "domain": domain_key,
-        "generation_method": generation_method,
-        "prompt": positive_prompt,
-        "user_prompt": prompt,
-        "environmental_condition": effect or prompt,
-        "source_image_path": str(source_path) if source_path else None,
-        "annotation_status": annotation_status,
-        "ground_truth_annotation_path": str(source_annotation) if source_annotation else None,
-        "seed": seed,
-        "generation_metadata": generation_metadata,
-        "image_width": int(image.shape[1]),
-        "image_height": int(image.shape[0]),
-    })
+    
+    record = repo.save(
+        temp_path,
+        {
+            "scenario_id": scenario_id,
+            "domain": domain_key,
+            "generation_method": generation_method,
+            "prompt": positive_prompt,
+            "user_prompt": prompt,
+            "environmental_condition": effect or prompt,
+            "source_image_path": str(source_path) if source_path else None,
+            "annotation_status": annotation_status,
+
+            # Inherited annotations are candidates, not verified ground truth.
+            "ground_truth_annotation_path": None,
+
+            "seed": seed,
+            "generation_metadata": generation_metadata,
+            "image_width": int(image.shape[1]),
+            "image_height": int(image.shape[0]),
+        },
+        annotation_path=source_annotation,
+    )
+
     temp_path.unlink(missing_ok=True)
     return record
+
