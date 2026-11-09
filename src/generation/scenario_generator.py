@@ -108,7 +108,7 @@ def generate_scenario(
     *,
     source_image_path: str | Path | None = None,
     transformation: str | None = None,
-    prefer_cosmos: bool = True,
+    prefer_cosmos: bool = False,
     seed: int | None = None,
     repository: ScenarioRepository | None = None,
     cosmos_client: CosmosClient | None = None,
@@ -131,7 +131,8 @@ def generate_scenario(
     source_path: Path | None = None
     effect: str | None = None
 
-    if prefer_cosmos and client.configured:
+    cosmos_enabled = os.getenv("COSMOS_ENABLED", "false").lower() in ("true", "1", "yes")
+    if prefer_cosmos and cosmos_enabled and client.configured:
         try:
             generation_metadata = client.generate_image(
                 positive_prompt, temp_path, negative_prompt=negative_prompt, seed=seed

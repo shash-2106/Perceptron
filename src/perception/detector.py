@@ -8,6 +8,32 @@ from typing import List, Dict, Any, Union, Optional
 from PIL import Image
 from ultralytics import YOLO
 
+def get_checkpoint_path(domain: str) -> Path:
+    """
+    Resolves domain-specific trained model checkpoint.
+    Fails explicitly if the trained checkpoint is missing.
+    """
+    d = domain.lower().strip()
+    if d in ("driving", "idd", "idd_aw"):
+        ckpt = Path("best.pt")
+        if not ckpt.exists():
+            raise FileNotFoundError(
+                "Missing trained IDD-AW driving checkpoint: 'best.pt' at repository root. "
+                "Silent substitution with generic pretrained weights is strictly disallowed."
+            )
+        return ckpt
+    elif d in ("pcb", "defect"):
+        ckpt = Path("experiments/domain1_pcb/best.pt")
+        if not ckpt.exists():
+            raise FileNotFoundError(
+                "Missing trained PCB checkpoint: 'experiments/domain1_pcb/best.pt'. "
+                "Silent substitution with generic pretrained weights is strictly disallowed."
+            )
+        return ckpt
+    else:
+        raise ValueError(f"Unknown domain '{domain}'. Expected 'driving' or 'pcb'.")
+
+
 class YOLODetector:
     """
     Standardized inference wrapper for YOLO perception models across domains.

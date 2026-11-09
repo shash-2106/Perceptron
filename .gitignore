@@ -13,6 +13,7 @@ runs/
 *.jpg
 *.png
 *.jpeg
+*.pdf
 
 # Environments and Secrets
 .env
@@ -27,9 +28,38 @@ runs/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-iddaw_yolov8_baseline/
-# Local documents and symlinks
-*.pdf
-experiments/**/baseline_run
 .venv/
+.venv
+
+# Local artifacts and exports
 artifacts/
+colab_export/
+iddaw_yolov8_baseline/
+experiments/**/baseline_run
+
+# Generated Scenarios, Raw Labels & Stress Caches
+outputs/scenarios/
+outputs/manual_ingestion/
+outputs/manual_cosmos/
+outputs/cosmos/
+outputs/test_fixtures/
+outputs/test_run/
+outputs/stress_benchmark/**/labels/
+outputs/stress_benchmark/**/raw_outputs/
+outputs/stress_benchmark/**/baseline/
+outputs/stress_benchmark/**/fog_*/
+outputs/stress_benchmark/**/glare_*/
+outputs/stress_benchmark/**/rain_*/
+outputs/stress_benchmark/**/low_light_*/
+outputs/stress_benchmark/**/occlusion_*/
+outputs/stress_benchmark/**/blur_*/
+outputs/stress_benchmark/**/lighting_variations_*/
+outputs/stress_benchmark/**/reflections_*/
+outputs/stress_benchmark/**/failure_visualizations/
+*.cache
+
+# Temporary API debug dumps
+cosmos_headers.txt
+cosmos_response.json
+cosmos_response.txt
+response.json

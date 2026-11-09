@@ -1,0 +1,52 @@
+{
+  "driving": {
+    "source_image": "data/processed/idd_aw/images/val/FOG_69_00000028.png",
+    "output_image": "outputs/qwen_poc/driving_qwen_fog.png",
+    "original_shape": [
+      1536,
+      2048,
+      3
+    ],
+    "generated_shape": [
+      888,
+      1184,
+      3
+    ],
+    "endpoint": "https://upsampler-qwen-image-edit.hf.space",
+    "space": "Upsampler/qwen-image-edit",
+    "model_base": "Qwen/Qwen-Image-Edit-2511",
+    "lora_adapter": "None",
+    "steps": 4,
+    "seed": 42,
+    "prompt": "Edit this road scene to simulate moderate atmospheric fog. Preserve the original camera viewpoint, road geometry, vehicles, pedestrians, object positions, and image composition. Reduce distant visibility and contrast realistically. Do not add, remove, or relocate any objects.",
+    "latency_seconds": 26.6,
+    "cost_usd": 0.0,
+    "annotation_status": "geometry_perturbed",
+    "notes": "Generative diffusion model outputs non-identity pixel grid. YOLO ground truth bounding boxes must not be evaluated directly without visual inspection / realignment."
+  },
+  "pcb": {
+    "source_image": "data/processed/pcb/images/val/01_PCB__1.jpg",
+    "output_image": "outputs/qwen_poc/pcb_qwen_lighting.png",
+    "original_shape": [
+      640,
+      640,
+      3
+    ],
+    "generated_shape": [
+      1024,
+      1024,
+      3
+    ],
+    "endpoint": "https://upsampler-qwen-image-edit.hf.space",
+    "space": "Upsampler/qwen-image-edit",
+    "model_base": "Qwen/Qwen-Image-Edit-2511",
+    "lora_adapter": "None",
+    "steps": 4,
+    "seed": 42,
+    "prompt": "Apply realistic uneven industrial inspection lighting and mild metallic reflections to this PCB image. Preserve every circuit trace, pad, hole, defect, and its exact position. Do not repair, invent, erase, or move any physical features.",
+    "latency_seconds": 17.98,
+    "cost_usd": 0.0,
+    "annotation_status": "geometry_perturbed",
+    "notes": "Generative diffusion model outputs non-identity pixel grid. Bounding boxes cannot be assumed 100% pixel-aligned."
+  }
+}

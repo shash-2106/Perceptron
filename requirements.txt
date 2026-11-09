@@ -1,11 +1,14 @@
 ultralytics
 opencv-python
+numpy>=1.26.4,<2
 langchain
 langgraph
 pydantic>=2.7,<3
 pyyaml
 requests
 streamlit
+plotly
+pandas
 
 # Agent orchestration and persistent graph execution
 langchain-openai>=0.2,<2

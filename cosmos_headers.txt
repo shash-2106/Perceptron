@@ -1,8 +1,0 @@
-HTTP/1.1 404 Not Found
-Date: Wed, 04 Nov 2026 13:33:48 GMT
-Content-Type: text/plain; charset=utf-8
-Content-Length: 19
-Connection: keep-alive
-Vary: Origin
-X-Content-Type-Options: nosniff
-

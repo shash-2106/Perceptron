@@ -28,7 +28,7 @@ class GenerateScenarioArgs(BaseModel):
     domain: str = Field(description="driving or pcb")
     transformation: str | None = Field(default=None, description="Optional OpenCV transform: fog, rain, low_light, blur, brightness, contrast")
     source_image_path: str | None = None
-    prefer_cosmos: bool = True
+    prefer_cosmos: bool = False
 
 
 class RetrieveScenarioArgs(BaseModel):
@@ -66,7 +66,7 @@ class HistoryArgs(BaseModel):
 
 def build_tools(services: AgentServices) -> dict[str, StructuredTool]:
     def generate_tool(prompt: str, domain: str, transformation: str | None = None,
-                      source_image_path: str | None = None, prefer_cosmos: bool = True) -> dict[str, Any]:
+                      source_image_path: str | None = None, prefer_cosmos: bool = False) -> dict[str, Any]:
         return generate_scenario(
             prompt, domain, transformation=transformation,
             source_image_path=source_image_path, prefer_cosmos=prefer_cosmos,

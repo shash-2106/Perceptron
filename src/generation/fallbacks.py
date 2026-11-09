@@ -12,6 +12,10 @@ from typing import Callable
 import cv2
 import numpy as np
 
+from src.generation.procedural import ProceduralScenarioGenerator
+
+
+
 RNG = np.random.Generator
 Transform = Callable[[np.ndarray, RNG], np.ndarray]
 
@@ -136,3 +140,52 @@ def apply_transformation(
     if not cv2.imwrite(str(destination), transformed):
         raise IOError(f"Failed to write transformed image: {destination}")
     return destination
+"""
+Procedural Corruptions & Degraded Visual Simulation Fallbacks.
+Provides local, zero-cost, deterministic adverse weather and industrial defect corruptions.
+Backward-compatible wrapper around ProceduralScenarioGenerator.
+"""
+
+class ProceduralFallback:
+    """
+    Backward-compatible wrapper for ProceduralScenarioGenerator.
+    Applies standard atmospheric and sensor corruptions to driving / PCB images.
+    """
+
+    def __init__(self):
+        self.generator = ProceduralScenarioGenerator()
+
+    def apply_fog(self, image_path: str, severity: float = 0.5) -> str:
+        """Apply atmospheric light scattering simulation."""
+        res = self.generator.generate(image_path=image_path, condition="fog", domain="driving", severity=severity)
+        return res["output_image"]
+
+    def apply_rain(self, image_path: str, severity: float = 0.5) -> str:
+        """Apply rain streak and water droplet simulation."""
+        res = self.generator.generate(image_path=image_path, condition="rain", domain="driving", severity=severity)
+        return res["output_image"]
+
+    def apply_lowlight(self, image_path: str, severity: float = 0.5) -> str:
+        """Apply non-linear low-illumination attenuation."""
+        res = self.generator.generate(image_path=image_path, condition="low light", domain="driving", severity=severity)
+        return res["output_image"]
+
+    def apply_pcb_lighting(self, image_path: str, severity: float = 0.5) -> str:
+        """Apply non-uniform inspection lighting variation."""
+        res = self.generator.generate(image_path=image_path, condition="lighting variations", domain="pcb", severity=severity)
+        return res["output_image"]
+
+    def apply_pcb_reflection(self, image_path: str, severity: float = 0.5) -> str:
+        """Apply specular glint and metallic reflection."""
+        res = self.generator.generate(image_path=image_path, condition="reflections", domain="pcb", severity=severity)
+        return res["output_image"]
+
+    def apply_pcb_blur(self, image_path: str, severity: float = 0.5) -> str:
+        """Apply optical defocus blur."""
+        res = self.generator.generate(image_path=image_path, condition="blur", domain="pcb", severity=severity)
+        return res["output_image"]
+
+    def apply_pcb_occlusion(self, image_path: str, severity: float = 0.5) -> str:
+        """Apply particulate contamination."""
+        res = self.generator.generate(image_path=image_path, condition="occlusion", domain="pcb", severity=severity)
+        return res["output_image"]

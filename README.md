@@ -52,10 +52,10 @@
 |---|---|---|---|
 | **Phase 1** | Project Setup & Architecture | **Completed** | Unified directory layout, configs, requirements, git structure. |
 | **Phase 2** | Baseline Model Training & Shared Evaluation | **Completed** | Standardized preprocessors, YOLOv8m baselines trained on both domains, unified JSON metric logging, evaluation script. |
-| **Phase 3** | NVIDIA Cosmos NIM API Integration & Fallbacks | **In Progress** | Cosmos API client, procedural corruption fallbacks (fog, rain, low-light), prompt engineering based on baseline weak spots. |
-| **Phase 4** | Closed-Loop Agentic Workflow | **Planned** | LangGraph cyclic state machine, tool definitions, automated failure triage. |
-| **Phase 5** | Hard-Case Curation & Retraining Loop | **Planned** | Structured hard-case storage, iterative fine-tuning trigger, regression testing. |
-| **Phase 6** | Shared UI & Demonstration | **Planned** | Interactive Streamlit/React dashboard visualizing before/after stress-testing. |
+| **Phase 3** | Zero-Cost Scenario Generation & Stress Benchmarks | **Completed** | 100% free procedural corruption engine (fog, rain, glare, low-light, blur, occlusion), multi-severity stress benchmarks. |
+| **Phase 4** | Closed-Loop Agentic Workflow | **Completed** | LangGraph cyclic state machine (`observe -> decide -> execute`), Groq LLaMA 3.3 controller, tool definitions. |
+| **Phase 5** | Hard-Case Curation & Retraining Pipeline | **Completed** | SQLite `HardCaseStore`, deterministic duplicate-aware splitter, YOLO dataset exporter, integrity & leakage validator. |
+| **Phase 6** | Shared UI & Interactive Dashboard | **Completed** | Dynamic Streamlit dashboard supporting dual objectives (Failure Evaluation vs. Hardening/Retraining). |
 
 ---
 
@@ -181,10 +181,10 @@ Training YOLOv8m on laptops without dedicated NVIDIA GPUs can lead to thermal th
 
 ### PCB Continued Training
 
-To continue training the PCB detector from the existing checkpoint, use the dedicated continuation script:
+To continue training the PCB detector from the existing checkpoint, use the continuation script:
 
 ```bash
-python scripts/continue_yolov8s_20ep.py
+python src/perception/yolov8_20epoch_continuation.py
 ```
 
 The resulting best checkpoint is:
@@ -247,7 +247,9 @@ Perceptron/
 │   │   ├── convert_idd_aw.py      # Polygon JSON to normalized YOLO label converter
 │   │   ├── convert_pcb.py         # DeepPCB annotation preprocessor
 │   │   ├── detector.py            # YOLODetector wrapper class
-│   │   └── metrics.py             # Metric computation & unified JSON serialization
+│   │   ├── metrics.py             # Metric computation & unified JSON serialization
+│   │   ├── train_yolov8_standard.py # PCB standard YOLO training script
+│   │   └── yolov8_20epoch_continuation.py # PCB continuation training script
 │   └── utils/                     # General utilities and helpers
 ├── .env.example                   # Template for environment variables (API keys)
 ├── .gitignore                     # Git ignore rules (weights, data, raw archives)
@@ -282,7 +284,103 @@ annotated_img = detector.visualize("path/to/test_image.jpg", detections)
 
 ---
 
-## 7. Dataset License & Academic Compliance
+## 7. Scenario Generation & Perception Stress-Testing API
+
+The `src/generation/` package provides a unified scenario generation interface supporting:
+- **`UnifiedScenarioManager`**: Auto-routes to active backends with zero-downtime procedural fallback.
+- **`ProceduralScenarioGenerator`**: Deterministic, physics-informed OpenCV perturbations preserving coordinate alignment:
+  - *Driving*: Koschmieder fog scattering, rain streaks/droplets, night glare/halos, low light, and lens occlusion.
+  - *PCB Defect Inspection*: Nonuniform illumination, specular reflections/glints, defocus/vibration blur, and particulate contamination.
+- **`CosmosClient`**: Client for NVIDIA Cosmos inference API / self-hosted NIM.
+- **`ManualCosmosIngestor`**: Ingests manually exported Cosmos web playground assets, extracts evaluation frames, and pairs YOLO labels with safety audit caveats.
+
+```python
+from src.generation import UnifiedScenarioManager
+
+# Initialize manager (auto-routes or specify backend="procedural")
+manager = UnifiedScenarioManager(default_backend="auto")
+
+# Generate perturbed scenario for driving
+res = manager.generate(
+    image_path="data/processed/idd_aw/images/val/LOWLIGHT_149_00000008.png",
+    condition="glare",
+    domain="driving",
+    severity=0.6
+)
+print("Perturbed image ready for YOLO:", res["output_image"])
+```
+
+---
+
+## 8. Zero-Cost & Free Architecture Setup
+
+Perceptron is designed to operate on a **100% free, zero-cost tier** for ongoing research and testing. NVIDIA Cosmos paid/cloud generative endpoints have been disabled (`COSMOS_ENABLED=false`) in favor of deterministic, coordinate-preserving procedural generation and free Groq APIs:
+
+| Component | Provider / Engine | Tier / Pricing | Responsibility |
+|---|---|---|---|
+| **Scenario Generation** | `ProceduralScenarioGenerator` (OpenCV) | **100% Local / Free** | Physics-calibrated weather & defect corruptions (Fog, Rain, Night Glare, Low Light, Defocus Blur). |
+| **Agent Decision Brain** | Groq (`llama-3.3-70b-versatile`) | **Free Tier** | LangGraph dynamic controller selecting next stress actions. |
+| **VLM Perception Judge** | Groq (`llama-3.2-11b-vision-preview`) | **Free Tier** | Verifies true false-positives/negatives vs geometry distortion. |
+| **Perception Inference** | Ultralytics YOLOv8m (`best.pt`) | **100% Local (CPU/MPS)** | Fast, localized object detection. |
+
+### Minimal `.env` Configuration
+Copy `.env.example` to `.env` and configure your free Groq key from [console.groq.com](https://console.groq.com):
+```ini
+# --- Agent LLM Controller (Groq Free Tier) ---
+AGENT_LLM_API_KEY=gsk_your_groq_api_key_here
+AGENT_LLM_BASE_URL=https://api.groq.com/openai/v1
+AGENT_LLM_MODEL=llama-3.3-70b-versatile
+
+# --- VLM Perception Judge (Groq Free Tier) ---
+GROQ_API_KEY=gsk_your_groq_api_key_here
+GROQ_VISION_MODEL=llama-3.2-11b-vision-preview
+
+# --- Generative Endpoints (Disabled to Prevent Costs) ---
+COSMOS_ENABLED=false
+```
+
+---
+
+## 9. Interactive Streamlit Dashboard (`src/dashboard/app.py`)
+
+Launch the web app locally:
+```bash
+streamlit run src/dashboard/app.py
+```
+
+The dashboard provides dynamic, objective-driven views via the sidebar **"Testing Objective"** dropdown:
+
+### Objective A: "Evaluate perception failures"
+* **Adverse Stress Benchmark Summary**: Surfaces comprehensive quantitative degradation metrics from `outputs/stress_benchmark/driving/stress_benchmark_summary.csv`.
+  * Baseline clean mAP50 vs. severe weather slices (e.g. Night Glare dropping mAP by **-28.8%**; Low Light dropping mAP by **-28.6%**).
+  * Interactive delta bar charts showing loss across fog, rain, glare, low light, and occlusion.
+* **Perception Lab (Adverse Injection)**:
+  * Select any validation image.
+  * Inject adverse conditions on-the-fly (`fog`, `rain`, `glare`, `low light`, `occlusion`) with calibrated severity (`0.1 - 1.0`).
+  * Renders a 3-column live comparison: **Clean Source** vs. **Stress-Injected Image** vs. **YOLO Detections**, comparing detected objects against ground truth.
+
+### Objective B: "Improve robustness under adverse conditions"
+* **Hard-Case Storage Overview**: Tracks cataloged edge cases (**26 verified failures in IDD-AW**), storage in SQLite (`dataset/hard_cases.db`), and deterministic train/val splitting.
+* **Discovered Failure Gallery**: Inspects authentic detector failures discovered during benchmark sweeps (`outputs/stress_benchmark/driving/failure_visualizations/`).
+* **Dataset Export & Retraining Policy**:
+  * One-click dataset export for model fine-tuning (`dataset/curated_export/`).
+  * Enforces the human-in-the-loop approval gate and clean-split regression verification.
+
+---
+
+## 10. Hard-Case Storage, Dataset Curation & YOLO Exporter
+
+The `src/storage/` and `src/dataset/` packages manage the second half of the closed loop:
+
+* **`HardCaseStore`** (`src/storage/hard_case_store.py`): SQLite database storing failure scenarios, detections, bounding boxes, and judge adjudications.
+* **`DatasetCurator`** (`src/dataset/curator.py`): Filters and retrieves high-value hard cases based on IoU drop and class difficulty.
+* **`DatasetSplitter`** (`src/dataset/splitter.py`): Performs deterministic, duplicate-aware train/val/test splitting with zero cross-contamination.
+* **`YOLOExporter`** (`src/dataset/exporter.py`): Exports curated failure sets into ready-to-train YOLO directory structures (`images/train`, `labels/train`, `data.yaml`).
+* **`DatasetValidator`** (`src/dataset/validator.py`): Independently verifies bounding box coordinate integrity, label ranges, and data leakage.
+
+---
+
+## 11. Dataset License & Academic Compliance
 
 ### Indian Driving Dataset (IDD-AW)
 This repository uses the IDD-AW dataset under strict academic non-commercial research terms:
@@ -292,7 +390,7 @@ This repository uses the IDD-AW dataset under strict academic non-commercial res
 
 ---
 
-## 8. Git Commit Guidelines
+## 12. Git Commit Guidelines
 
 When committing to this repository:
 1. **Never commit binary weights**: `*.pt`, `*.onnx`, and `*.engine` are excluded via `.gitignore`. Store checkpoints locally in `runs/`.
