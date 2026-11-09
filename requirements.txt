@@ -2,8 +2,18 @@ ultralytics
 opencv-python
 langchain
 langgraph
-pydantic
+pydantic>=2.7,<3
 pyyaml
 requests
 streamlit
+
+# Agent orchestration and persistent graph execution
+langchain-openai>=0.2,<2
+langchain-core>=0.3,<2
+langgraph>=0.2,<2
+langgraph-checkpoint-sqlite>=2,<4
+python-dotenv>=1,<2
+
+# Testing
+pytest>=8,<10
 Pillow
