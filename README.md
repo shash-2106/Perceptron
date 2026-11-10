@@ -496,3 +496,49 @@ adjudication and hard-case persistence were skipped, regression was unavailable
 without compatible benchmark reports, and no cases were human-approved for
 dataset export or retraining. The optional VLM was not called. The full test
 suite result after Commit 3 changes was **238 passed, 8 skipped**.
+
+---
+
+## 14. Integrated IDD-AW Dashboard Campaigns (Commit 4)
+
+The existing Streamlit dashboard now has a campaign runner connected to the
+shared LangGraph through a local background API. It validates IDD-AW campaign
+settings, starts real campaigns, and displays actual ordered graph-stage
+events, paired metrics, adaptive decisions, candidate images, persisted
+history, and downloadable reports. Legacy benchmark and Perception Lab views
+remain in place.
+
+Start the API and dashboard in separate PowerShell terminals:
+
+```powershell
+$RepoRoot = (git rev-parse --show-toplevel).Trim()
+Set-Location $RepoRoot
+.\.venv\Scripts\python.exe -m src.dashboard.campaign_service
+```
+
+```powershell
+$RepoRoot = (git rev-parse --show-toplevel).Trim()
+Set-Location $RepoRoot
+.\.venv\Scripts\python.exe -m streamlit run src/dashboard/app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Then open `http://127.0.0.1:8501`. See
+[`docs/COMMIT4_MVP_DASHBOARD.md`](docs/COMMIT4_MVP_DASHBOARD.md) for API/event
+contracts and known limits, and
+[`docs/PERCEPTRON_MVP_DEMO_GUIDE.md`](docs/PERCEPTRON_MVP_DEMO_GUIDE.md) for a
+step-by-step project-review demonstration. The beginner-friendly
+[`docs/DASHBOARD_USER_GUIDE.md`](docs/DASHBOARD_USER_GUIDE.md) explains the
+dashboard sections, settings, workflow, metrics, report fields, limitations,
+and troubleshooting. The local API binds to loopback;
+pause/cancel are unavailable because inference has no safe interrupt boundary.
+
+The dashboard-launched IDD-AW demonstration completed a real 10-iteration
+campaign (`dashboard-iddaw-20261110-1736`, 11 generated scenarios, 9 adaptive
+decisions, no campaign errors) and a 2-iteration live-highlighting campaign
+(`dashboard-live-loop-20261110-1800`, 3 generated scenarios, 1 decision).
+During the latter run, the browser showed the actual configuration-validation
+graph node as active. Reports, snapshots, ordered events, and generated images
+are persisted under the corresponding `artifacts/dashboard_campaigns/`
+directories; results remain diagnostic and do not claim model improvement.
+The current full repository suite result after Commit 4 and its final API
+hardening is **246 passed, 8 skipped**.

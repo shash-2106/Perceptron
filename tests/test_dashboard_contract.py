@@ -34,7 +34,7 @@ def test_campaign_dashboard_data_reads_actual_graph_artifacts(tmp_path: Path):
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
 
     assert result["status"] == "completed"
-    assert dashboard.schema_version == 1
+    assert dashboard.schema_version == 2
     assert dashboard.campaign_id == config.campaign_id
     assert dashboard.current_iteration == 2
     assert len(dashboard.iterations) == 2
@@ -42,10 +42,23 @@ def test_campaign_dashboard_data_reads_actual_graph_artifacts(tmp_path: Path):
     assert [event.iteration for event in dashboard.events]
     assert all(event.campaign_id == config.campaign_id for event in dashboard.events)
     assert any(event.event_type == "adaptive_decision_generated" for event in dashboard.events)
+    stage_events = [event for event in dashboard.events if event.stage_id]
+    assert stage_events
+    assert all(event.sequence is not None for event in stage_events)
+    assert any(
+        event.event_type == "stage_started" and event.stage_id == "generate_scenarios"
+        for event in stage_events
+    )
+    assert any(
+        event.event_type == "stage_completed"
+        and event.stage_id == "run_inference"
+        and event.duration_ms is not None
+        for event in stage_events
+    )
     assert set(dashboard.performance_series) == {
         "precision", "recall", "f1", "mAP50", "mAP50_95"
     }
-    assert snapshot["schema_version"] == 1
+    assert snapshot["schema_version"] == 2
     assert dashboard.final_report["campaign_id"] == config.campaign_id
 
 
@@ -60,6 +73,7 @@ def test_dashboard_contract_supports_incomplete_campaigns(tmp_path: Path):
     event_path = metadata / "events.jsonl"
     event_path.write_text(
         CampaignEvent(
+            schema_version=1,
             campaign_id=campaign_id,
             iteration=1,
             event_type="inference",
@@ -77,6 +91,8 @@ def test_dashboard_contract_supports_incomplete_campaigns(tmp_path: Path):
     assert len(data.iterations) == 0
     assert len(data.events) == 1
     assert data.events[0].status == "failed"
+    assert data.events[0].schema_version == 1
+    assert data.events[0].sequence == 1
     assert data.final_report is None
 
 

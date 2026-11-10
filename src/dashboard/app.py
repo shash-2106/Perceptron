@@ -1,13 +1,17 @@
 """
-Perceptron Dashboard: Closed-Loop Agentic Perception Stress-Testing & Robustness Hardening.
-Supports interactive perception evaluation, failure mode benchmarking, and hard-case curation.
+Perceptron Dashboard: IDD-AW campaign monitoring, stress benchmarking, and interactive perception.
 """
 from pathlib import Path
+from datetime import datetime, timezone
+import html
 import json
+import os
+import uuid
 
 import cv2
 import numpy as np
 import pandas as pd
+import requests
 import streamlit as st
 
 try:
@@ -17,12 +21,19 @@ except ImportError:
     HAS_PLOTLY = False
 
 from ultralytics import YOLO
+from src.agent.adapters import DrivingAdapter
+from src.dashboard.workflow_view import (
+    WORKFLOW_STAGES,
+    reduce_workflow_events,
+    stage_status_for_iteration,
+)
 
 # --------------------------------------------------
 # 1. PROJECT PATHS & CONSTANTS
 # --------------------------------------------------
 
 ROOT = Path(__file__).resolve().parents[2]
+API_BASE_URL = os.environ.get("PERCEPTRON_API_URL", "http://127.0.0.1:8765").rstrip("/")
 
 CHECKPOINT = ROOT / "iddaw_yolov8m_baseline" / "weights" / "best.pt"
 if not CHECKPOINT.exists():
@@ -45,6 +56,26 @@ CLASS_NAMES = {
     4: "bus",
     5: "truck",
     6: "auto_rickshaw",
+}
+
+STAGE_EXPLANATIONS = {
+    "initialize_campaign": "Load or create the campaign record and recover any saved iteration history.",
+    "select_domain_adapter": "Select the adapter that connects the shared workflow to the IDD-AW dataset and detector services.",
+    "validate_configuration": "Check the configured dataset split, labels, checkpoint, and requested driving transformations.",
+    "load_detector": "Load the configured YOLO detector once so it can process source and transformed images.",
+    "generate_scenarios": "Choose source images and create the requested adverse-condition versions.",
+    "run_inference": "Run YOLO on each source image and its transformed counterpart.",
+    "analyze_failures": "Match detections to available labels and record possible misses, false detections, or box errors.",
+    "vlm_adjudication": "Optionally ask a configured vision-language model to review candidate failures.",
+    "persist_hard_cases": "Optionally store eligible, adjudicated examples in the configured hard-case store.",
+    "evaluate_results": "Calculate paired, per-image diagnostic counts and metrics for labeled source/transformed pairs.",
+    "regression_gate": "Optionally compare supplied benchmark reports; this is skipped when compatible reports are absent.",
+    "adaptive_decision": "Use the recorded objective and evidence to choose one supported condition for the next iteration.",
+    "validate_adaptive_decision": "Confirm the selected condition belongs to this campaign and is supported by its adapter.",
+    "summarize_iteration": "Persist the iteration summary, evidence, status, and any warnings or errors.",
+    "next_iteration": "Advance the iteration counter and route back to scenario generation.",
+    "record_failed_iteration": "Persist a failed iteration and its available error details.",
+    "finalize_campaign": "Write the final report and mark the campaign's outcome.",
 }
 
 # --------------------------------------------------
@@ -73,6 +104,46 @@ st.markdown(
         padding: 16px;
         border-radius: 8px;
         margin-bottom: 20px;
+    }
+    .workflow-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 8px;
+        margin: 12px 0 20px;
+    }
+    .workflow-stage {
+        border: 1px solid rgba(128,128,128,0.22);
+        border-radius: 9px;
+        padding: 10px 12px;
+        min-height: 66px;
+        background: rgba(128,128,128,0.045);
+        color: rgba(120,120,120,0.8);
+    }
+    .workflow-stage.running {
+        border: 2px solid #21a179;
+        color: inherit;
+        background: rgba(33,161,121,0.12);
+        box-shadow: 0 0 16px rgba(33,161,121,0.2);
+        animation: stage-pulse 1.8s ease-in-out infinite;
+    }
+    .workflow-stage.completed {
+        color: inherit;
+        border-color: rgba(33,161,121,0.45);
+        background: rgba(33,161,121,0.06);
+    }
+    .workflow-stage.failed {
+        color: inherit;
+        border-color: #d64545;
+        background: rgba(214,69,69,0.1);
+    }
+    .workflow-stage.skipped, .workflow-stage.not_applicable {
+        color: rgba(120,120,120,0.75);
+        border-style: dashed;
+    }
+    .workflow-stage-title { font-weight: 650; font-size: 0.92rem; }
+    .workflow-stage-state { font-size: 0.76rem; margin-top: 5px; opacity: 0.8; }
+    @keyframes stage-pulse {
+        50% { box-shadow: 0 0 22px rgba(33,161,121,0.36); }
     }
     </style>
     """,
@@ -171,11 +242,10 @@ def apply_simple_weather(image: np.ndarray, effect: str, severity: float = 0.5) 
 # 4. SIDEBAR CAMPAIGN CONFIGURATION
 # --------------------------------------------------
 
-st.sidebar.title("⚙️ Campaign Configuration")
-
-domain = st.sidebar.selectbox(
-    "Testing Domain",
-    ["Autonomous Driving (IDD-AW)"],
+st.sidebar.title("Legacy Benchmark / Lab View")
+st.sidebar.caption(
+    "The controls here affect the interactive panels below, not Campaign Runner. "
+    "Use Campaign Runner for saved multi-iteration graph campaigns."
 )
 
 objective = st.sidebar.selectbox(
@@ -184,13 +254,7 @@ objective = st.sidebar.selectbox(
         "Evaluate perception failures",
         "Improve robustness under adverse conditions",
     ],
-)
-
-max_iterations = st.sidebar.number_input(
-    "Maximum Campaign Iterations",
-    min_value=1,
-    max_value=100,
-    value=10,
+    help="Switches between the legacy benchmark/lab view and the legacy file gallery below.",
 )
 
 confidence = st.sidebar.slider(
@@ -199,13 +263,14 @@ confidence = st.sidebar.slider(
     max_value=0.95,
     value=0.25,
     step=0.05,
+    help="Used by the single-image Perception Lab; Campaign Runner has its own confidence setting.",
 )
 
 st.sidebar.divider()
 st.sidebar.markdown("**Active Perception Pipeline**")
 st.sidebar.write("Model: YOLOv8m (IDD-AW Trained)")
 st.sidebar.write(f"Checkpoint: `{CHECKPOINT.name}`")
-st.sidebar.write("Execution Mode: 100% Free / Local")
+st.sidebar.write("Interactive Lab inference: CPU")
 
 # --------------------------------------------------
 # 5. HEADER
@@ -213,6 +278,725 @@ st.sidebar.write("Execution Mode: 100% Free / Local")
 
 st.title("🚗 PERCEPTRON")
 st.subheader("Closed-Loop Agentic Perception Stress-Testing")
+st.markdown(
+    "Perceptron tests an IDD-AW driving detector on original images and "
+    "generated adverse-condition versions, compares their detections with "
+    "available labels, and uses recorded evidence to choose a supported "
+    "condition for the next iteration."
+)
+st.info(
+    "**Test → Observe → Evaluate → Adapt → Test again.** "
+    "A campaign reveals diagnostic behavior on its sampled images; it does not, "
+    "by itself, prove overall model accuracy or improvement."
+)
+
+
+def _api_get(path: str, *, timeout: float = 4.0) -> dict:
+    response = requests.get(f"{API_BASE_URL}{path}", timeout=timeout)
+    if not response.ok:
+        try:
+            detail = response.json().get("error", response.text)
+        except requests.JSONDecodeError:
+            detail = response.text
+        raise RuntimeError(f"Campaign API returned HTTP {response.status_code}: {detail}")
+    return response.json()
+
+
+def _api_post(path: str, payload: dict, *, timeout: float = 45.0) -> dict:
+    response = requests.post(f"{API_BASE_URL}{path}", json=payload, timeout=timeout)
+    if not response.ok:
+        try:
+            detail = response.json().get("error", response.text)
+        except requests.JSONDecodeError:
+            detail = response.text
+        raise RuntimeError(f"Campaign API returned HTTP {response.status_code}: {detail}")
+    return response.json()
+
+
+def _campaign_configuration_form() -> tuple[dict | None, str | None]:
+    campaign_id_key = "new_campaign_id"
+    if campaign_id_key not in st.session_state:
+        st.session_state[campaign_id_key] = f"iddaw-{uuid.uuid4().hex[:10]}"
+
+    with st.form("iddaw_campaign_configuration"):
+        st.markdown("#### Configure an IDD-AW driving campaign")
+        st.caption(
+            "The workflow compares YOLO detections on source and transformed images, "
+            "then uses the paired diagnostic evidence and campaign objective to select "
+            "a supported condition for the next iteration."
+        )
+        st.caption("Domain: Autonomous driving (IDD-AW). Device: CPU (fixed for this dashboard).")
+        objective_labels = {
+            "Improve robustness": "improve_robustness",
+            "Discover failures": "discover_failures",
+        }
+        objective_label = st.selectbox(
+            "Campaign objective",
+            list(objective_labels),
+            help=(
+                "Improve robustness prioritizes supported conditions with measured "
+                "paired degradation; Discover failures prioritizes new or repeated "
+                "candidate failure patterns."
+            ),
+        )
+        max_iters = st.number_input(
+            "Maximum iterations", min_value=1, max_value=100, value=10,
+            help="Upper limit on test/evaluate/adapt rounds. More iterations take longer.",
+        )
+        image_count = st.number_input(
+            "Images per iteration", min_value=1, max_value=32, value=1,
+            help="Number of validation images sampled for each requested condition.",
+        )
+        selected_transforms = st.multiselect(
+            "Initial transformations",
+            options=list(DrivingAdapter.transformations),
+            default=["fog", "rain"],
+            help=(
+                "Conditions used in the first iteration. Choices are restricted to "
+                "transformations supported by the DrivingAdapter; later conditions "
+                "are selected by the adaptive policy."
+            ),
+        )
+        left, right = st.columns(2)
+        with left:
+            severity = st.slider(
+                "Initial severity", min_value=0.1, max_value=1.0, value=0.5, step=0.1,
+                help="Controls the intensity of supported generated conditions; later severity may be adjusted by policy.",
+            )
+            seed = st.number_input(
+                "Random seed", min_value=0, max_value=4_294_967_295, value=42,
+                help="Controls deterministic choices where the workflow uses randomness; it does not guarantee bit-for-bit reproducibility across environments.",
+            )
+        with right:
+            confidence_threshold = st.slider(
+                "YOLO confidence threshold",
+                min_value=0.01,
+                max_value=0.95,
+                value=0.25,
+                step=0.01,
+                help="YOLO predictions below this confidence are filtered before matching.",
+            )
+            iou_threshold = st.slider(
+                "YOLO overlap / NMS threshold",
+                min_value=0.05,
+                max_value=0.95,
+                value=0.45,
+                step=0.05,
+                help="Controls suppression of overlapping YOLO predictions. Paired diagnostic matching uses its own fixed IoU threshold.",
+            )
+            st.text_input("Campaign ID", key=campaign_id_key)
+        st.text_input(
+            "Dataset configuration", value="configs/domain2_idd.yaml", disabled=True,
+            help="Fixed IDD-AW dataset configuration. The backend validates the validation split.",
+        )
+        st.text_input(
+            "Detector checkpoint",
+            value="iddaw_yolov8m_baseline/weights/best.pt",
+            disabled=True,
+            help="Fixed IDD-AW YOLO checkpoint used by this dashboard campaign.",
+        )
+        st.caption("Campaign artifacts are saved under `artifacts/dashboard_campaigns/<campaign_id>/`.")
+        validate_clicked, start_clicked = st.columns(2)
+        with validate_clicked:
+            validate = st.form_submit_button(
+                "Validate configuration",
+                help="Check campaign settings and local dataset/checkpoint prerequisites before running.",
+            )
+        with start_clicked:
+            start = st.form_submit_button(
+                "Start campaign",
+                type="primary",
+                help="Launch the configured shared-graph workflow in the local backend.",
+            )
+
+    config = {
+        "campaign_id": st.session_state[campaign_id_key].strip(),
+        "domain": "driving",
+        "objective": objective_labels[objective_label],
+        "max_iterations": int(max_iters),
+        "dataset_config": "configs/domain2_idd.yaml",
+        "dataset_split": "val",
+        "transformations": selected_transforms,
+        "images_per_iteration": int(image_count),
+        "seed": int(seed),
+        "severity": float(severity),
+        "checkpoint_path": "iddaw_yolov8m_baseline/weights/best.pt",
+        "domain_options": {
+            "device": "cpu",
+            "conf_threshold": float(confidence_threshold),
+            "iou_threshold": float(iou_threshold),
+        },
+    }
+    if not selected_transforms:
+        st.error("Select at least one supported transformation before validating or starting.")
+        return None, None
+    if not config["campaign_id"]:
+        st.error("Campaign ID cannot be empty.")
+        return None, None
+    return config, "validate" if validate else "start" if start else None
+
+
+def _stage_visualization(campaign: dict) -> None:
+    requested = int(campaign.get("iterations_requested", 0))
+    current = int(campaign.get("current_iteration", 0))
+    events = sorted(campaign.get("events", []), key=lambda event: event.get("sequence") or 0)
+    workflow = reduce_workflow_events(
+        events,
+        current_iteration=current,
+        iterations_requested=requested,
+    )
+    active = workflow["active_stage"]
+    if active:
+        st.success(f"Iteration {active['iteration']} · **{active['stage_name']} is running**")
+        st.write(STAGE_EXPLANATIONS.get(
+            active["stage_id"],
+            "The shared campaign graph is processing this stage.",
+        ))
+    elif campaign.get("status") in {"completed", "completed_with_errors"}:
+        st.success("The LangGraph campaign has completed.")
+    elif campaign.get("status") in {"failed", "completed_with_regression_failure", "completed_with_invalid_regression"}:
+        st.error("The LangGraph campaign ended with a failure; inspect the error and stage details below.")
+    else:
+        st.info("Waiting for the backend to enter its next graph node.")
+
+    display_iteration = min(max(current, 1), max(requested, 1))
+    columns = st.columns(2)
+    for index, (stage_id, label) in enumerate(WORKFLOW_STAGES):
+        state = stage_status_for_iteration(workflow, display_iteration, stage_id)
+        if stage_id == "initialize_campaign":
+            state = stage_status_for_iteration(workflow, 0, stage_id)
+        elif stage_id in {
+            "select_domain_adapter",
+            "validate_configuration",
+            "load_detector",
+        }:
+            state = stage_status_for_iteration(workflow, 1, stage_id)
+        elif stage_id == "next_iteration" and display_iteration > 1:
+            state = stage_status_for_iteration(workflow, display_iteration - 1, stage_id)
+        elif stage_id == "record_failed_iteration" and campaign.get("status") not in {"running", "interrupted"}:
+            state = {
+                "status": "not_applicable",
+                "stage_name": label,
+                "reason": "The campaign did not take the failed-iteration branch.",
+            }
+        status = str(state.get("status", "pending"))
+        css_status = status if status in {
+            "running", "completed", "failed", "skipped", "not_applicable"
+        } else "pending"
+        icon = {
+            "running": "◉",
+            "completed": "✓",
+            "failed": "!",
+            "skipped": "–",
+            "not_applicable": "·",
+            "pending": "○",
+        }[css_status]
+        detail = status.replace("_", " ")
+        with columns[index % 2]:
+            st.markdown(
+                f'<div class="workflow-stage {css_status}">'
+                f'<div class="workflow-stage-title">{icon} {html.escape(label)}</div>'
+                f'<div class="workflow-stage-state">{html.escape(detail)}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+    st.caption(
+        "Stage states come from persisted backend `stage_started` and `stage_completed` "
+        "events, not a simulated animation. ✓ completed · ◉ active · ○ pending · "
+        "– skipped/not applicable · ! failed."
+    )
+    if active:
+        completed = [
+            label
+            for stage_id, label in WORKFLOW_STAGES
+            if stage_status_for_iteration(
+                workflow, active["iteration"], stage_id
+            ).get("status") == "completed"
+        ]
+        if completed:
+            st.caption("Completed in this iteration: " + " · ".join(completed))
+        st.caption(
+            "Next, the graph follows its conditional route. Optional stages may be "
+            "skipped, evaluation may lead to another iteration, or the final iteration "
+            "may proceed directly to the report."
+        )
+    st.caption(f"Current graph iteration: {current} of {requested}.")
+
+
+def _render_campaign_details(campaign: dict) -> None:
+    iterations = campaign.get("iterations", [])
+    status = str(campaign.get("status", "unknown"))
+    decisions = campaign.get("adaptive_decisions", [])
+    completed_iterations = sum(
+        item.get("status") in {"completed", "completed_with_errors"}
+        for item in iterations
+    )
+    requested_iterations = int(campaign.get("iterations_requested", 0))
+    conditions = sorted({
+        str(scenario.get("transformation"))
+        for item in iterations
+        for scenario in item.get("scenarios", [])
+        if scenario.get("transformation")
+    })
+    analyses = [
+        analysis
+        for item in iterations
+        for analysis in item.get("failure_analysis", [])
+    ]
+    analyzed_candidates = [
+        item for item in analyses
+        if isinstance(item.get("transformed_analysis"), dict)
+        and isinstance(item["transformed_analysis"].get("is_failure"), bool)
+    ]
+    candidate_failure_count = sum(
+        item["transformed_analysis"]["is_failure"]
+        for item in analyzed_candidates
+    )
+
+    st.subheader("Campaign outcome and evidence")
+    summary_columns = st.columns(4)
+    summary_columns[0].metric("Campaign status", status.replace("_", " ").title())
+    summary_columns[1].metric(
+        "Completed iterations",
+        f"{completed_iterations} / {requested_iterations}",
+    )
+    summary_columns[2].metric("Adaptive decisions", len(decisions))
+    summary_columns[3].metric(
+        "Candidate failures",
+        str(candidate_failure_count) if analyzed_candidates else "Not available",
+        help="Matcher-flagged samples only; these are not verified failures.",
+    )
+    st.caption(
+        "Conditions observed in saved scenarios: "
+        + (", ".join(conditions) if conditions else "not available yet")
+        + ". Candidate failure counts are unverified diagnostics and depend on available labels."
+    )
+
+    st.subheader("Paired source vs transformed evaluation")
+    metric_rows = []
+    for item in iterations:
+        evidence = item.get("adaptive_evidence", {})
+        source = evidence.get("source", {}).get("metrics", {})
+        transformed = evidence.get("transformed", {}).get("metrics", {})
+        for metric in ("precision", "recall", "f1"):
+            metric_rows.append({
+                "Iteration": item.get("iteration"),
+                "Metric": metric.upper(),
+                "Source": source.get(metric),
+                "Transformed": transformed.get(metric),
+                "Valid pairs": evidence.get("valid_pairs", 0),
+            })
+    if metric_rows:
+        frame = pd.DataFrame(metric_rows)
+        latest_iteration = max(iterations, key=lambda item: int(item.get("iteration", 0)))
+        latest_evidence = latest_iteration.get("adaptive_evidence", {})
+        source_metrics = latest_evidence.get("source", {}).get("metrics", {})
+        transformed_metrics = latest_evidence.get("transformed", {}).get("metrics", {})
+        st.markdown(
+            f"**Latest evaluated iteration: {latest_iteration.get('iteration', 'unknown')}** "
+            f"({latest_evidence.get('valid_pairs', 0)} labeled source/transformed pairs)"
+        )
+        metric_columns = st.columns(3)
+        for column, metric in zip(metric_columns, ("precision", "recall", "f1")):
+            source_value = source_metrics.get(metric)
+            transformed_value = transformed_metrics.get(metric)
+            if isinstance(source_value, (int, float)) and isinstance(transformed_value, (int, float)):
+                delta_pp = (transformed_value - source_value) * 100
+                column.metric(
+                    metric.upper(),
+                    f"{transformed_value:.1%}",
+                    f"{delta_pp:+.1f} percentage points vs source",
+                    help="Displayed value is for transformed images; delta compares it with source images.",
+                )
+                column.caption(f"Source: {source_value:.1%} · transformed: {transformed_value:.1%}")
+            else:
+                column.metric(metric.upper(), "Not available")
+        with st.expander("Iteration-by-iteration metrics and per-class detail"):
+            if HAS_PLOTLY:
+                fig = px.line(
+                    frame.melt(
+                        id_vars=["Iteration", "Metric", "Valid pairs"],
+                        value_vars=["Source", "Transformed"],
+                        var_name="Image",
+                        value_name="Value",
+                    ).dropna(subset=["Value"]),
+                    x="Iteration",
+                    y="Value",
+                    color="Image",
+                    facet_col="Metric",
+                    markers=True,
+                    title="Paired source vs transformed diagnostics (not mAP)",
+                )
+                st.plotly_chart(fig, use_container_width=True)
+            st.dataframe(frame, use_container_width=True, hide_index=True)
+            class_rows = []
+            for item in iterations:
+                evidence = item.get("adaptive_evidence", {})
+                for class_id, class_result in evidence.get("per_class", {}).items():
+                    for image_type in ("source", "transformed"):
+                        class_metrics = class_result.get(image_type, {})
+                        class_rows.append({
+                            "Iteration": item.get("iteration"),
+                            "Class ID": class_id,
+                            "Image": image_type,
+                            "Precision": class_metrics.get("precision"),
+                            "Recall": class_metrics.get("recall"),
+                            "F1": class_metrics.get("f1"),
+                        })
+            if class_rows:
+                st.dataframe(pd.DataFrame(class_rows), use_container_width=True, hide_index=True)
+        st.caption(
+            "These are small-sample paired diagnostics. mAP50 and mAP50-95 are not "
+            "computed by the per-image matcher and are unavailable here, not zero."
+        )
+    else:
+        st.info("Paired metrics are not available yet. The workflow needs labeled source/transformed samples.")
+
+    st.subheader("Adaptive testing decisions")
+    if decisions:
+        latest_decision = decisions[-1]
+        selected = ", ".join(latest_decision.get("selected_transformations", [])) or "not recorded"
+        strategy = latest_decision.get("strategy", "unknown")
+        st.markdown(
+            f"**Most recent recorded choice:** `{selected}` for iteration "
+            f"{latest_decision.get('iteration', 'unknown')}."
+        )
+        st.write(latest_decision.get("reason", "No explanation was recorded."))
+        st.caption(
+            f"Selected severity: {latest_decision.get('severity', 'not recorded')} · "
+            f"target iteration: {latest_decision.get('iteration', 'unknown')}"
+        )
+        strategy_description = {
+            "exploration": "Exploration tests an untried supported condition.",
+            "exploitation": "Exploitation prioritizes a condition with recorded degradation or failure evidence.",
+        }.get(strategy, "The strategy was not recorded.")
+        st.caption(
+            f"{strategy_description} This is a rule-based testing choice, not evidence "
+            "that the model learned or improved."
+        )
+        for evidence_item in latest_decision.get("evidence", []):
+            st.markdown(f"- {evidence_item}")
+        if latest_decision.get("evidence_sufficiency") in {"insufficient", "limited"}:
+            st.warning(
+                f"The policy marked this evidence as {latest_decision['evidence_sufficiency']}; "
+                "treat the choice as a testing decision, not a confident conclusion."
+            )
+        if len(decisions) > 1:
+            with st.expander("Earlier adaptive decisions"):
+                for decision in decisions[:-1]:
+                    st.markdown(
+                        f"Iteration {decision.get('iteration')}: "
+                        f"{', '.join(decision.get('selected_transformations', []))} — "
+                        f"{decision.get('reason', 'No reason recorded.')}"
+                    )
+        with st.expander("Advanced: policy inputs and full decision record"):
+            st.json(latest_decision)
+            if len(decisions) > 1:
+                st.json(decisions[:-1])
+    elif status in {"running", "initializing"}:
+        st.info("The first adaptive choice is recorded after an iteration's evaluation.")
+    else:
+        st.caption("No adaptive decision was recorded.")
+
+    st.subheader("Candidate failures and annotation review")
+    if analyses:
+        st.warning(
+            "These are candidate analyses, not confirmed failures. Transformed images "
+            "inherit source labels, which may no longer fit objects hidden or changed by "
+            "the transformation; visual review is required."
+        )
+        for item in analyses:
+            scenario = item.get("scenario", {})
+            transformation = scenario.get("transformation", "unknown")
+            transformed_analysis = item.get("transformed_analysis")
+            is_failure = (
+                transformed_analysis.get("is_failure")
+                if isinstance(transformed_analysis, dict) else None
+            )
+            status_label = (
+                "candidate failure pattern"
+                if is_failure is True
+                else "no matcher-flagged failure"
+                if is_failure is False
+                else item.get("status", "analysis unavailable")
+            )
+            iteration_number = item.get(
+                "iteration",
+                scenario.get("iteration", "unknown"),
+            )
+            with st.expander(
+                f"Iteration {iteration_number} · {transformation} · {status_label}"
+            ):
+                if item.get("annotation_status") == "inherited_needs_visual_review":
+                    st.warning(
+                        "Inherited source labels require visual review after this transformation; "
+                        "do not treat them as confirmed ground truth."
+                    )
+                else:
+                    st.warning("Ground-truth annotations are unavailable or not verified.")
+                scenario_cols = st.columns(2)
+                source_image = scenario.get("source_image")
+                transformed_image = scenario.get("generated_image")
+                if source_image and Path(source_image).is_file():
+                    scenario_cols[0].image(str(source_image), caption="Original source image", use_container_width=True)
+                else:
+                    scenario_cols[0].caption("Original image artifact is unavailable.")
+                if transformed_image and Path(transformed_image).is_file():
+                    scenario_cols[1].image(
+                        str(transformed_image),
+                        caption=f"Generated {transformation} image",
+                        use_container_width=True,
+                    )
+                else:
+                    scenario_cols[1].caption("Transformed image artifact is unavailable.")
+                st.caption(
+                    f"Source: {len(item.get('source_detections') or [])} detections · "
+                    f"transformed: {len(item.get('transformed_detections') or [])} detections · "
+                    f"annotation status: {item.get('annotation_status', 'unavailable')}"
+                )
+                source_analysis = item.get("source_analysis") or {}
+                transformed_analysis = transformed_analysis or {}
+                st.write(
+                    "Matcher findings: "
+                    f"source {', '.join(source_analysis.get('failure_counts', {})) or 'none recorded'}; "
+                    f"transformed {', '.join(transformed_analysis.get('failure_counts', {})) or 'none recorded'}."
+                )
+                with st.expander("Advanced: labels, detections, and matcher output"):
+                    st.json({
+                        "scenario": scenario,
+                        "ground_truth": item.get("ground_truth"),
+                        "source_detections": item.get("source_detections"),
+                        "transformed_detections": item.get("transformed_detections"),
+                        "source_analysis": item.get("source_analysis"),
+                        "transformed_analysis": item.get("transformed_analysis"),
+                    })
+    else:
+        st.caption("No candidate failure records have been persisted yet.")
+
+    adjudications = [
+        record
+        for item in iterations
+        for record in item.get("adjudications", [])
+    ]
+    if adjudications:
+        statuses = sorted({
+            str(record.get("adjudication_status", record.get("status", "unknown")))
+            for record in adjudications
+        })
+        st.caption("Adjudication statuses recorded: " + ", ".join(statuses))
+        if all(status in {"not_configured", "skipped", "no_failure_detected"} for status in statuses):
+            st.caption("No configured VLM confirmation is present in these records.")
+    else:
+        st.caption("No VLM adjudication records are available for this campaign.")
+
+    hard_cases = campaign.get("hard_cases", [])
+    if hard_cases:
+        stored_cases = sum(record.get("status") == "stored" for record in hard_cases)
+        st.caption(
+            f"Hard-case storage records: {stored_cases} stored of {len(hard_cases)} "
+            "(stored records are not human-approved annotations)."
+        )
+        with st.expander("Advanced: hard-case storage records"):
+            st.json(hard_cases)
+    else:
+        st.caption("No hard-case records are available in this campaign response.")
+
+    final_report = campaign.get("final_report") or {}
+    if final_report.get("errors") or final_report.get("warnings") or campaign.get("error"):
+        with st.expander("Campaign warnings and errors"):
+            st.json({
+                "errors": final_report.get("errors", []),
+                "warnings": final_report.get("warnings", []),
+                "backend_error": campaign.get("error"),
+            })
+    if final_report:
+        st.download_button(
+            "Download final campaign report",
+            data=json.dumps(final_report, indent=2, ensure_ascii=False),
+            file_name=f"{campaign.get('campaign_id', 'campaign')}_final_report.json",
+            mime="application/json",
+        )
+
+    with st.expander("Advanced: configuration, iteration history, and full report"):
+        st.json({
+            "configuration": campaign.get("configuration"),
+            "dataset_info": campaign.get("dataset_info"),
+            "iterations": iterations,
+            "final_report": campaign.get("final_report"),
+            "backend_error": campaign.get("error"),
+        })
+    with st.expander("Advanced: recent backend events and node identifiers"):
+        event_rows = []
+        for event in campaign.get("events", [])[-30:]:
+            row = {
+                key: value
+                for key, value in event.items()
+                if key != "payload"
+            }
+            row["payload"] = json.dumps(event.get("payload", {}), sort_keys=True, default=str)
+            event_rows.append(row)
+        st.dataframe(pd.DataFrame(event_rows), use_container_width=True, hide_index=True)
+
+
+def _render_live_campaign(campaign_id: str, *, poll: bool) -> None:
+    @st.fragment(run_every=1 if poll else None)
+    def render() -> None:
+        try:
+            campaign = _api_get(f"/api/v1/campaigns/{campaign_id}")
+        except (requests.RequestException, RuntimeError) as exc:
+            st.error(f"Could not refresh campaign state: {exc}")
+            return
+        status = campaign.get("status", "unknown")
+        iteration = int(campaign.get("current_iteration", 0))
+        requested = int(campaign.get("iterations_requested", 0))
+        st.markdown(f"### Campaign `{campaign_id}` · {status.replace('_', ' ').title()}")
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Objective", str(campaign.get("configuration", {}).get("objective", "Unavailable")))
+        col2.metric("Iteration", f"{min(iteration, requested)} / {requested}")
+        col3.metric("Dataset split", str(campaign.get("dataset_info", {}).get("split", "Loading")))
+        col4.metric(
+            "Checkpoint",
+            Path(campaign.get("dataset_info", {}).get("checkpoint_path", "Loading")).name,
+        )
+        if requested:
+            completed_iterations = len(campaign.get("iterations", []))
+            st.progress(
+                min(1.0, completed_iterations / requested),
+                text=(
+                    f"{completed_iterations} of {requested} iterations completed"
+                    if status not in {"running", "initializing", "interrupted"}
+                    else f"{completed_iterations} of {requested} complete · iteration {iteration} in progress"
+                ),
+            )
+        started = campaign.get("started_at")
+        if started:
+            try:
+                elapsed = datetime.now(timezone.utc) - datetime.fromisoformat(started)
+                st.caption(
+                    f"Started {started} · elapsed {str(elapsed).split('.')[0]} · "
+                    f"campaign status is persisted by the backend"
+                )
+            except ValueError:
+                st.caption(f"Started {started}")
+        if campaign.get("error"):
+            st.error(campaign["error"].get("message", str(campaign["error"])))
+        _stage_visualization(campaign)
+        _render_campaign_details(campaign)
+    render()
+
+
+st.divider()
+st.header("Campaign Runner · Live Shared-Graph Execution")
+st.markdown(
+    "This runner tests the IDD-AW detector on original images and generated adverse "
+    "conditions, compares detections with available labels, and uses the resulting "
+    "evidence to choose what to test next. It helps reveal possible weaknesses in the "
+    "sampled images; it does not train a model or prove an overall accuracy change."
+)
+try:
+    api_health = _api_get("/api/v1/health")
+    campaign_list = _api_get("/api/v1/campaigns").get("campaigns", [])
+except (requests.RequestException, RuntimeError) as exc:
+    api_health = None
+    campaign_list = []
+    st.error(
+        f"Campaign backend is unavailable: {exc}. Start it in a separate terminal with "
+        "`python -m src.dashboard.campaign_service`. The Streamlit page needs this local "
+        "API for validation, campaign execution, event updates, history, and reports."
+    )
+
+if api_health:
+    st.success(
+        f"Campaign API connected · local driving service · contract v{api_health.get('api_version')}"
+    )
+    config, requested_action = _campaign_configuration_form()
+    if requested_action and config:
+        endpoint = (
+            "/api/v1/campaigns/validate"
+            if requested_action == "validate"
+            else "/api/v1/campaigns"
+        )
+        try:
+            result = _api_post(endpoint, config)
+            if requested_action == "validate":
+                st.session_state["validated_campaign"] = result
+                st.success(
+                    f"Configuration valid: {result['dataset_info']['image_count']} "
+                    f"{result['dataset_info']['split']} images and "
+                    f"{result['dataset_info']['label_count']} label files discovered."
+                )
+                with st.expander("Validated dataset and campaign settings"):
+                    st.write(
+                        f"Dataset split: `{result['dataset_info']['split']}` · "
+                        f"images: {result['dataset_info']['image_count']} · "
+                        f"label files: {result['dataset_info']['label_count']} · "
+                        f"unlabeled images: {result['dataset_info'].get('unlabeled_image_count', 'not reported')}"
+                    )
+                    st.json(result["configuration"])
+            else:
+                st.session_state["active_campaign_id"] = result["campaign_id"]
+                st.success(f"Campaign {result['campaign_id']} started in the background.")
+                st.rerun()
+        except (requests.RequestException, RuntimeError, KeyError) as exc:
+            st.error(f"Could not {requested_action} campaign: {exc}")
+
+    existing_ids = [item["campaign_id"] for item in campaign_list if item.get("campaign_id")]
+    active_id = st.session_state.get("active_campaign_id")
+    running_campaign = next(
+        (item for item in campaign_list if item.get("status") == "running"),
+        None,
+    )
+    if not active_id and running_campaign:
+        active_id = running_campaign["campaign_id"]
+        st.session_state["active_campaign_id"] = active_id
+    if existing_ids:
+        st.subheader("Campaign history")
+        st.caption("Select a saved campaign to reopen its persisted status, metrics, decisions, images, and report.")
+        selected_campaign = st.selectbox(
+            "Open persisted campaign",
+            existing_ids,
+            index=existing_ids.index(active_id) if active_id in existing_ids else 0,
+            format_func=lambda campaign_id: (
+                f"{campaign_id} · "
+                f"{next(item.get('status', 'unknown') for item in campaign_list if item['campaign_id'] == campaign_id)}"
+            ),
+            key="campaign_history_selector",
+        )
+        if st.button("Open selected campaign"):
+            st.session_state["active_campaign_id"] = selected_campaign
+            st.rerun()
+    if active_id:
+        try:
+            status_preview = _api_get(f"/api/v1/campaigns/{active_id}")
+            polling = status_preview.get("status") in {"running", "initializing"}
+            _render_live_campaign(active_id, poll=polling)
+            if status_preview.get("status") == "interrupted":
+                st.warning(
+                    "The backend stopped during this campaign. Completed iteration history is "
+                    "preserved, and the graph can resume from the next persisted iteration."
+                )
+                if st.button("Resume interrupted campaign"):
+                    try:
+                        resumed = _api_post(
+                            f"/api/v1/campaigns/{active_id}/resume",
+                            status_preview["configuration"],
+                        )
+                        st.session_state["active_campaign_id"] = resumed["campaign_id"]
+                        st.rerun()
+                    except (requests.RequestException, RuntimeError) as exc:
+                        st.error(f"Could not resume campaign: {exc}")
+        except (requests.RequestException, RuntimeError) as exc:
+            st.error(f"Could not open campaign {active_id}: {exc}")
+    st.caption(
+        "Pause and cancel are intentionally unavailable: the current graph has no safe "
+        "interrupt/checkpoint boundary inside detector inference. A backend restart preserves "
+        "completed iterations and exposes a resume action for interrupted campaigns. "
+        "Resume requires the original campaign ID and exactly matching saved configuration."
+    )
+else:
+    st.info("Start the local campaign API to enable validated, persistent campaign execution.")
+
+st.divider()
 
 # --------------------------------------------------
 # 6. OBJECTIVE-DRIVEN VIEW RENDERING
@@ -220,25 +1004,33 @@ st.subheader("Closed-Loop Agentic Perception Stress-Testing")
 
 if objective == "Evaluate perception failures":
     st.info(
-        "🎯 **Active Objective: Evaluate Perception Failures**\n\n"
-        "Stress-testing the model across synthetic and procedural weather slices. "
-        "Review quantitative degradation metrics below and test real-time adverse condition injection."
+        "This view contains the saved stress-benchmark summary and a separate, single-image "
+        "interactive test. Benchmark values are read from the existing CSV; they are not "
+        "the metrics of the campaign currently shown above."
     )
 
     # --- Section: Stress Benchmark Results ---
     st.header("📊 Adverse Condition Stress Benchmark")
+    st.caption(
+        "Review results from the existing benchmark CSV. A benchmark summary is distinct "
+        "from the small paired diagnostics produced by Campaign Runner."
+    )
     if DRIVING_BENCHMARK_CSV.exists():
         df_bench = pd.read_csv(DRIVING_BENCHMARK_CSV)
 
         # Highlight top degradation metrics
         col_m1, col_m2, col_m3, col_m4 = st.columns(4)
         clean_row = df_bench[df_bench["Condition"].str.contains("Baseline", case=False)]
-        clean_map = float(clean_row["mAP50"].iloc[0]) if not clean_row.empty else 0.6386
+        clean_map = float(clean_row["mAP50"].iloc[0]) if not clean_row.empty else None
         worst_map_row = df_bench.sort_values(by="Delta_mAP50").iloc[0]
         worst_rec_row = df_bench.sort_values(by="Delta_Recall").iloc[0]
 
         with col_m1:
-            st.metric("Baseline Clean mAP50", f"{clean_map * 100:.1f}%")
+            st.metric(
+                "Baseline Clean mAP50",
+                f"{clean_map * 100:.1f}%" if clean_map is not None else "Unavailable",
+                help="Unavailable when the CSV has no baseline row; no fallback metric is substituted.",
+            )
         with col_m2:
             st.metric(
                 "Worst mAP Drop",
@@ -287,12 +1079,19 @@ if objective == "Evaluate perception failures":
     st.divider()
 
     # --- Section: Interactive Perception Lab ---
-    st.header("🔬 Perception Lab: Live Stress Testing")
-    st.write("Select an image and inject adverse conditions to observe real-time perception loss.")
+    st.header("🔬 Perception Lab: Single-Image Stress Test")
+    st.write(
+        "Choose one validation image, generate a local visual transformation, and run YOLO "
+        "on that image. This interactive test does not launch a campaign or calculate "
+        "paired precision/recall/F1."
+    )
 
     images = get_validation_images()
     if not images:
-        st.warning("No validation images found in data/processed/idd_aw/images/val.")
+        st.warning(
+            "No validation images were found at the dataset location configured for this "
+            "dashboard. Check `configs/domain2_idd.yaml` and the local dataset files."
+        )
         st.stop()
 
     col_sel1, col_sel2, col_sel3 = st.columns([2, 1, 1])
@@ -304,11 +1103,15 @@ if objective == "Evaluate perception failures":
         )
     with col_sel2:
         condition_to_apply = st.selectbox(
-            "Adverse Condition Injection",
+            "Single-image visual transformation",
             ["Clean (Original)", "fog", "rain", "glare", "low light", "occlusion"],
+            help="This local Perception Lab transform is separate from campaign scenario generation.",
         )
     with col_sel3:
-        severity_val = st.slider("Severity Level", 0.1, 1.0, 0.6, step=0.1)
+        severity_val = st.slider(
+            "Severity Level", 0.1, 1.0, 0.6, step=0.1,
+            help="Intensity used by the selected Perception Lab visual transformation.",
+        )
 
     run_inference = st.button("🚀 Run Stress Perception", type="primary", use_container_width=True)
 
@@ -351,6 +1154,7 @@ if objective == "Evaluate perception failures":
                 "gt_image": gt_image,
                 "pred_df": pred_df,
                 "gt_df": gt_df,
+                "gt_available": (LABEL_DIR / f"{selected_image.stem}.txt").is_file(),
                 "condition": condition_to_apply,
                 "image_name": selected_image.name,
             }
@@ -358,6 +1162,10 @@ if objective == "Evaluate perception failures":
     if "stress_result" in st.session_state:
         sr = st.session_state["stress_result"]
         st.subheader(f"Results for `{sr['image_name']}` | Condition: **{sr['condition'].upper()}**")
+        st.caption(
+            "Ground-truth boxes come from the source image's labels. For a transformed image, "
+            "those labels are inherited and may not accurately match visibility after the change."
+        )
 
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -372,46 +1180,58 @@ if objective == "Evaluate perception failures":
 
         sc1, sc2 = st.columns(2)
         with sc1:
-            st.metric("Detected Objects", len(sr["pred_df"]))
+            st.metric("YOLO detections on shown condition", len(sr["pred_df"]))
             if not sr["pred_df"].empty:
                 st.dataframe(sr["pred_df"], use_container_width=True, hide_index=True)
             else:
                 st.warning("Zero objects detected under this condition!")
         with sc2:
-            st.metric("Ground Truth Objects", len(sr["gt_df"]))
-            if not sr["gt_df"].empty:
+            if sr["gt_available"]:
+                st.metric("Source-label objects (unverified after transform)", len(sr["gt_df"]))
+            else:
+                st.metric("Source labels", "Unavailable")
+                st.warning("No source label file was found; ground-truth comparison is unavailable.")
+            if sr["gt_available"] and not sr["gt_df"].empty:
                 st.dataframe(sr["gt_df"], use_container_width=True, hide_index=True)
 
 else:
     # --- Mode: Improve Robustness Under Adverse Conditions ---
     st.success(
-        "🛡️ **Active Objective: Improve Robustness Under Adverse Conditions**\n\n"
-        "Closed-loop curation of edge cases, deterministic train/val isolation, and retraining candidate management."
+        "This legacy view browses image files from the existing stress-benchmark output "
+        "folder. It is separate from Campaign Runner and does not curate or retrain a model."
     )
 
-    st.header("🗄️ Curated Hard-Case Store & Retraining Pipeline")
+    st.header("🗄️ Legacy Failure-Visualization Gallery")
+    st.caption(
+        "Files in this gallery are not automatically verified failures or the persisted "
+        "hard cases from the current campaign. Use Campaign Runner for campaign-specific "
+        "candidate analysis and storage status."
+    )
 
     col_h1, col_h2, col_h3, col_h4 = st.columns(4)
     failure_files = list(DRIVING_FAILURES_DIR.glob("*.png")) if DRIVING_FAILURES_DIR.exists() else []
 
     with col_h1:
-        st.metric("Hard Cases Cataloged", len(failure_files), "Verified Failures")
+        st.metric("Legacy image files", len(failure_files))
     with col_h2:
-        st.metric("Storage Backend", "SQLite", "dataset/hard_cases.db")
+        st.metric("Failure verification", "Not shown here")
     with col_h3:
-        st.metric("Splitter Integrity", "Deterministic", "0% Leakage Guarantee")
+        st.metric("Annotation status", "Review required")
     with col_h4:
-        st.metric("Retraining Gate", "Ready", "Human-in-Loop Enabled")
+        st.metric("Campaign connection", "Separate view")
 
     st.divider()
 
     # --- Gallery of Discovered Failure Modes ---
-    st.subheader("🖼️ Discovered Failure Gallery (Candidates for Model Hardening)")
-    st.caption("These scenarios caused false negatives or boundary degradation on YOLO and are queued for dataset export.")
+    st.subheader("🖼️ Existing Failure-Visualization Files")
+    st.caption(
+        "These files are browseable examples only. Their presence does not establish "
+        "that a failure was verified or queued for export."
+    )
 
     if failure_files:
         chosen_failure = st.selectbox(
-            "Select a Hard Case from Storage",
+            "Select an existing visualization file",
             failure_files,
             format_func=lambda p: p.name,
         )
@@ -420,8 +1240,7 @@ else:
         with f_col1:
             st.image(str(chosen_failure), caption=chosen_failure.name, use_container_width=True)
         with f_col2:
-            st.markdown("#### Hard-Case Metadata")
-            parts = chosen_failure.stem.split("_")
+            st.markdown("#### File information")
             condition_tag = "Unknown"
             if "low light" in chosen_failure.name:
                 condition_tag = "Low Light (Twilight / Shadow Attenuation)"
@@ -430,28 +1249,28 @@ else:
             elif "fog" in chosen_failure.name:
                 condition_tag = "Dense Morning Fog"
 
-            st.write(f"**Identified Failure Type:** {condition_tag}")
-            st.write(f"**Storage Path:** `{chosen_failure}`")
-            st.write("**Annotation Status:** `candidate_needs_visual_review`")
-            st.write("**Curator Action:** Include in next retraining batch.")
-
-            export_btn = st.button("📦 Export Curated YOLO Dataset", type="primary")
-            if export_btn:
-                st.success("Dataset successfully exported to `dataset/curated_export/` with deterministic train/val splits!")
+            st.write(f"**Filename condition hint:** {condition_tag}")
+            st.write(f"**File name:** `{chosen_failure.name}`")
+            st.write("**Verification:** Not established by this gallery")
+            st.button(
+                "Dataset export is not connected",
+                disabled=True,
+                help="This legacy gallery does not export these files or launch retraining.",
+            )
     else:
         st.info("No failure visualizations found in `outputs/stress_benchmark/driving/failure_visualizations`.")
 
     st.divider()
 
-    # --- Retraining Protocol & Policy ---
-    st.subheader("📋 Closed-Loop Retraining Policy")
+    # --- Retraining status ---
+    st.subheader("📋 Curation and retraining status")
     st.markdown(
         """
-        1. **Hard-Case Accumulation**: Model must accumulate at least 10 verified failure cases before retraining is unlocked.
-        2. **Human Approval Gate**: Retraining cannot start without explicit interactive confirmation.
-        3. **Regression Safety**: Fine-tuned weights must be validated against the clean benchmark to ensure no catastrophic forgetting.
+        This dashboard view does not approve annotations, export a training dataset,
+        or start retraining. A separate, reviewed curation and evaluation process is
+        required before candidate examples can be used to change model weights.
         """
     )
 
 st.divider()
-st.caption("Perceptron | Closed-Loop Agentic Perception Stress-Testing & Retraining Framework")
+st.caption("Perceptron | Adaptive IDD-AW perception stress-testing")

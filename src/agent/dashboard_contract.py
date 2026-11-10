@@ -19,13 +19,17 @@ class CampaignEvent(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: Literal[1] = 1
+    schema_version: Literal[1, 2] = 2
     event_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     campaign_id: str
     iteration: int = Field(ge=0)
     event_type: str
     timestamp: str
     status: str
+    sequence: int | None = Field(default=None, ge=1)
+    stage_id: str | None = None
+    stage_name: str | None = None
+    duration_ms: int | None = Field(default=None, ge=0)
     payload: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -34,7 +38,7 @@ class CampaignDashboardData(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: Literal[1] = 1
+    schema_version: Literal[1, 2] = 2
     campaign_id: str
     status: str
     current_iteration: int = Field(ge=0)
@@ -71,22 +75,34 @@ def append_campaign_event(
     status: str,
     payload: dict[str, Any] | None = None,
     timestamp: str,
+    stage_id: str | None = None,
+    stage_name: str | None = None,
+    duration_ms: int | None = None,
 ) -> dict[str, Any]:
     """Append one validated event to the campaign's versioned JSONL stream."""
+    path = Path(campaign_dir) / "metadata" / "events.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    existing_sequences = [
+        event.sequence or index
+        for index, event in enumerate(_read_events(path, campaign_id), start=1)
+    ]
     event = CampaignEvent(
         campaign_id=campaign_id,
         iteration=iteration,
         event_type=event_type,
         timestamp=timestamp,
         status=status,
+        sequence=max(existing_sequences, default=0) + 1,
+        stage_id=stage_id,
+        stage_name=stage_name,
+        duration_ms=duration_ms,
         payload=payload or {},
     )
-    path = Path(campaign_dir) / "metadata" / "events.jsonl"
-    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8", newline="\n") as file:
         file.write(event.model_dump_json())
         file.write("\n")
         file.flush()
+        os.fsync(file.fileno())
     return event.model_dump(mode="json")
 
 
@@ -107,6 +123,12 @@ def _read_events(path: Path, campaign_id: str) -> list[CampaignEvent]:
             raise ValueError(f"Invalid event at {path}:{line_number}: {exc}") from exc
         if event.campaign_id != campaign_id:
             raise ValueError(f"Event campaign ID does not match {campaign_id!r}: {path}:{line_number}")
+        if event.sequence is None:
+            event.sequence = len(events) + 1
+        if event.sequence is not None and events:
+            previous_sequence = events[-1].sequence
+            if previous_sequence is not None and event.sequence <= previous_sequence:
+                raise ValueError(f"Non-monotonic event sequence at {path}:{line_number}")
         events.append(event)
     return events
 

@@ -6,6 +6,7 @@ import os
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter
 from typing import Any, Callable, Mapping
 
 from langgraph.graph import END, START, StateGraph
@@ -70,6 +71,33 @@ def build_perception_campaign_graph(
         operation: Callable[[AgentCampaignState], dict[str, Any]],
     ) -> Callable[[AgentCampaignState], dict[str, Any]]:
         def node(state: AgentCampaignState) -> dict[str, Any]:
+            started_at = datetime.now(timezone.utc).isoformat()
+            started_clock = perf_counter()
+            event_dir = state.get("campaign_dir")
+            event_campaign_id = state.get("campaign_id")
+            if not event_dir and isinstance(state.get("config"), dict):
+                try:
+                    event_config = AgentCampaignConfig.model_validate(state["config"])
+                except Exception:
+                    event_config = None
+                if event_config is not None:
+                    event_dir = str(
+                        Path(event_config.output_dir).expanduser().resolve()
+                        / event_config.campaign_id
+                    )
+                    event_campaign_id = event_config.campaign_id
+            iteration = state.get("iteration", 0)
+            if event_dir and event_campaign_id:
+                append_campaign_event(
+                    event_dir,
+                    campaign_id=event_campaign_id,
+                    iteration=iteration,
+                    event_type="stage_started",
+                    status="running",
+                    stage_id=stage_name,
+                    stage_name=stage_name.replace("_", " ").title(),
+                    timestamp=started_at,
+                )
             try:
                 updates = dict(operation(state))
                 stage_result = updates.pop("_stage_status", "completed")
@@ -106,6 +134,19 @@ def build_perception_campaign_graph(
                     iteration=state.get("iteration", 0),
                     event_type=_stage_event_type(stage_name),
                     status=stage_result,
+                    payload=payload,
+                    timestamp=datetime.now(timezone.utc).isoformat(),
+                )
+            if event_dir and event_campaign_id:
+                append_campaign_event(
+                    event_dir,
+                    campaign_id=event_campaign_id,
+                    iteration=iteration,
+                    event_type="stage_completed",
+                    status=stage_result,
+                    stage_id=stage_name,
+                    stage_name=stage_name.replace("_", " ").title(),
+                    duration_ms=max(0, round((perf_counter() - started_clock) * 1000)),
                     payload=payload,
                     timestamp=datetime.now(timezone.utc).isoformat(),
                 )
@@ -545,7 +586,13 @@ def build_perception_campaign_graph(
                 campaign_dir,
                 campaign_id=state.get("campaign_id", ""),
                 iteration=state.get("iteration", 0),
-                event_type="campaign_completed" if status == "completed" else "campaign_finished",
+                event_type=(
+                    "campaign_completed"
+                    if status == "completed"
+                    else "campaign_failed"
+                    if status == "failed"
+                    else "campaign_finished"
+                ),
                 status=status,
                 payload={
                     "iterations_completed": report["iterations_completed"],
@@ -560,7 +607,7 @@ def build_perception_campaign_graph(
         return {"status": status, "final_report": report}
 
     workflow = StateGraph(AgentCampaignState)
-    workflow.add_node("initialize_campaign", initialize)
+    workflow.add_node("initialize_campaign", guarded("initialize_campaign", initialize))
     workflow.add_node("select_domain_adapter", guarded("select_domain_adapter", select_adapter))
     workflow.add_node("validate_configuration", guarded("validate_configuration", validate))
     workflow.add_node("load_detector", guarded("load_detector", load_detector))
@@ -577,8 +624,11 @@ def build_perception_campaign_graph(
         "validate_adaptive_decision",
         guarded("validate_adaptive_decision", validate_adaptive_decision),
     )
-    workflow.add_node("record_failed_iteration", record_failed_iteration)
-    workflow.add_node("finalize_campaign", finalize)
+    workflow.add_node(
+        "record_failed_iteration",
+        guarded("record_failed_iteration", record_failed_iteration),
+    )
+    workflow.add_node("finalize_campaign", guarded("finalize_campaign", finalize))
 
     workflow.add_edge(START, "initialize_campaign")
 
@@ -666,7 +716,7 @@ def build_perception_campaign_graph(
             "adaptive_decision": {},
         }
 
-    workflow.add_node("next_iteration", next_iteration)
+    workflow.add_node("next_iteration", guarded("next_iteration", next_iteration))
     workflow.add_conditional_edges("summarize_iteration", after_summary)
     workflow.add_edge("next_iteration", "generate_scenarios")
     workflow.add_edge("record_failed_iteration", "finalize_campaign")
