@@ -472,7 +472,7 @@ When committing to this repository:
 
 ---
 
-## 13. Adaptive Shared-Graph Campaigns (Commit 3)
+## 13. Adaptive Shared-Graph Campaigns
 
 The shared LangGraph campaign can adapt driving stress conditions between
 iterations using paired source/transformed detector diagnostics. The policy
@@ -486,7 +486,7 @@ Real CPU campaigns were completed against the IDD-AW validation split and
 robustness run, and a 4-iteration failure-discovery run. Each completed without
 campaign errors. The evidence details, commands, checkpoint/data inventory,
 paired diagnostic counts, and limitations are documented in
-[`docs/COMMIT3_ADAPTIVE_AGENT.md`](docs/COMMIT3_ADAPTIVE_AGENT.md); local run
+[`docs/COMMIT3_ADAPTIVE_AGENT.md`](docs/ADAPTIVE_AGENT.md); local run
 reports are under `artifacts/commit3_adaptive_experiments/`.
 
 These results are sampled paired diagnostics, not formal mAP benchmarks or
@@ -495,11 +495,11 @@ which require visual review before they can be considered ground truth. VLM
 adjudication and hard-case persistence were skipped, regression was unavailable
 without compatible benchmark reports, and no cases were human-approved for
 dataset export or retraining. The optional VLM was not called. The full test
-suite result after Commit 3 changes was **238 passed, 8 skipped**.
+suite result is **238 passed, 8 skipped**.
 
 ---
 
-## 14. Integrated IDD-AW Dashboard Campaigns (Commit 4)
+## 14. Integrated IDD-AW Dashboard Campaigns
 
 The existing Streamlit dashboard now has a campaign runner connected to the
 shared LangGraph through a local background API. It validates IDD-AW campaign
@@ -523,11 +523,11 @@ Set-Location $RepoRoot
 ```
 
 Then open `http://127.0.0.1:8501`. See
-[`docs/COMMIT4_MVP_DASHBOARD.md`](docs/COMMIT4_MVP_DASHBOARD.md) for API/event
+[`docs/Dashboard User Guide.md`](docs/Dashboard User Guide.md) for API/event
 contracts and known limits, and
-[`docs/PERCEPTRON_MVP_DEMO_GUIDE.md`](docs/PERCEPTRON_MVP_DEMO_GUIDE.md) for a
+[`docs/Dashboard User Guide.md`](docs/Dashboard User Guide.md) for a
 step-by-step project-review demonstration. The beginner-friendly
-[`docs/DASHBOARD_USER_GUIDE.md`](docs/DASHBOARD_USER_GUIDE.md) explains the
+[`docs/Dashboard User Guide.md`](docs/Dashboard User Guide.md) explains the
 dashboard sections, settings, workflow, metrics, report fields, limitations,
 and troubleshooting. The local API binds to loopback;
 pause/cancel are unavailable because inference has no safe interrupt boundary.
@@ -540,5 +540,5 @@ During the latter run, the browser showed the actual configuration-validation
 graph node as active. Reports, snapshots, ordered events, and generated images
 are persisted under the corresponding `artifacts/dashboard_campaigns/`
 directories; results remain diagnostic and do not claim model improvement.
-The current full repository suite result after Commit 4 and its final API
+The current full repository suite result and its final API
 hardening is **246 passed, 8 skipped**.
