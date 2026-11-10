@@ -11,6 +11,8 @@ from typing import Any, Callable, Mapping
 from langgraph.graph import END, START, StateGraph
 
 from src.agent.adapters import DomainAdapter
+from src.agent.adaptive_policy import AdaptiveDecision, aggregate_paired_evidence, decide_next_condition
+from src.agent.dashboard_contract import append_campaign_event, write_campaign_dashboard_snapshot
 from src.agent.orchestration_state import AgentCampaignConfig, AgentCampaignState
 from src.evaluation.regression_gate import evaluate_regression
 
@@ -69,7 +71,8 @@ def build_perception_campaign_graph(
     ) -> Callable[[AgentCampaignState], dict[str, Any]]:
         def node(state: AgentCampaignState) -> dict[str, Any]:
             try:
-                updates = operation(state)
+                updates = dict(operation(state))
+                stage_result = updates.pop("_stage_status", "completed")
             except Exception as exc:
                 errors = list(state.get("errors", []))
                 errors.append({
@@ -79,21 +82,119 @@ def build_perception_campaign_graph(
                     "message": str(exc),
                     "timestamp": datetime.now(timezone.utc).isoformat(),
                 })
-                return {
+                result = {
                     "status": "failed",
                     "errors": errors,
                     "stage_status": {**state.get("stage_status", {}), stage_name: "failed"},
                 }
-            return {
-                **updates,
-                "stage_status": {
-                    **state.get("stage_status", {}),
-                    stage_name: "completed",
-                },
-            }
+                stage_result = "failed"
+                payload = {"error_type": type(exc).__name__, "message": str(exc)}
+            else:
+                result = {
+                    **updates,
+                    "stage_status": {
+                        **state.get("stage_status", {}),
+                        stage_name: stage_result,
+                    },
+                }
+                payload = _event_payload(stage_name, updates)
+            campaign_dir = state.get("campaign_dir")
+            if campaign_dir:
+                append_campaign_event(
+                    campaign_dir,
+                    campaign_id=state.get("campaign_id", ""),
+                    iteration=state.get("iteration", 0),
+                    event_type=_stage_event_type(stage_name),
+                    status=stage_result,
+                    payload=payload,
+                    timestamp=datetime.now(timezone.utc).isoformat(),
+                )
+            return result
 
         node.__name__ = stage_name
         return node
+
+    def _event_payload(stage_name: str, updates: dict[str, Any]) -> dict[str, Any]:
+        if stage_name == "adaptive_decision":
+            return {"decision": updates.get("adaptive_decision", {})}
+        if stage_name == "generate_scenarios":
+            scenarios = updates.get("scenarios", [])
+            return {
+                "scenario_count": len(scenarios),
+                "transformations": sorted({
+                    item.get("transformation", "") for item in scenarios
+                }),
+                "generation_failure_count": len(updates.get("generation_failures", [])),
+            }
+        if stage_name == "run_inference":
+            return {"scenario_count": len(updates.get("detections", []))}
+        if stage_name == "evaluate_results":
+            return {"evaluation": updates.get("evaluation_result", {})}
+        if stage_name == "regression_gate":
+            return {"regression": updates.get("regression_result", {})}
+        if stage_name in {"vlm_adjudication", "persist_hard_cases"}:
+            key = "adjudications" if stage_name == "vlm_adjudication" else "hard_case_results"
+            return {"records": updates.get(key, [])}
+        return {}
+
+    def _stage_event_type(stage_name: str) -> str:
+        return {
+            "select_domain_adapter": "adapter_selected",
+            "validate_configuration": "configuration_validated",
+            "load_detector": "detector_loaded",
+            "generate_scenarios": "scenario_generation",
+            "run_inference": "inference",
+            "analyze_failures": "failure_analysis",
+            "vlm_adjudication": "vlm_adjudication",
+            "persist_hard_cases": "hard_case_storage",
+            "evaluate_results": "evaluation",
+            "regression_gate": "regression",
+            "adaptive_decision": "adaptive_decision_generated",
+            "validate_adaptive_decision": "adaptive_decision_validated",
+        }.get(stage_name, stage_name)
+
+    def _iteration_summary(state: AgentCampaignState) -> dict[str, Any]:
+        return {
+            "iteration": state["iteration"],
+            "domain": state["domain"],
+            "objective": state["objective"],
+            "scenarios": state.get("scenarios", []),
+            "generation_failures": state.get("generation_failures", []),
+            "detection_count": sum(
+                len(item.get("transformed_detections", []))
+                for item in state.get("detections", [])
+            ),
+            "failure_analysis": state.get("failure_analysis", []),
+            "adjudications": state.get("adjudications", []),
+            "hard_case_results": state.get("hard_case_results", []),
+            "evaluation": state.get("evaluation_result", {}),
+            "adaptive_evidence": aggregate_paired_evidence(state.get("failure_analysis", [])),
+            "regression": state.get("regression_result", {}),
+            "adaptive_decision": (
+                state.get("adaptive_decision")
+                if state.get("adaptive_decision", {}).get("iteration") == state["iteration"] + 1
+                else None
+            ),
+            "stage_status": state.get("stage_status", {}),
+            "errors": [
+                error for error in state.get("errors", [])
+                if error.get("iteration") == state["iteration"]
+            ],
+            "warnings": [
+                warning for warning in state.get("warnings", [])
+                if warning.get("iteration") == state["iteration"]
+            ],
+            "status": (
+                "completed_with_errors"
+                if any(error.get("iteration") == state["iteration"] for error in state.get("errors", []))
+                else (
+                    "completed_with_errors"
+                    if any(warning.get("iteration") == state["iteration"] for warning in state.get("warnings", []))
+                    else "completed"
+                )
+            ),
+            "completed_at": datetime.now(timezone.utc).isoformat(),
+        }
 
     def initialize(state: AgentCampaignState) -> dict[str, Any]:
         try:
@@ -133,7 +234,34 @@ def build_perception_campaign_graph(
                 (number for number in range(1, config.max_iterations + 1) if number not in completed),
                 config.max_iterations + 1,
             )
-            return {
+            adaptive_decisions = [
+                item["adaptive_decision"]
+                for item in history
+                if isinstance(item.get("adaptive_decision"), dict)
+            ]
+            active_transformations = list(config.transformations)
+            active_severity = config.severity
+            if 1 < iteration <= config.max_iterations:
+                prior_decision = next(
+                    (
+                        item["adaptive_decision"]
+                        for item in reversed(history)
+                        if isinstance(item.get("adaptive_decision"), dict)
+                        and item["adaptive_decision"].get("iteration") == iteration
+                    ),
+                    None,
+                )
+                if prior_decision:
+                    validated = AdaptiveDecision.model_validate(prior_decision)
+                    active_transformations = list(validated.selected_transformations)
+                    active_severity = validated.severity
+                else:
+                    prior_warnings.append({
+                        "stage": "adaptive_decision",
+                        "iteration": iteration,
+                        "reason": "No persisted decision for the next iteration; using configured initial conditions.",
+                    })
+            updates = {
                 "config": serialized_config,
                 "campaign_id": config.campaign_id,
                 "domain": config.domain,
@@ -147,7 +275,27 @@ def build_perception_campaign_graph(
                 "warnings": prior_warnings,
                 "stage_status": {"initialize": "completed"},
                 "started_at": datetime.now(timezone.utc).isoformat(),
+                "active_transformations": active_transformations,
+                "active_severity": active_severity,
+                "adaptive_decisions": adaptive_decisions,
             }
+            append_campaign_event(
+                campaign_dir,
+                campaign_id=config.campaign_id,
+                iteration=max(0, iteration),
+                event_type="campaign_initialized",
+                status="resumed" if history else "started",
+                payload={
+                    "objective": config.objective,
+                    "domain": config.domain,
+                    "max_iterations": config.max_iterations,
+                    "initial_transformations": config.transformations,
+                    "dataset_config": str(config.dataset_config),
+                    "checkpoint": config.checkpoint_path,
+                },
+                timestamp=updates["started_at"],
+            )
+            return updates
         except Exception as exc:
             errors = list(state.get("errors", []))
             errors.append({
@@ -182,8 +330,12 @@ def build_perception_campaign_graph(
 
     def generate(state: AgentCampaignState) -> dict[str, Any]:
         config = AgentCampaignConfig.model_validate(state["config"])
+        iteration_config = config.model_copy(update={
+            "transformations": state.get("active_transformations", config.transformations),
+            "severity": state.get("active_severity", config.severity),
+        })
         output = adapter_for(state).generate_scenarios(
-            config, state["iteration"], Path(state["campaign_dir"])
+            iteration_config, state["iteration"], Path(state["campaign_dir"])
         )
         warnings = list(state.get("warnings", []))
         warnings.extend({
@@ -212,14 +364,20 @@ def build_perception_campaign_graph(
 
     def adjudicate(state: AgentCampaignState) -> dict[str, Any]:
         adjudications = adapter_for(state).adjudicate_failures(state.get("failure_analysis", []))
-        return {"adjudications": adjudications}
+        statuses = {item.get("adjudication_status", item.get("status")) for item in adjudications}
+        skipped_statuses = {"skipped", "not_configured", "no_failure_detected"}
+        return {
+            "adjudications": adjudications,
+            "_stage_status": "skipped" if not adjudications or statuses.issubset(skipped_statuses) else "completed",
+        }
 
     def persist(state: AgentCampaignState) -> dict[str, Any]:
         config = AgentCampaignConfig.model_validate(state["config"])
         records = adapter_for(state).persist_hard_cases(
             config, state.get("adjudications", [])
         )
-        return {"hard_case_results": records}
+        skipped = not records or all(item.get("status") == "skipped" for item in records)
+        return {"hard_case_results": records, "_stage_status": "skipped" if skipped else "completed"}
 
     def evaluate(state: AgentCampaignState) -> dict[str, Any]:
         return {
@@ -235,56 +393,36 @@ def build_perception_campaign_graph(
             return {"regression_result": {
                 "status": "unavailable",
                 "reason": "No candidate and compatible baseline benchmark pair was supplied.",
-            }}
+            }, "_stage_status": "skipped"}
         if not baseline_path or not candidate_path:
             return {"regression_result": {
                 "status": "unavailable",
                 "reason": "Both baseline_benchmark and candidate_benchmark are required.",
-            }}
+            }, "_stage_status": "skipped"}
         baseline = json.loads(Path(baseline_path).expanduser().read_text(encoding="utf-8"))
         candidate = json.loads(Path(candidate_path).expanduser().read_text(encoding="utf-8"))
         return {"regression_result": evaluate_regression(baseline, candidate)}
 
     def summarize_iteration(state: AgentCampaignState) -> dict[str, Any]:
-        completed_at = datetime.now(timezone.utc).isoformat()
-        summary = {
-            "iteration": state["iteration"],
-            "domain": state["domain"],
-            "objective": state["objective"],
-            "scenarios": state.get("scenarios", []),
-            "generation_failures": state.get("generation_failures", []),
-            "detection_count": sum(
-                len(item.get("transformed_detections", []))
-                for item in state.get("detections", [])
-            ),
-            "failure_analysis": state.get("failure_analysis", []),
-            "adjudications": state.get("adjudications", []),
-            "hard_case_results": state.get("hard_case_results", []),
-            "evaluation": state.get("evaluation_result", {}),
-            "regression": state.get("regression_result", {}),
-            "stage_status": state.get("stage_status", {}),
-            "errors": [
-                error for error in state.get("errors", [])
-                if error.get("iteration") == state["iteration"]
-            ],
-            "warnings": [
-                warning for warning in state.get("warnings", [])
-                if warning.get("iteration") == state["iteration"]
-            ],
-            "status": (
-                "completed_with_errors"
-                if any(error.get("iteration") == state["iteration"] for error in state.get("errors", []))
-                else (
-                    "completed_with_errors"
-                    if any(warning.get("iteration") == state["iteration"] for warning in state.get("warnings", []))
-                    else "completed"
-                )
-            ),
-            "completed_at": completed_at,
-        }
+        summary = _iteration_summary(state)
         history = [*state.get("history", []), summary]
         history_path = Path(state["campaign_dir"]) / "metadata" / "campaign_history.json"
         _atomic_json(history_path, {"campaign_id": state["campaign_id"], "iterations": history})
+        append_campaign_event(
+            state["campaign_dir"],
+            campaign_id=state["campaign_id"],
+            iteration=state["iteration"],
+            event_type="iteration_completed",
+            status=summary["status"],
+            payload={
+                "transformations": sorted({
+                    item.get("transformation", "") for item in summary["scenarios"]
+                }),
+                "valid_pairs": summary["adaptive_evidence"]["valid_pairs"],
+                "degradation_score": summary["adaptive_evidence"]["robustness_degradation_score"],
+            },
+            timestamp=summary["completed_at"],
+        )
         return {
             "iteration_summary": summary,
             "history": history,
@@ -317,7 +455,50 @@ def build_perception_campaign_graph(
                 Path(campaign_dir) / "metadata" / "campaign_history.json",
                 {"campaign_id": state.get("campaign_id"), "iterations": history},
             )
+            append_campaign_event(
+                campaign_dir,
+                campaign_id=state.get("campaign_id", ""),
+                iteration=iteration,
+                event_type="iteration_failed",
+                status="failed",
+                payload={"errors": summary["errors"], "stage_status": summary["stage_status"]},
+                timestamp=summary["completed_at"],
+            )
         return {"history": history, "iteration_summary": summary}
+
+    def adaptive_decision(state: AgentCampaignState) -> dict[str, Any]:
+        config = AgentCampaignConfig.model_validate(state["config"])
+        decision = decide_next_condition(
+            campaign_id=state["campaign_id"],
+            objective=config.objective,
+            next_iteration=state["iteration"] + 1,
+            seed=config.seed,
+            current_severity=state.get("active_severity", config.severity),
+            supported_transformations=list(adapter_for(state).get_available_transformations()),
+            history=state.get("history", []),
+            current_iteration_record=_iteration_summary(state),
+        )
+        return {"adaptive_decision": decision.model_dump(mode="json")}
+
+    def validate_adaptive_decision(state: AgentCampaignState) -> dict[str, Any]:
+        decision = AdaptiveDecision.model_validate(state["adaptive_decision"])
+        config = AgentCampaignConfig.model_validate(state["config"])
+        supported = set(adapter_for(state).get_available_transformations())
+        if decision.campaign_id != state["campaign_id"]:
+            raise ValueError("Adaptive decision campaign ID does not match the active campaign")
+        if decision.objective != config.objective:
+            raise ValueError("Adaptive decision objective does not match the active campaign")
+        if decision.iteration != state["iteration"] + 1:
+            raise ValueError("Adaptive decision does not target the next campaign iteration")
+        if not set(decision.selected_transformations).issubset(supported):
+            raise ValueError("Adaptive decision selected an unsupported transformation")
+        decisions = [*state.get("adaptive_decisions", []), decision.model_dump(mode="json")]
+        return {
+            "adaptive_decision": decision.model_dump(mode="json"),
+            "active_transformations": list(decision.selected_transformations),
+            "active_severity": decision.severity,
+            "adaptive_decisions": decisions,
+        }
 
     def finalize(state: AgentCampaignState) -> dict[str, Any]:
         errors = list(state.get("errors", []))
@@ -345,6 +526,12 @@ def build_perception_campaign_graph(
             "history": state.get("history", []),
             "errors": errors,
             "warnings": warnings,
+            "dataset_info": state.get("dataset_info", {}),
+            "checkpoint_path": state.get("dataset_info", {}).get("checkpoint_path"),
+            "initial_transformations": AgentCampaignConfig.model_validate(
+                state["config"]
+            ).transformations,
+            "adaptive_decisions": state.get("adaptive_decisions", []),
             "final_regression": state.get("regression_result", {
                 "status": "unavailable",
                 "reason": "No iteration evaluation was completed.",
@@ -354,6 +541,22 @@ def build_perception_campaign_graph(
         }
         if campaign_dir:
             _atomic_json(Path(campaign_dir) / "final_report.json", report)
+            append_campaign_event(
+                campaign_dir,
+                campaign_id=state.get("campaign_id", ""),
+                iteration=state.get("iteration", 0),
+                event_type="campaign_completed" if status == "completed" else "campaign_finished",
+                status=status,
+                payload={
+                    "iterations_completed": report["iterations_completed"],
+                    "iterations_requested": report["iterations_requested"],
+                    "final_report": str(Path(campaign_dir) / "final_report.json"),
+                },
+                timestamp=report["completed_at"],
+            )
+            write_campaign_dashboard_snapshot(
+                Path(campaign_dir).parent, state["campaign_id"]
+            )
         return {"status": status, "final_report": report}
 
     workflow = StateGraph(AgentCampaignState)
@@ -369,6 +572,11 @@ def build_perception_campaign_graph(
     workflow.add_node("evaluate_results", guarded("evaluate_results", evaluate))
     workflow.add_node("regression_gate", guarded("regression_gate", regression))
     workflow.add_node("summarize_iteration", guarded("summarize_iteration", summarize_iteration))
+    workflow.add_node("adaptive_decision", guarded("adaptive_decision", adaptive_decision))
+    workflow.add_node(
+        "validate_adaptive_decision",
+        guarded("validate_adaptive_decision", validate_adaptive_decision),
+    )
     workflow.add_node("record_failed_iteration", record_failed_iteration)
     workflow.add_node("finalize_campaign", finalize)
 
@@ -402,8 +610,25 @@ def build_perception_campaign_graph(
             return next_stage
         return route
 
-    for current, following in stages:
+    for current, following in stages[:-1]:
         workflow.add_conditional_edges(current, stage_route(current, following))
+
+    def after_regression(state: AgentCampaignState) -> str:
+        if state.get("status") == "failed":
+            return "record_failed_iteration"
+        if state["iteration"] < state["max_iterations"]:
+            return "adaptive_decision"
+        return "summarize_iteration"
+
+    workflow.add_conditional_edges("regression_gate", after_regression)
+    workflow.add_conditional_edges(
+        "adaptive_decision",
+        stage_route("adaptive_decision", "validate_adaptive_decision"),
+    )
+    workflow.add_conditional_edges(
+        "validate_adaptive_decision",
+        stage_route("validate_adaptive_decision", "summarize_iteration"),
+    )
 
     def after_summary(state: AgentCampaignState) -> str:
         if state.get("status") == "failed":
@@ -413,8 +638,21 @@ def build_perception_campaign_graph(
         return "finalize_campaign"
 
     def next_iteration(state: AgentCampaignState) -> dict[str, Any]:
+        next_number = state["iteration"] + 1
+        append_campaign_event(
+            state["campaign_dir"],
+            campaign_id=state["campaign_id"],
+            iteration=next_number,
+            event_type="next_iteration_started",
+            status="running",
+            payload={
+                "transformations": state.get("active_transformations", []),
+                "severity": state.get("active_severity"),
+            },
+            timestamp=datetime.now(timezone.utc).isoformat(),
+        )
         return {
-            "iteration": state["iteration"] + 1,
+            "iteration": next_number,
             "status": "running",
             "stage_status": {},
             "scenarios": [],
@@ -425,6 +663,7 @@ def build_perception_campaign_graph(
             "hard_case_results": [],
             "evaluation_result": {},
             "regression_result": {},
+            "adaptive_decision": {},
         }
 
     workflow.add_node("next_iteration", next_iteration)

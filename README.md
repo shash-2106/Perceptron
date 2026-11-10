@@ -139,6 +139,12 @@ cp .env.example .env
 ```bash
 python src/perception/convert_pcb.py
 ```
+The converter expects the original dataset under
+`data/raw/pcb/DeepPCB/{train,valid,test}/images` and matching `labels`
+directories. It converts available labeled samples into
+`data/processed/pcb/images/{train,val}` and `labels/{train,val}`; it does not
+download the dataset. Confirm the raw input exists before running it: creating
+an output directory is not evidence that images or annotations were converted.
 
 #### Domain 2: IDD-AW (Indian Driving Dataset - Adverse Weather)
 1. Download `iddaw.tar.gz` from the official [INSAAN portal](https://insaan.iiit.ac.in).
@@ -215,6 +221,72 @@ python scripts/run_eval.py \
     --output experiments/domain2_driving/baseline_eval.json \
     --split val
 ```
+
+### PCB shared-campaign readiness
+
+The PCB campaign uses the shared LangGraph workflow and `PCBAdapter`; the adapter
+does not fall back to the driving checkpoint or silently substitute another
+dataset split. The default configuration is
+[`configs/domain1_pcb.yaml`](configs/domain1_pcb.yaml), which currently names
+`data/processed/pcb` as its dataset root and `images/train` and `images/val` as
+its splits.
+
+In the repository/workspace inspected for this validation, the configured
+processed dataset is absent. The converter's expected raw source,
+`data/raw/pcb/DeepPCB`, and the PCB training script's source,
+`src/perception/dataset`, are also absent. The available PCB split counts in that
+workspace were:
+
+| Split | Images | Matching YOLO label files |
+|---|---:|---:|
+| train | 0 | 0 |
+| val | 0 | 0 |
+| test | 0 | 0 (no test split is configured or present) |
+
+These are local workspace findings, not claims about other machines or the
+historical benchmark artifacts in this README. No configuration path was changed
+to a guessed location, no placeholder directories or annotations were created,
+and no real PCB smoke campaign was run. A real campaign must wait until the
+actual dataset is available and its existing split layout is confirmed. If only
+a genuine test split is available, pass `--dataset-split test` explicitly for
+diagnostic inference; do not describe it as validation or training evaluation.
+When labels are missing, the adapter records ground truth as unavailable and
+does not infer failures or evaluation metrics from predictions alone.
+
+Both `experiments/domain1_pcb/best.pt` and `experiments/domain1_pcb/last.pt`
+were successfully loaded with Ultralytics as detection checkpoints. Each exposes
+the six PCB classes configured in the dataset YAML, in order: `Open`, `Short`,
+`Mousebite`, `Spur`, `Missing-hole`, and `Copper`. `PCBAdapter` defaults to
+`experiments/domain1_pcb/best.pt`; its supported transformations are
+`lighting_variations`, `reflections`, `blur`, and `occlusion`. The adapter
+validates checkpoint class names against dataset classes before inference.
+
+PCB adapter regression tests cover configured-path and split resolution,
+missing-split errors without test-split substitution, best-checkpoint/class
+compatibility, supported image discovery, missing-annotation handling, and
+shared-graph integration. The tests use temporary fixtures for controlled unit
+coverage; the real-dataset test is skipped when the configured split is absent.
+The last recorded validation run was:
+
+```powershell
+python -m pytest tests/agentic_validation -v
+# 32 passed, 1 skipped
+
+python -m pytest -q
+# 225 passed, 8 skipped
+```
+
+These test results do not constitute a real PCB inference run. For a smoke
+campaign after installing the actual dataset at the paths declared by the YAML,
+use only supported transformations and the PCB checkpoint explicitly:
+
+```powershell
+python -m scripts.run_perceptron_agent --domain pcb --config configs/domain1_pcb.yaml --dataset-split val --objective discover_failures --max-iterations 1 --images-per-iteration 2 --transforms lighting_variations blur --seed 42 --checkpoint experiments/domain1_pcb/best.pt --output-dir artifacts/agent_campaigns
+```
+
+The campaign should only be reported as a successful real smoke run after its
+report confirms the PCB adapter, the selected dataset split, the PCB checkpoint,
+real source images, and completed model inference.
 
 ---
 
@@ -397,3 +469,30 @@ When committing to this repository:
 2. **Never commit raw data**: Ensure `data/` and all archives (`*.zip`, `*.tar.gz`) remain untracked.
 3. **Commit evaluation metrics**: Always record benchmark runs using `scripts/run_eval.py` into `experiments/{domain}/baseline_eval.json`.
 4. **Secrets protection**: Never commit `.env` or credentials. Use `.env.example` as a template.
+
+---
+
+## 13. Adaptive Shared-Graph Campaigns (Commit 3)
+
+The shared LangGraph campaign can adapt driving stress conditions between
+iterations using paired source/transformed detector diagnostics. The policy
+records each choice, its evidence, and campaign history without creating a
+second graph. A versioned dashboard snapshot and event stream are written to
+each campaign's `metadata/` directory. The current Streamlit UI does not yet
+consume these files.
+
+Real CPU campaigns were completed against the IDD-AW validation split and
+`iddaw_yolov8m_baseline/weights/best.pt`: a 2-iteration smoke run, a 10-iteration
+robustness run, and a 4-iteration failure-discovery run. Each completed without
+campaign errors. The evidence details, commands, checkpoint/data inventory,
+paired diagnostic counts, and limitations are documented in
+[`docs/COMMIT3_ADAPTIVE_AGENT.md`](docs/COMMIT3_ADAPTIVE_AGENT.md); local run
+reports are under `artifacts/commit3_adaptive_experiments/`.
+
+These results are sampled paired diagnostics, not formal mAP benchmarks or
+evidence of model improvement. Transformations inherit original annotations,
+which require visual review before they can be considered ground truth. VLM
+adjudication and hard-case persistence were skipped, regression was unavailable
+without compatible benchmark reports, and no cases were human-approved for
+dataset export or retraining. The optional VLM was not called. The full test
+suite result after Commit 3 changes was **238 passed, 8 skipped**.

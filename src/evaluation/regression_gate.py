@@ -14,6 +14,11 @@ DEFAULT_TOLERANCES = {
     "map50_95": 0.01,
 }
 
+_METRIC_ALIASES = {
+    "map50": ("map50", "mAP50"),
+    "map50_95": ("map50_95", "mAP50_95"),
+}
+
 
 def load_json(path: str | Path) -> dict[str, Any]:
     with Path(path).open("r", encoding="utf-8") as file:
@@ -82,8 +87,15 @@ def evaluate_regression(
     failures = []
 
     for metric, max_drop in tolerances.items():
-        baseline_value = baseline_metrics.get(metric)
-        candidate_value = candidate_metrics.get(metric)
+        aliases = _METRIC_ALIASES.get(metric, (metric,))
+        baseline_value = next(
+            (baseline_metrics[name] for name in aliases if name in baseline_metrics),
+            None,
+        )
+        candidate_value = next(
+            (candidate_metrics[name] for name in aliases if name in candidate_metrics),
+            None,
+        )
 
         if baseline_value is None or candidate_value is None:
             metric_results[metric] = {

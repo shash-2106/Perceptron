@@ -8,6 +8,7 @@ from typing import Any, Callable
 import cv2
 import yaml
 
+from src.agent.adaptive_policy import aggregate_paired_evidence
 from src.agent.orchestration_state import AgentCampaignConfig
 from src.generation.core_generator import CampaignConfig as GeneratorConfig
 from src.generation.core_generator import CoreGenerator
@@ -242,7 +243,11 @@ class YoloDomainAdapter(DomainAdapter):
         generator = self._generators.get(config.campaign_id)
         if generator is None:
             raise RuntimeError("Adapter was not validated for this campaign")
-        result = generator.generate_iteration(iteration)
+        result = generator.generate_iteration(
+            iteration,
+            transformations=config.transformations,
+            severity=config.severity,
+        )
         failures = [item.model_dump(mode="json") for item in result.errors]
         if not result.generated_samples:
             detail = "; ".join(error["reason"] for error in failures) or "No scenarios were generated"
@@ -473,6 +478,7 @@ class YoloDomainAdapter(DomainAdapter):
             transformed_failure_count += int(transformed["is_failure"])
             for failure_type, count in transformed["failure_counts"].items():
                 failure_counts[failure_type] = failure_counts.get(failure_type, 0) + count
+        paired_metrics = aggregate_paired_evidence(analyses)
         return {
             "status": "diagnostic_only" if evaluated else "unavailable",
             "evaluated_samples": len(evaluated),
@@ -480,6 +486,7 @@ class YoloDomainAdapter(DomainAdapter):
             "source_samples_with_candidate_failures": source_failure_count,
             "transformed_samples_with_candidate_failures": transformed_failure_count,
             "transformed_failure_counts": failure_counts,
+            "paired_metrics": paired_metrics,
             "annotation_caveat": (
                 "Source labels are inherited by image-space transforms and require visual review. "
                 "These paired per-image diagnostics are not mAP, a formal benchmark, or evidence of model improvement."

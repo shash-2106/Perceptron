@@ -70,6 +70,13 @@ def _print_update(node: str, update: dict[str, Any]) -> None:
         print(f"  Evaluation status: {update.get('evaluation_result', {}).get('status')}")
     if node == "regression_gate":
         print(f"  Regression status: {update.get('regression_result', {}).get('status')}")
+    if node == "adaptive_decision":
+        decision = update.get("adaptive_decision", {})
+        print(
+            f"  Next condition: {', '.join(decision.get('selected_transformations', []))}; "
+            f"severity={decision.get('severity')}; strategy={decision.get('strategy')}"
+        )
+        print(f"  Reason: {decision.get('reason')}")
     if node == "finalize_campaign":
         report = update.get("final_report", {})
         print(f"Campaign status: {report.get('status')}")

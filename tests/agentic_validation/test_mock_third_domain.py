@@ -82,8 +82,11 @@ def test_new_adapter_does_not_change_shared_graph_structure(tmp_path: Path):
         "evaluate_results",
         "regression_gate",
         "summarize_iteration",
+        "adaptive_decision",
+        "validate_adaptive_decision",
         "next_iteration",
         "record_failed_iteration",
         "finalize_campaign",
     }
     assert node_names == expected_nodes
+    assert set(build_perception_campaign_graph({}).get_graph().nodes) == node_names

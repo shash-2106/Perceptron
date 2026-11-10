@@ -327,6 +327,7 @@ class CoreGenerator:
         iteration: int,
         transformations: list[str] | None = None,
         *,
+        severity: float | None = None,
         progress_callback: Callable[[str], None] | None = None,
     ) -> IterationResult:
         if iteration < 1 or iteration > self.config.max_iterations:
@@ -345,6 +346,9 @@ class CoreGenerator:
             )
         if len(set(requested)) != len(requested):
             raise ValueError("transformations must not contain duplicates")
+        selected_severity = self.config.severity if severity is None else float(severity)
+        if not 0.1 <= selected_severity <= 1.0:
+            raise ValueError("severity must be in [0.1, 1.0]")
 
         started = datetime.now(timezone.utc)
         start_time = time.perf_counter()
@@ -393,7 +397,7 @@ class CoreGenerator:
                         condition=transformation.replace("_", " "),
                         domain=self.config.domain,
                         output_dir=str(output_directory),
-                        severity=self.config.severity,
+                        severity=selected_severity,
                         seed=sample_seed,
                     )
                     generated_image = Path(engine_result["output_image"]).resolve()

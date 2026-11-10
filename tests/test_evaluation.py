@@ -232,6 +232,33 @@ def test_regression_gate_passes_within_tolerance(
     assert result["status"] == "PASS"
 
 
+def test_regression_gate_accepts_metrics_evaluator_map_key_casing(benchmark_data):
+    baseline = {
+        **benchmark_data,
+        "metrics": {"overall": {
+            "precision": 0.80,
+            "recall": 0.70,
+            "mAP50": 0.75,
+            "mAP50_95": 0.55,
+        }},
+    }
+    candidate = {
+        **baseline,
+        "metrics": {"overall": {
+            "precision": 0.80,
+            "recall": 0.70,
+            "mAP50": 0.75,
+            "mAP50_95": 0.55,
+        }},
+    }
+
+    result = evaluate_regression(baseline, candidate)
+
+    assert result["status"] == "PASS"
+    assert result["metrics"]["map50"]["status"] == "PASS"
+    assert result["metrics"]["map50_95"]["status"] == "PASS"
+
+
 def test_regression_gate_fails_beyond_tolerance(
     benchmark_data,
 ):

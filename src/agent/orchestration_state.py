@@ -54,6 +54,10 @@ class AgentCampaignState(TypedDict, total=False):
     status: str
     adapter_name: str
     campaign_dir: str
+    active_transformations: list[str]
+    active_severity: float
+    adaptive_decision: dict[str, Any]
+    adaptive_decisions: list[dict[str, Any]]
     dataset_info: dict[str, Any]
     scenarios: list[dict[str, Any]]
     generation_failures: list[dict[str, Any]]

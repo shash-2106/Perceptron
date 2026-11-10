@@ -150,6 +150,10 @@ def test_both_domains_use_the_same_shared_graph_and_keep_domain_metadata(
     assert result["evaluation_result"]["status"] == "diagnostic_only"
     assert result["adjudications"][0]["adjudication_status"] == "not_configured"
     assert result["hard_case_results"][0]["status"] == "skipped"
+    assert result["stage_status"]["vlm_adjudication"] == "skipped"
+    assert result["stage_status"]["persist_hard_cases"] == "skipped"
+    assert result["stage_status"]["regression_gate"] == "skipped"
+    assert "paired_metrics" in result["evaluation_result"]
     assert len(detectors[domain].calls) == 2
     assert Path(result["final_report"]["artifact_dir"], "final_report.json").is_file()
     assert all(
@@ -172,6 +176,39 @@ def test_shared_workflow_persists_iteration_history_and_final_report(tmp_path: P
     assert [record["iteration"] for record in history["iterations"]] == [1, 2]
     assert report["iterations_completed"] == 2
     assert [record["iteration"] for record in result["history"]] == [1, 2]
+
+
+def test_driving_campaign_adapts_conditions_between_iterations(tmp_path: Path):
+    adapters, _, driving_yaml, driving_pt, _, _ = _adapters(tmp_path)
+    config = _config(
+        tmp_path,
+        "driving",
+        driving_yaml,
+        driving_pt,
+        campaign_id="adaptive-driving",
+        transforms=["fog", "rain"],
+        iterations=3,
+    )
+
+    result = build_perception_campaign_graph(adapters).invoke(make_initial_state(config))
+    history = result["history"]
+    first_decision = history[0]["adaptive_decision"]
+    second_decision = history[1]["adaptive_decision"]
+
+    assert result["status"] == "completed"
+    assert {
+        scenario["transformation"] for scenario in history[0]["scenarios"]
+    } == {"fog", "rain"}
+    assert first_decision["iteration"] == 2
+    assert second_decision["iteration"] == 3
+    assert {
+        scenario["transformation"] for scenario in history[1]["scenarios"]
+    } == set(first_decision["selected_transformations"])
+    assert {
+        scenario["transformation"] for scenario in history[2]["scenarios"]
+    } == set(second_decision["selected_transformations"])
+    assert len(result["adaptive_decisions"]) == 2
+    assert result["final_report"]["adaptive_decisions"] == result["adaptive_decisions"]
 
 
 def test_one_compiled_graph_runs_both_domains_without_state_leakage(tmp_path: Path):

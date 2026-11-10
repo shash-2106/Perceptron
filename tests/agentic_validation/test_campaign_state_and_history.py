@@ -54,8 +54,12 @@ def test_prior_iterations_are_preserved_when_resuming_partial_campaign(tmp_path:
     history = json.loads(
         (metadata_dir / "campaign_history.json").read_text(encoding="utf-8")
     )
-    assert second["status"] == "completed"
+    assert second["status"] == "completed_with_errors"
     assert [item["iteration"] for item in history["iterations"]] == [1, 2]
+    assert any(
+        warning.get("stage") == "adaptive_decision"
+        for warning in second["final_report"]["warnings"]
+    )
 
 
 def test_initial_and_final_states_contain_references_not_model_or_image_arrays(tmp_path: Path):
