@@ -57,7 +57,6 @@ outputs/stress_benchmark/**/lighting_variations_*/
 outputs/stress_benchmark/**/reflections_*/
 outputs/stress_benchmark/**/failure_visualizations/
 *.cache
-
 # Temporary API debug dumps
 cosmos_headers.txt
 cosmos_response.json
