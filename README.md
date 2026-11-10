@@ -542,3 +542,7 @@ are persisted under the corresponding `artifacts/dashboard_campaigns/`
 directories; results remain diagnostic and do not claim model improvement.
 The current full repository suite result after Commit 4 and its final API
 hardening is **246 passed, 8 skipped**.
+
+For launch instructions, a walkthrough of the dashboard's headings, and
+definitions of its metrics and terminology, see the root-level
+[`Dashboard Guide.md`](./Dashboard%20Guide.md).
