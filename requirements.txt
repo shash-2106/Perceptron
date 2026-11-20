@@ -17,6 +17,10 @@ langgraph>=0.2,<2
 langgraph-checkpoint-sqlite>=2,<4
 python-dotenv>=1,<2
 
+# Physical-state perception system (src/physical_state). The CPU wheel is enough:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+
 # Testing
 pytest>=8,<10
 Pillow

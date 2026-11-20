@@ -1,5 +1,18 @@
 # Closed-Loop Agentic Perception Stress-Testing
 
+> **Physical-state research system (PDF specification).** The closed-loop agent for
+> *perception of physical state under changing observation conditions* (three simulated
+> environments, temporal estimator with uncertainty, LangGraph loop with human approval,
+> retraining and regression gate, experiment protocol, Streamlit dashboard) lives in
+> `src/physical_state/`. See [docs/physical_state/README.md](docs/physical_state/README.md) for
+> installation, the dashboard and a step-by-step demo script, and
+> [docs/physical_state/PHASE0_AUDIT.md](docs/physical_state/PHASE0_AUDIT.md) for the source
+> reconciliation and architecture. The YOLO detection track below is unchanged.
+>
+> ```powershell
+> .\.venv\Scripts\python.exe -m streamlit run src/physical_state/dashboard/app.py
+> ```
+
 **Dual Domains**: Industrial PCB Defects (`DeepPCB`) & Autonomous Driving under Adverse Weather (`IDD-AW`)
 
 ---

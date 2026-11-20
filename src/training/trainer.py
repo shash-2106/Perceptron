@@ -1,0 +1,9 @@
+train_candidate(
+    baseline_checkpoint="path/to/baseline.pt",
+    dataset_yaml="path/to/dataset.yaml",
+    output_root="runs/candidate_training",
+    approved=True,
+    epochs=20,
+    imgsz=640,
+    batch=8
+)

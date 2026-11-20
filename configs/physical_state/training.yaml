@@ -1,0 +1,50 @@
+# Training and inference are configured separately on purpose: changing an
+# inference threshold must never silently change how a model was trained.
+
+training:
+  device: cpu                # cpu | cuda | auto
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  num_workers: 0
+  loss_weights:
+    change: 1.0
+    defect_type: 1.0
+    severity: 1.0
+    onset: 0.5
+    localization: 0.5
+  # Fraction of each retraining batch drawn from the original training set
+  # (replay) to limit forgetting when fine-tuning on hard cases.
+  replay_fraction: 0.5
+
+retraining:
+  epochs: 6                  # fine-tuning epochs on hard cases + replay
+  learning_rate_scale: 0.5   # fine-tuning LR = training.learning_rate × this
+  hard_case_val_fraction: 0.2  # share of hard-case *families* held out for early stopping
+
+# Regression gate (PASS / FAIL / INVALID). Evaluated on the fixed `val` (typical
+# conditions) and `val_hard` (hard conditions) splits, never on test splits.
+# Deltas are candidate − current model.
+regression:
+  max_clean_drop: 0.02                  # balanced accuracy on val may drop at most this much
+  max_environment_clean_drop: 0.05      # ... and per environment at most this much
+  max_clean_false_alarm_increase: 0.03
+  min_hard_improvement: 0.0             # balanced accuracy on val_hard must not decrease
+  max_hard_false_alarm_increase: 0.03   # false alarms under observation shift (val_hard)
+  max_hard_miss_increase: 0.03
+
+inference:
+  device: cpu
+  batch_size: 64
+  mc_dropout_samples: 10     # 1 disables MC dropout
+  change_threshold: 0.5
+  # Normalised predictive entropy in [0, 1] above which the output is escalated
+  # as ambiguous instead of asserting a physical-state claim. Each trained model
+  # stores its own tuned threshold; this value is only a fallback.
+  uncertainty_threshold: 0.6
+  # Cost of escalating an observable case to a human, relative to a wrong
+  # physical-state claim (= 1). The escalation threshold is tuned to minimise
+  # expected cost: the system abstains when P(wrong claim) > abstention_cost.
+  abstention_cost: 0.3

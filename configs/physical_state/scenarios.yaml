@@ -1,0 +1,99 @@
+# The three demonstration environments (PDF section 5).
+#
+# Physical-state variables (defect_types) and observation-condition variables
+# (observation_conditions) are listed separately because the simulator must be
+# able to vary either one while holding the other fixed.
+#
+# Unified defect taxonomy shared by all environments:
+#   linear        scratch / crack
+#   area          contamination / staining / corrosion / surface deterioration
+#   material_loss tear / chip / pitting / spalling
+#   deformation   dent / bulge / bend
+#
+# `mimics` documents which defect type a condition can be confused with. These
+# confounders are deliberate: without them the separation problem is trivial.
+# `context_feature` names the operating signal a real system would know (with
+# noise); hidden nuisances such as reflection strength have none.
+
+environments:
+  surface:
+    description: Continuously moving industrial material surface (conveyor web).
+    sequence_length: 8
+    image_size: 64
+    defect_types: [linear, material_loss, area, deformation]
+    context_features: [surface_speed, ambient_light]
+    observation_conditions:
+      illumination_intensity:
+        description: Global light level change (dimmer or brighter).
+        context_feature: ambient_light
+      illumination_direction:
+        description: Light direction change producing shading gradients.
+        mimics: [deformation]
+      surface_speed:
+        description: Conveyor speed; drives motion blur along the travel axis.
+        context_feature: surface_speed
+      reflections:
+        description: Specular glints and streaks on the material.
+        mimics: [linear, area]
+      exposure:
+        description: Camera exposure error (under/over-exposure, clipping).
+      sensor_noise:
+        description: Shot and read noise of the sensor.
+    held_out_combinations:
+      - [reflections, surface_speed]
+
+  rotating:
+    description: Rotating mechanical component (disc / hub) viewed by a fixed camera.
+    sequence_length: 8
+    image_size: 64
+    defect_types: [linear, material_loss, area, deformation]
+    context_features: [rotation_speed, vibration_level, ambient_light]
+    observation_conditions:
+      rotation_speed:
+        description: Rotational speed; drives angular motion blur.
+        context_feature: rotation_speed
+      viewpoint:
+        description: Camera tilt / perspective change of the component.
+        modifies_geometry: true
+      illumination:
+        description: Light level and direction on the component.
+        context_feature: ambient_light
+      vibration:
+        description: Vibration-induced jitter and shake blur.
+        context_feature: vibration_level
+      occlusion:
+        description: Partial occlusion by a guard, cable or tool.
+        mimics: [material_loss]
+      surface_appearance:
+        description: Oil sheen, dust film or machining marks that are not damage.
+        mimics: [area, linear]
+    held_out_combinations:
+      - [occlusion, vibration]
+
+  outdoor:
+    description: Outdoor concrete structure (wall / pier) observed by a fixed camera.
+    sequence_length: 8
+    image_size: 64
+    defect_types: [linear, area, material_loss, deformation]
+    context_features: [ambient_light, precipitation, visibility]
+    observation_conditions:
+      rain:
+        description: Rain streaks and wet-surface darkening.
+        context_feature: precipitation
+        mimics: [linear, area]
+      fog:
+        description: Atmospheric scattering reducing contrast.
+        context_feature: visibility
+      shadows:
+        description: Cast shadows with sharp edges from nearby objects.
+        mimics: [linear, area]
+      illumination:
+        description: Time-of-day light level and colour.
+        context_feature: ambient_light
+      viewpoint:
+        description: Small camera pan / tilt / zoom changes.
+        modifies_geometry: true
+      atmospheric_noise:
+        description: Heat shimmer and haze noise.
+    held_out_combinations:
+      - [shadows, rain]

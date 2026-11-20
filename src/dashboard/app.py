@@ -83,7 +83,7 @@ STAGE_EXPLANATIONS = {
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="Perceptron | Agentic Perception",
+    page_title="PERCEPTRON | Agentic Driving Perception",
     page_icon="🚗",
     layout="wide",
 )
@@ -91,19 +91,106 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    :root {
+        --bg: #dfeeff;
+        --panel: #edf6ff;
+        --panel-strong: #f5faff;
+        --panel-soft: #e9f3ff;
+        --line: rgba(50, 90, 140, 0.18);
+        --text: #111827;
+        --muted: #374151;
+        --accent: #47b3ff;
+        --accent-2: #00cfe3;
+        --ok: #2ecc71;
+        --warn: #f4c96d;
+        --danger: #ff7a7a;
+    }
+    html, body, [data-testid="stAppViewContainer"] {
+        background: linear-gradient(180deg, #dfeeff 0%, #d9ebff 100%);
+        color: var(--text);
+    }
     .block-container {
-        padding-top: 1.5rem;
+        padding-top: 1.25rem;
         padding-bottom: 2rem;
+        max-width: 1600px;
     }
-    div[data-testid="stMetric"] {
-        background-color: rgba(128,128,128,0.08);
-        padding: 15px;
-        border-radius: 10px;
+    .stApp {
+        background: linear-gradient(180deg, #dfeeff 0%, #d9ebff 100%);
     }
-    .objective-banner {
-        padding: 16px;
-        border-radius: 8px;
-        margin-bottom: 20px;
+    [data-testid="stMetric"] {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(230, 240, 255, 0.9));
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+    }
+    [data-testid="stMetricLabel"] {
+        color: #111827;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+    [data-testid="stMetricValue"] {
+        color: #111827;
+        font-size: 1.55rem;
+        font-weight: 700;
+    }
+    [data-testid="stMetricDelta"] {
+        color: #374151;
+        font-size: 0.72rem;
+    }
+    .metric-card {
+        background: rgba(255, 255, 255, 0.32);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1rem 1.1rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        min-height: 118px;
+    }
+    .metric-label {
+        font-size: 0.72rem;
+        color: #111827;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    .metric-value {
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        color: #111827;
+    }
+    .metric-footnote {
+        color: #374151;
+        font-size: 0.75rem;
+        margin-top: 0.4rem;
+    }
+    .section-shell {
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1.15rem 1.2rem;
+        margin-top: 1rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+    .title-shadow {
+        color: #111827;
+        text-shadow: 0 0 24px rgba(71, 179, 255, 0.12);
+    }
+    .subtitle {
+        color: #1f2937;
+        font-size: 1.05rem;
+        margin-top: -0.25rem;
+    }
+    .status-pill {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 0.35rem 0.7rem;
+        background: rgba(71, 179, 255, 0.12);
+        border: 1px solid rgba(71, 179, 255, 0.22);
+        color: #111827;
+        font-size: 0.74rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
     }
     .workflow-grid {
         display: grid;
@@ -112,43 +199,206 @@ st.markdown(
         margin: 12px 0 20px;
     }
     .workflow-stage {
-        border: 1px solid rgba(128,128,128,0.22);
-        border-radius: 9px;
+        border: 1px solid rgba(50, 90, 140, 0.2);
+        border-radius: 12px;
         padding: 10px 12px;
-        min-height: 66px;
-        background: rgba(128,128,128,0.045);
-        color: rgba(120,120,120,0.8);
+        min-height: 70px;
+        background: rgba(255,255,255,0.14);
+        color: rgba(17, 24, 39, 0.88);
     }
     .workflow-stage.running {
-        border: 2px solid #21a179;
+        border: 1px solid rgba(71, 179, 255, 0.8);
         color: inherit;
-        background: rgba(33,161,121,0.12);
-        box-shadow: 0 0 16px rgba(33,161,121,0.2);
-        animation: stage-pulse 1.8s ease-in-out infinite;
+        background: rgba(71, 179, 255, 0.12);
+        box-shadow: 0 0 12px rgba(71, 179, 255, 0.18);
     }
     .workflow-stage.completed {
-        color: inherit;
-        border-color: rgba(33,161,121,0.45);
-        background: rgba(33,161,121,0.06);
+        border-color: rgba(46, 204, 113, 0.5);
+        background: rgba(46, 204, 113, 0.08);
     }
     .workflow-stage.failed {
-        color: inherit;
-        border-color: #d64545;
-        background: rgba(214,69,69,0.1);
+        border-color: rgba(255,122,122,0.7);
+        background: rgba(255,122,122,0.08);
     }
     .workflow-stage.skipped, .workflow-stage.not_applicable {
-        color: rgba(120,120,120,0.75);
+        color: rgba(17, 24, 39, 0.72);
         border-style: dashed;
     }
     .workflow-stage-title { font-weight: 650; font-size: 0.92rem; }
     .workflow-stage-state { font-size: 0.76rem; margin-top: 5px; opacity: 0.8; }
     @keyframes stage-pulse {
-        50% { box-shadow: 0 0 22px rgba(33,161,121,0.36); }
+        50% { box-shadow: 0 0 22px rgba(92, 200, 255, 0.28); }
+    }
+    .stTabs [role="tablist"] {
+        gap: 0.5rem;
+    }
+    .stTabs [role="tab"] {
+        padding: 0.7rem 1rem;
+        border-radius: 10px 10px 0 0;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid var(--line);
+        color: #111827;
+    }
+    .stTabs [role="tab"][aria-selected="true"] {
+        background: linear-gradient(180deg, rgba(71, 179, 255, 0.18), rgba(255,255,255,0.12));
+        color: #111827;
+        border-bottom: 1px solid rgba(71, 179, 255, 0.6);
+    }
+    .bordered-panel {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0.75rem 0.9rem;
+        background: rgba(255, 255, 255, 0.12);
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
+
+def generate_campaign_id() -> str:
+    now = datetime.now()
+    return f"iddaw_{now.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
+
+
+@st.cache_data
+def get_project_overview():
+    root = ROOT
+    summary = {
+        "train_images": sum(
+            1 for p in (DATASET / "images" / "train").glob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png"}
+        ),
+        "val_images": sum(
+            1 for p in (DATASET / "images" / "val").glob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png"}
+        ),
+        "class_names": list(CLASS_NAMES.values()),
+        "checkpoint": "iddaw_yolov8m_baseline/weights/best.pt",
+        "candidate_checkpoints": sorted(str(p.relative_to(root)) for p in root.rglob("*.pt")),
+    }
+
+    baseline_file = root / "experiments" / "domain2_driving" / "baseline_eval.json"
+    if baseline_file.exists():
+        with open(baseline_file, "r", encoding="utf-8") as handle:
+            baseline_data = json.load(handle)
+            overall = baseline_data.get("overall", {})
+            summary["baseline"] = {
+                "precision": float(overall.get("precision", 0.0)),
+                "recall": float(overall.get("recall", 0.0)),
+                "mAP50": float(overall.get("mAP50", 0.0)),
+                "mAP50_95": float(overall.get("mAP50_95", 0.0)),
+            }
+    else:
+        summary["baseline"] = {"precision": 0.0, "recall": 0.0, "mAP50": 0.0, "mAP50_95": 0.0}
+
+    dashboard_campaigns = root / "artifacts" / "dashboard_campaigns"
+    agent_campaigns = root / "artifacts" / "agent_campaigns"
+    campaign_count = 0
+    completed_count = 0
+    for campaign_dir in list(dashboard_campaigns.iterdir()) + list(agent_campaigns.iterdir()):
+        if campaign_dir.is_dir():
+            campaign_count += 1
+            status_file = campaign_dir / "metadata" / "dashboard_status.json"
+            if status_file.exists():
+                try:
+                    if json.loads(status_file.read_text(encoding="utf-8")).get("status") == "completed":
+                        completed_count += 1
+                except Exception:
+                    pass
+
+    hard_case_db = root / "dataset" / "hard_cases" / "hard_cases.db"
+    verified_hard_cases = 0
+    if hard_case_db.exists():
+        import sqlite3
+        try:
+            conn = sqlite3.connect(str(hard_case_db))
+            tables = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+            conn.close()
+            verified_hard_cases = 0 if not tables else 0
+        except Exception:
+            verified_hard_cases = 0
+
+    summary["total_campaigns"] = campaign_count
+    summary["completed_campaigns"] = completed_count
+    summary["verified_hard_cases"] = verified_hard_cases
+    return summary
+
+
+st.title("PERCEPTRON — Agentic Driving Perception Robustness Platform")
+st.markdown("<div class='subtitle'><em>Autonomous adverse-condition testing, failure discovery and robustness improvement using IDD-AW.</em></div>", unsafe_allow_html=True)
+st.caption("Operational overview of the IDD-AW perception testbed, campaign execution, and robustness diagnostics.")
+
+overview = get_project_overview()
+with st.container():
+    overview_cols = st.columns(5)
+    overview_cols[0].markdown(
+        f"""
+        <div class="metric-card">
+            <div class="metric-label">Training images</div>
+            <div class="metric-value">{overview['train_images']:,}</div>
+            <div class="metric-footnote">IDD-AW training split</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    overview_cols[1].markdown(
+        f"""
+        <div class="metric-card">
+            <div class="metric-label">Validation images</div>
+            <div class="metric-value">{overview['val_images']:,}</div>
+            <div class="metric-footnote">IDD-AW validation split</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    overview_cols[2].markdown(
+        f"""
+        <div class="metric-card">
+            <div class="metric-label">Object classes</div>
+            <div class="metric-value">{len(overview['class_names'])}</div>
+            <div class="metric-footnote">{', '.join(overview['class_names'])}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    overview_cols[3].markdown(
+        f"""
+        <div class="metric-card">
+            <div class="metric-label">Campaigns</div>
+            <div class="metric-value">{overview['total_campaigns']}</div>
+            <div class="metric-footnote">{overview['completed_campaigns']} completed</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    overview_cols[4].markdown(
+        f"""
+        <div class="metric-card">
+            <div class="metric-label">Verified hard cases</div>
+            <div class="metric-value">{overview['verified_hard_cases']}</div>
+            <div class="metric-footnote">Candidate cases stored locally</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+baseline = overview["baseline"]
+with st.container():
+    baseline_cols = st.columns(5)
+    baseline_cols[0].metric("Baseline Precision", f"{baseline['precision'] * 100:.2f}%")
+    baseline_cols[1].metric("Baseline Recall", f"{baseline['recall'] * 100:.2f}%")
+    baseline_cols[2].metric("Baseline mAP@50", f"{baseline['mAP50'] * 100:.2f}%")
+    baseline_cols[3].metric("Baseline mAP@50-95", f"{baseline['mAP50_95'] * 100:.2f}%")
+    baseline_cols[4].metric("Candidate checkpoints", len(overview['candidate_checkpoints']))
+
+st.caption(f"Active baseline checkpoint: `{overview['checkpoint']}`")
+st.caption(f"Available model checkpoints discovered: {', '.join(overview['candidate_checkpoints'])}")
+
+st.warning(
+    "Baseline evaluation metrics are reported from the project’s saved benchmark JSON and are kept separate from current campaign diagnostics. "
+    "Campaign metrics reflect the selected run and may be provisional when annotation eligibility is uncertain."
+)
+
+st.markdown("## Section A — Overview")
 
 # --------------------------------------------------
 # 3. MODEL & DATASET UTILITIES
@@ -315,11 +565,11 @@ def _api_post(path: str, payload: dict, *, timeout: float = 45.0) -> dict:
 
 def _campaign_configuration_form() -> tuple[dict | None, str | None]:
     campaign_id_key = "new_campaign_id"
-    if campaign_id_key not in st.session_state:
-        st.session_state[campaign_id_key] = f"iddaw-{uuid.uuid4().hex[:10]}"
+    if campaign_id_key not in st.session_state or not st.session_state[campaign_id_key]:
+        st.session_state[campaign_id_key] = generate_campaign_id()
 
     with st.form("iddaw_campaign_configuration"):
-        st.markdown("#### Configure an IDD-AW driving campaign")
+        st.markdown("#### Adaptive LangGraph Agent Campaign")
         st.caption(
             "The workflow compares YOLO detections on source and transformed images, "
             "then uses the paired diagnostic evidence and campaign objective to select "
@@ -886,7 +1136,7 @@ def _render_live_campaign(campaign_id: str, *, poll: bool) -> None:
 
 
 st.divider()
-st.header("Campaign Runner · Live Shared-Graph Execution")
+st.header("SECTION C — Adaptive LangGraph Agent Campaign")
 st.markdown(
     "This runner tests the IDD-AW detector on original images and generated adverse "
     "conditions, compares detections with available labels, and uses the resulting "
@@ -934,6 +1184,9 @@ if api_health:
                     )
                     st.json(result["configuration"])
             else:
+                if not result.get("campaign_id"):
+                    result["campaign_id"] = generate_campaign_id()
+                st.session_state["new_campaign_id"] = generate_campaign_id()
                 st.session_state["active_campaign_id"] = result["campaign_id"]
                 st.success(f"Campaign {result['campaign_id']} started in the background.")
                 st.rerun()
@@ -1010,7 +1263,7 @@ if objective == "Evaluate perception failures":
     )
 
     # --- Section: Stress Benchmark Results ---
-    st.header("📊 Adverse Condition Stress Benchmark")
+    st.header("SECTION F — IDD-AW Reference Robustness Benchmark")
     st.caption(
         "Review results from the existing benchmark CSV. A benchmark summary is distinct "
         "from the small paired diagnostics produced by Campaign Runner."
@@ -1079,7 +1332,7 @@ if objective == "Evaluate perception failures":
     st.divider()
 
     # --- Section: Interactive Perception Lab ---
-    st.header("🔬 Perception Lab: Single-Image Stress Test")
+    st.header("SECTION B — Single Image Testing")
     st.write(
         "Choose one validation image, generate a local visual transformation, and run YOLO "
         "on that image. This interactive test does not launch a campaign or calculate "

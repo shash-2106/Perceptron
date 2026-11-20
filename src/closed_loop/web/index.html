@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perceptron</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230e0e0c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ff5a1f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="wordmark" href="#lab" aria-label="Perceptron home"><span class="dot"></span>Perceptron</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#lab" data-tab="lab">Test Lab</a>
+      <a href="#history" data-tab="history">Training History</a>
+      <a href="#cases" data-tab="cases">Hard Cases</a>
+      <a href="#sim" data-tab="sim">Simulator</a>
+    </nav>
+    <div class="nav-status" id="nav-status" aria-live="polite"></div>
+  </header>
+
+  <!-- ================================================================ TEST LAB -->
+  <main id="view-lab" class="view" data-view="lab">
+    <div class="track" id="track">
+      <!-- 01 choose -->
+      <section class="panel" data-step="0" aria-label="Choose an image">
+        <div class="panel-inner">
+          <p class="eyebrow reveal">01 — Choose</p>
+          <h1 class="display reveal">Pick a scene.<br><em>Watch the model</em> learn from it.</h1>
+          <div class="domain-switch reveal" id="domain-switch" role="radiogroup" aria-label="Use case"></div>
+          <p class="caveat" id="domain-caveat" hidden></p>
+          <div class="picker reveal">
+            <div class="picker-controls">
+              <label class="field"><span>Class</span><select id="class-filter"></select></label>
+              <label class="field grow"><span>Image</span><select id="image-select"></select></label>
+              <span class="muted small" id="pool-note"></span>
+            </div>
+            <div class="filmstrip" id="filmstrip" aria-label="Images"></div>
+          </div>
+          <div class="chosen reveal">
+            <figure class="frame" id="chosen-frame"></figure>
+            <div class="chosen-meta" id="chosen-meta"></div>
+          </div>
+          <button class="next-link" data-goto="1">Single-pass prediction <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <!-- 02 single pass -->
+      <section class="panel" data-step="1" aria-label="Single-pass prediction">
+        <div class="panel-inner">
+          <p class="eyebrow">02 — Single pass</p>
+          <h2 class="display-sm">How does the model do <em>before</em> closed-loop learning?</h2>
+          <div class="controls" id="sp-controls">
+            <label class="field"><span>Model</span><select id="sp-model"></select></label>
+            <label class="field"><span>Observation condition</span><select id="sp-condition"></select></label>
+            <label class="field"><span>Severity <b id="sp-sev-val">0.60</b></span>
+              <input type="range" id="sp-severity" min="0.1" max="1" step="0.05" value="0.6"></label>
+            <label class="field narrow"><span>Seed</span><input type="number" id="sp-seed" value="0" min="0" max="9999"></label>
+            <label class="field narrow"><span>Confidence ≥</span><input type="number" id="sp-conf" value="0.25" min="0.05" max="0.95" step="0.05"></label>
+            <button class="btn primary" id="sp-run">Run prediction</button>
+          </div>
+          <p class="muted small" id="sp-note"></p>
+          <div class="sp-results" id="sp-results">
+            <p class="empty">Choose an image, set a condition and run a prediction.</p>
+          </div>
+          <button class="next-link" data-goto="2">Run the closed-loop agent <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <!-- 03 agent -->
+      <section class="panel dark" data-step="2" aria-label="Closed-loop perception agent">
+        <div class="panel-inner">
+          <div class="agent-head">
+            <div>
+              <p class="eyebrow">03 — Closed-loop perception agent</p>
+              <h2 class="display-sm">One image in. <em>A better model</em> out.</h2>
+            </div>
+            <div class="agent-actions">
+              <div class="agent-image" id="agent-image"></div>
+              <button class="btn glow" id="agent-run">Run closed-loop agent</button>
+            </div>
+          </div>
+          <p class="muted small" id="agent-note"></p>
+          <div class="pipeline-wrap"><svg id="pipeline" role="img" aria-label="LangGraph pipeline"></svg></div>
+          <div class="agent-body">
+            <div class="now">
+              <p class="eyebrow" id="now-step">Idle</p>
+              <p class="now-msg" id="now-msg">Start a run: every highlighted node is a real LangGraph event.</p>
+              <div class="progressbar" id="now-progress" hidden><span></span></div>
+              <div class="inspector" id="inspector"></div>
+            </div>
+            <div class="log">
+              <p class="eyebrow">Execution log</p>
+              <ol id="log"></ol>
+            </div>
+          </div>
+          <button class="next-link light" data-goto="3">See the improvement <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <!-- 04 result -->
+      <section class="panel" data-step="3" aria-label="Improvement">
+        <div class="panel-inner" id="result"></div>
+      </section>
+    </div>
+    <nav class="steps" id="steps" aria-label="Test Lab chapters"></nav>
+  </main>
+
+  <!-- ================================================================ HISTORY -->
+  <main id="view-history" class="view page" data-view="history" hidden>
+    <p class="eyebrow">Training history</p>
+    <h1 class="display">Every run, <em>measured</em>.</h1>
+    <div id="history"></div>
+  </main>
+
+  <!-- ================================================================ HARD CASES -->
+  <main id="view-cases" class="view page" data-view="cases" hidden>
+    <p class="eyebrow">Hard cases</p>
+    <h1 class="display">An archive of <em>weaknesses</em>.</h1>
+    <div class="filters" id="case-filters"></div>
+    <div class="case-grid" id="case-grid"></div>
+    <div class="more"><button class="btn" id="case-more" hidden>Show more</button></div>
+  </main>
+
+  <!-- ================================================================ SIMULATOR -->
+  <main id="view-sim" class="view page" data-view="sim" hidden>
+    <p class="eyebrow">Simulator research track</p>
+    <h1 class="display">Physical state vs <em>observation</em>.</h1>
+    <div id="sim"></div>
+  </main>
+
+  <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div id="modal-body"></div></div></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

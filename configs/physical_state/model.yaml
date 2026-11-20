@@ -1,0 +1,22 @@
+# Physical-state estimator architecture (shared across all environments).
+# Kept small on purpose: it must train on a laptop CPU.
+
+encoder:
+  type: small_cnn            # per-frame visual encoder (shared weights across frames)
+  channels: [16, 32, 64, 96]
+  embedding_dim: 128
+
+temporal:
+  type: gru                  # gru | none  (none = frame-only baseline)
+  hidden_dim: 128
+  num_layers: 1
+
+use_reference_frame: true    # compare each frame against the healthy reference frame
+use_context: true            # feed noisy operating information (speed, rpm, light...)
+dropout: 0.2                 # also used for Monte-Carlo dropout at inference
+
+heads:
+  severity: true             # regress final defect severity
+  onset: true                # per-frame "state has changed by now" (time-to-detection)
+  localization: true         # coarse defect mask
+  mask_size: 8

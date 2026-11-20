@@ -1,0 +1,58 @@
+# Global settings for the physical-state perception system.
+# Paths are relative to the repository root.
+
+project_name: perceptron-physical-state
+base_seed: 20261118
+# Bump whenever simulator rendering changes: it is part of every sample ID, so
+# samples from different generator versions can never be mistaken for each other.
+generator_version: sim-1.0.0
+
+run_profile: dev          # dev | final  (selects split_sizes below)
+
+paths:
+  artifacts_root: artifacts/physical_state
+  database: artifacts/physical_state/perceptron.db
+  checkpoints: artifacts/physical_state/checkpoints
+  reports: artifacts/physical_state/reports
+  logs: artifacts/physical_state/logs
+
+severity:
+  # Named reference levels for observation-condition and defect severity.
+  levels:
+    mild: 0.1
+    moderate: 0.3
+    substantial: 0.5
+    severe: 0.7
+    extreme: 1.0
+  # Bins used by the adaptive policy and robustness curves (must start at 0, end at 1).
+  bin_edges: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+
+observability:
+  # A present defect counts as observable in a frame only if at least this fraction
+  # of its rendered signal survives occlusion / contrast loss / noise.
+  defect_visibility_min: 0.25
+  # A frame is informative about the object at all only above this scene visibility.
+  scene_visibility_min: 0.20
+
+# Sequences per environment and split.
+split_sizes:
+  dev:
+    train: 400
+    val: 100
+    val_hard: 100
+    test_clean: 100
+    test_hard: 200
+    test_heldout_combo: 100
+    loop_budget_per_iteration: 48
+  final:
+    train: 2000
+    val: 400
+    val_hard: 400
+    test_clean: 400
+    test_hard: 800
+    test_heldout_combo: 400
+    loop_budget_per_iteration: 128
+
+logging:
+  level: INFO
+  json_file: artifacts/physical_state/logs/perceptron.jsonl
