@@ -89,8 +89,8 @@ DOMAINS: dict[str, Domain] = {
             Condition("occlusion", "Wiper occlusion", False,
                       "can hide objects, so labels may no longer be valid: test only, never used for training"),
         ),
-        defaults={"related_images": 24, "variant_seeds": 2, "heldout_size": 48, "epochs": 5, "batch": 8,
-                  "lr0": 0.001, "replay_ratio": 1.0, "max_conditions": 2},
+        defaults={"related_images": 24, "variant_seeds": 2, "heldout_size": 48, "epochs": 10, "batch": 8, "freeze": 10,
+                  "lr0": 0.002, "replay_ratio": 1.0, "max_conditions": 2},
     ),
     "pcb": Domain(
         key="pcb", title="PCB inspection", subtitle="DeepPCB · YOLOv8s", generator_domain="pcb",
@@ -106,8 +106,8 @@ DOMAINS: dict[str, Domain] = {
         caveat="The PCB checkpoint was trained on a different PCB dataset (not DeepPCB); its DeepPCB "
                "results therefore also reflect that dataset mismatch. DeepPCB pin-hole is mapped to "
                "'Missing-hole'.",
-        defaults={"related_images": 24, "variant_seeds": 2, "heldout_size": 60, "epochs": 5, "batch": 8,
-                  "lr0": 0.001, "replay_ratio": 1.0, "max_conditions": 2},
+        defaults={"related_images": 24, "variant_seeds": 2, "heldout_size": 60, "epochs": 10, "batch": 8, "freeze": 10,
+                  "lr0": 0.002, "replay_ratio": 1.0, "max_conditions": 2},
     ),
 }
 

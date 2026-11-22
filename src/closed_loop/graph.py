@@ -413,7 +413,7 @@ def build_graph(store: Store):
 
         weights = training.finetune(PROJECT_ROOT / parent["path"], PROJECT_ROOT / state["dataset"]["config"], out,
                                     epochs=config["epochs"], batch=config["batch"], lr0=config["lr0"],
-                                    seed=config["seed"], on_epoch=on_epoch)
+                                    seed=config["seed"], on_epoch=on_epoch, freeze=config.get("freeze", 0))
         version = f"{dom.key}-{state['run_id']}"
         target = ROOT / "models" / f"{version}.pt"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -422,7 +422,7 @@ def build_graph(store: Store):
         store.update_run(state["run_id"], candidate_model=version)
         return ({"candidate_model": version},
                 f"Fine-tuned {parent['version']} for {config['epochs']} epochs on {state['dataset']['total']} images "
-                f"(lr {config['lr0']}, batch {config['batch']}, CPU). Candidate {version} "
+                f"(lr {config['lr0']}, batch {config['batch']}, backbone layers frozen: {config.get('freeze', 0)}, one optimizer step per batch, CPU). Candidate {version} "
                 f"(SHA-256 {model['sha256'][:12]}…).", {"candidate": version})
 
     def regression_evaluation(state: LoopState):

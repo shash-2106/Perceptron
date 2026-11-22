@@ -33,7 +33,7 @@ def write_dataset(domain: str, dataset_dir: Path, hard_cases: list[dict], replay
 
 
 def finetune(parent_checkpoint: Path, data_config: Path, out_dir: Path, *, epochs: int, batch: int, lr0: float,
-             seed: int, on_epoch: Callable[[dict], None]) -> Path:
+             seed: int, on_epoch: Callable[[dict], None], freeze: int = 0) -> Path:
     from ultralytics import YOLO
 
     model = YOLO(str(parent_checkpoint))
@@ -44,10 +44,13 @@ def finetune(parent_checkpoint: Path, data_config: Path, out_dir: Path, *, epoch
                   "losses": {k.replace("train/", ""): round(float(v), 4) for k, v in losses.items()}})
 
     model.add_callback("on_train_epoch_end", epoch_end)
-    model.train(data=str(data_config), epochs=epochs, imgsz=640, batch=batch, device="cpu", workers=0, val=False,
-                plots=False, project=str(out_dir), name="train", exist_ok=True, amp=False, optimizer="SGD",
-                lr0=lr0, lrf=1.0, momentum=0.9, warmup_epochs=0, mosaic=0.0, close_mosaic=0, seed=seed,
-                deterministic=True, verbose=True)
+    # nbs=batch: Ultralytics otherwise accumulates gradients up to a nominal batch of 64 images before each
+    # optimizer step, so a ~100-image fine-tune got only a handful of updates and the weights barely moved.
+    # freeze: keep the first `freeze` layers (backbone) fixed so clean-data performance is protected.
+    model.train(data=str(data_config), epochs=epochs, imgsz=640, batch=batch, nbs=batch, device="cpu", workers=0,
+                val=False, plots=False, project=str(out_dir), name="train", exist_ok=True, amp=False,
+                optimizer="SGD", lr0=lr0, lrf=0.1, momentum=0.9, warmup_epochs=1, mosaic=0.0, close_mosaic=0,
+                freeze=freeze or None, seed=seed, deterministic=True, verbose=True)
     weights = out_dir / "train" / "weights" / "last.pt"
     if not weights.is_file():
         raise FileNotFoundError(f"Training finished without producing {weights}")

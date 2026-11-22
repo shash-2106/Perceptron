@@ -19,7 +19,9 @@ from src.closed_loop import perception
 from src.closed_loop.domains import PROJECT_ROOT, pools, relpath
 from src.closed_loop.store import Store
 
-GATE = {"max_clean_recall_drop": 0.02, "max_clean_precision_drop": 0.03}
+# min_stressed_f1_gain: a candidate must beat the parent by a meaningful margin on the stressed held-out set;
+# a tie or a +0.005 wobble is noise from a tiny fine-tune and must not replace the model.
+GATE = {"max_clean_recall_drop": 0.02, "max_clean_precision_drop": 0.03, "min_stressed_f1_gain": 0.01}
 
 
 def build_heldout(domain: str, run_id: str, conditions: list[str], band: tuple[float, float], size: int,
@@ -112,8 +114,8 @@ def gate(stressed_before: dict, stressed_after: dict, clean_before: dict, clean_
     recall_drop = clean_before["recall"] - clean_after["recall"]
     precision_drop = (clean_before["precision"] or 0) - (clean_after["precision"] or 0)
     checks = [
-        check("stressed_f1_not_lower", stressed_after["f1"] - stressed_before["f1"], 0.0,
-              stressed_after["f1"] >= stressed_before["f1"],
+        check("stressed_f1_gain", stressed_after["f1"] - stressed_before["f1"], GATE["min_stressed_f1_gain"],
+              stressed_after["f1"] - stressed_before["f1"] >= GATE["min_stressed_f1_gain"],
               f"held-out stressed F1 {stressed_before['f1']:.3f} -> {stressed_after['f1']:.3f}"),
         check("recovered_exceeds_newly_broken", t["recovered"] - t["newly_broken"], 0,
               t["recovered"] > t["newly_broken"],

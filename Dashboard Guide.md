@@ -119,7 +119,7 @@ An edge lights up when execution actually passes along it.
   2. Enter your reviewer name.
   3. Click **Approve batch and retrain** or **Reject batch**.
 - **Timing on this CPU.** Up to the approval gate takes about 3–5 minutes for IDD-AW.
-  Retraining plus re-evaluation takes about 10–25 minutes, depending on how many cases
+  Retraining plus re-evaluation takes about 30–90 minutes (measured: about 80 minutes for 106 training images × 10 epochs), depending on how many cases
   are approved.
 - **Limits.** Only one run can be in progress at a time, and only one run per use case can
   wait for approval.
@@ -141,7 +141,7 @@ This chapter is computed from the latest finished run that retrained a model. It
 - **Held-out performance:** recall, precision and F1 before and after, under stress and on
   **clean images**. The clean figures are the regression check.
 - **Regression checks.** **PASS** requires all four:
-  - stressed F1 is not lower,
+  - stressed F1 improves by at least 0.01 (a tie or a tiny wobble is not an improvement),
   - recovered > newly broken,
   - clean recall drops by ≤ 0.02,
   - clean precision drops by ≤ 0.03.
@@ -197,7 +197,7 @@ port 8501.
 ## A10. Demo script (about 15 minutes, plus waiting time)
 
 **Before the demo,** finish one complete run per use case, so the Improvement and
-Training History pages already have results. Retraining takes 10–25 minutes on this CPU,
+Training History pages already have results. Retraining takes 30–90 minutes on this CPU,
 so a fresh run can't finish while your guide watches.
 
 1. **Choose** (1 min). Pick *Autonomous driving*, filter by `person`, and pick an image.
@@ -241,7 +241,7 @@ model because a check failed, and the checks table shows which one.
   flagged objects are excluded.
 - **PCB uses a mismatched checkpoint** (see A3). A DeepPCB-trained baseline would make the
   PCB numbers meaningful as a robustness measure.
-- **No GPU.** Retraining is CPU-only, so runs take tens of minutes.
+- **No GPU.** Retraining is CPU-only, so a full run (10 epochs) takes about 30–90 minutes.
 
 ## A12. Troubleshooting
 
@@ -340,5 +340,5 @@ existing runs on another computer:
 | Use case greyed out, "dataset split missing" | Step 4 or 5 was skipped, or the folders are in the wrong place |
 | `ModuleNotFoundError` | Packages not installed (step 2), or the command was run with a different Python than `.venv` |
 | Port 8600 already in use | Start with `serve --port 8700` and open that port instead |
-| Retraining is very slow | Expected on CPU: about 3 s per image per epoch; a full run takes 20–40 minutes |
+| Retraining is very slow | Expected on CPU: about 3 s per image per epoch; a full run (10 epochs) takes about 30–90 minutes |
 | "does not match its registered SHA-256" | The model file differs from the one recorded in a copied `artifacts\closed_loop` database; use the same file or start with an empty `artifacts\closed_loop` |
