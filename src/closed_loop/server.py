@@ -21,6 +21,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from src.closed_loop import perception, runner
 from src.closed_loop.domains import DOMAINS, PROJECT_ROOT, abspath, get_domain, label_classes, pools, relpath
 from src.closed_loop.graph import STAGES, graph_structure, run_dir
+from src.closed_loop.hardware import detect_hardware, resolve_device
 from src.closed_loop.store import ROOT, Store
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -28,6 +29,7 @@ FILE_ROOTS = ("data/processed/", "artifacts/closed_loop/", "artifacts/physical_s
 STREAMLIT_PORT = 8501
 store = Store()
 _streamlit: subprocess.Popen | None = None
+_default_device: str = "auto"
 
 
 class ApiError(Exception):
@@ -104,15 +106,17 @@ def api_predict(body: dict) -> dict:
     conf = float(body.get("conf", perception.CONF_THRESHOLD))
     if not 0.05 <= conf <= 0.95:
         raise ApiError("Confidence threshold must be between 0.05 and 0.95")
+    device = body.get("device") or _default_device
     truth = perception.ground_truth(domain, image)
 
     def evaluate(path: Path) -> dict:
-        predictions = perception.predict(store, version, path, conf)
+        predictions = perception.predict(store, version, path, conf, device=device)
         result = perception.score(predictions, truth)
         return {"url": f"/files/{relpath(path)}", "predictions": predictions, "objects": result["objects"],
                 "metrics": perception.prf(result["tp"], result["fp"], result["fn"])}
 
-    out = {"model": version, "conf": conf, "ground_truth": truth, "original": evaluate(image), "stressed": None}
+    out = {"model": version, "conf": conf, "device": resolve_device(device)["device"],
+           "ground_truth": truth, "original": evaluate(image), "stressed": None}
     condition = body.get("condition")
     if condition:
         dom.condition(condition)
@@ -181,7 +185,9 @@ def route(method: str, path: str, query: dict, body: dict) -> tuple[int, dict]:
         active = store.active_runs() + [r for r in store.list_runs() if r["status"] == "awaiting_approval"]
         return 200, {"domains": [domain_info(k) for k in DOMAINS], "stages": [
             {"id": s, "label": label, "description": d} for s, label, d in STAGES],
-            "active": [run_view(r) for r in active]}
+            "active": [run_view(r) for r in active],
+            "hardware": detect_hardware(),
+            "default_device": resolve_device(_default_device)["device"]}
     if method == "GET" and parts == ["graph"]:
         return 200, graph_structure(store)
     if method == "GET" and parts == ["images"]:
@@ -201,7 +207,9 @@ def route(method: str, path: str, query: dict, body: dict) -> tuple[int, dict]:
         if method == "GET" and len(parts) == 1:
             return 200, {"runs": [run_view(r) for r in store.list_runs(query.get("domain"))]}
         if method == "POST" and len(parts) == 1:
-            run_id = runner.create_run(store, body.get("domain"), body.get("image", ""), body.get("settings"))
+            settings = dict(body.get("settings") or {})
+            settings.setdefault("device", _default_device)
+            run_id = runner.create_run(store, body.get("domain"), body.get("image", ""), settings)
             runner.launch(store, run_id, "run")
             return 201, {"run_id": run_id}
         run = store.get_run(parts[1]) if len(parts) > 1 else None
@@ -301,12 +309,15 @@ class Handler(BaseHTTPRequestHandler):
         self.handle_request("POST")
 
 
-def serve(host: str = "127.0.0.1", port: int = 8600) -> None:
+def serve(host: str = "127.0.0.1", port: int = 8600, device: str = "auto") -> None:
+    global _default_device
+    _default_device = resolve_device(device)["device"] if device != "auto" else "auto"
     for key in DOMAINS:
         if get_domain(key).available()[0]:
             store.ensure_base_model(key)
     server = ThreadingHTTPServer((host, port), Handler)
-    print(f"Perceptron is running at http://{host}:{port}  (Ctrl+C to stop)", flush=True)
+    print(f"Perceptron is running at http://{host}:{port}  (device={resolve_device(_default_device)['device']}, Ctrl+C to stop)",
+          flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -11,6 +11,7 @@ from langgraph.types import Command
 
 from src.closed_loop.domains import PROJECT_ROOT, abspath, get_domain, pools, relpath
 from src.closed_loop.graph import compiled, run_dir
+from src.closed_loop.hardware import resolve_device
 from src.closed_loop.store import Store
 
 RECURSION_LIMIT = 200
@@ -35,6 +36,8 @@ def create_run(store: Store, domain: str, image: str, overrides: dict | None = N
     unknown = set(config) - set(dom.defaults) - {"seed"}
     if unknown:
         raise ValueError(f"Unknown run settings: {sorted(unknown)}")
+    resolved_dev = resolve_device(config.get("device"))
+    config["device"] = resolved_dev["device"] if config.get("device", "auto") != "auto" else "auto"
     run_id = f"{domain}-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
     parent = store.current_model(domain)["version"]
     store.create_run(run_id, domain, image, config, parent)

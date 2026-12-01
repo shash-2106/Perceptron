@@ -69,6 +69,7 @@ class LoopState(TypedDict, total=False):
     before: dict
     approval: dict
     dataset: dict
+    train_telemetry: dict
     candidate_model: str
     after: dict
     gate: dict
@@ -134,8 +135,9 @@ def build_graph(store: Store):
                 {"image": url(state["image"]), "ground_truth": truth, "model": model["version"]})
 
     def initial_inference(state: LoopState):
+        device = (state.get("config") or {}).get("device")
         image = PROJECT_ROOT / state["image"]
-        predictions = perception.predict(store, state["parent_model"], image)
+        predictions = perception.predict(store, state["parent_model"], image, device=device)
         truth = perception.ground_truth(state["domain"], image)
         result = perception.score(predictions, truth)
         clean = {"predictions": predictions, "score": result, **perception.prf(result["tp"], result["fp"], result["fn"])}
@@ -156,6 +158,7 @@ def build_graph(store: Store):
 
     def analyze_conditions(state: LoopState):
         dom = get_domain(state["domain"])
+        device = (state.get("config") or {}).get("device")
         image = PROJECT_ROOT / state["image"]
         truth = perception.ground_truth(state["domain"], image)
         rows = []
@@ -167,7 +170,7 @@ def build_graph(store: Store):
                 record = perception.render_stress(state["domain"], image, condition, severity, seed,
                                                   run_dir(state["run_id"]) / "probe" / f"{condition}_{severity}.png")
                 result = perception.score(perception.predict(store, state["parent_model"],
-                                                             PROJECT_ROOT / record["image_path"]), truth)
+                                                             PROJECT_ROOT / record["image_path"], device=device), truth)
                 rows.append({"condition": condition, "label": dom.condition(condition).label, "severity": severity,
                              "correct": result["tp"], "objects": len(truth), "recall": result["tp"] / len(truth),
                              "false_positives": result["fp"], "image": url(record["image_path"])})
@@ -252,6 +255,7 @@ def build_graph(store: Store):
                  "selected": own, "related": len(records) - own})
 
     def evaluate_generated(state: LoopState):
+        device = (state.get("config") or {}).get("device")
         path = PROJECT_ROOT / state["generated_file"]
         records = json.loads(path.read_text(encoding="utf-8"))
         tick = progress(state["run_id"], "evaluate_generated", "generated images scored")
@@ -259,18 +263,21 @@ def build_graph(store: Store):
         for i, r in enumerate(records, 1):
             if r["source_image"] not in truth_cache:
                 truth_cache[r["source_image"]] = perception.ground_truth(state["domain"], PROJECT_ROOT / r["source_image"])
-            r["predictions"] = perception.predict(store, state["parent_model"], PROJECT_ROOT / r["image_path"])
+            r["predictions"] = perception.predict(store, state["parent_model"], PROJECT_ROOT / r["image_path"],
+                                                  device=device)
             r["ground_truth"] = truth_cache[r["source_image"]]
             r["score"] = perception.score(r["predictions"], r["ground_truth"])
             if i % 8 == 0 or i == len(records):
                 tick(i, len(records))
         path.write_text(json.dumps(records), encoding="utf-8")
-        failing = [r for r in records if any(o["status"] != "correct" for o in r["score"]["objects"])]
+        failing = [r for r in records if any(o["status"] != "correct" for o in r["score"]["objects"])
+                   or r["score"].get("fp", 0) > 0]
         missed = sum(sum(o["status"] != "correct" for o in r["score"]["objects"]) for r in failing)
+        fp_total = sum(r["score"].get("fp", 0) for r in failing)
         own = [r for r in failing if r["origin"] == "selected"]
         return ({"n_failing": len(failing)},
-                f"{len(failing)} of {len(records)} generated images expose a failure ({missed} objects not "
-                f"predicted correctly); {len(own)} of them are variants of your image.",
+                f"{len(failing)} of {len(records)} generated images expose a failure ({missed} object errors, "
+                f"{fp_total} false positives); {len(own)} of them are variants of your image.",
                 {"failing": len(failing), "total": len(records),
                  "examples": [{"url": url(r["image_path"]), "condition": r["condition"], "severity": r["severity"],
                                "origin": r["origin"], "predictions": r["predictions"],
@@ -280,21 +287,25 @@ def build_graph(store: Store):
     def verify_failures(state: LoopState):
         path = PROJECT_ROOT / state["generated_file"]
         records = json.loads(path.read_text(encoding="utf-8"))
-        heldout = {relpath(p) for p in pools(state["domain"])["heldout"]}
-        counts = {"verified": 0, "no_object_failure": 0, "not_reproducible": 0, "label_ambiguous": 0,
-                  "heldout_source": 0}
+        dom_pools = pools(state["domain"])
+        reserved = {relpath(p) for key in ("heldout", "calibration", "final_test") for p in dom_pools[key]}
+        counts = {"verified": 0, "no_failure": 0, "not_reproducible": 0, "label_ambiguous": 0,
+                  "reserved_source": 0}
         scratch = run_dir(state["run_id"]) / "verify.png"
         for r in records:
             # The generator flags annotations whose visibility the condition may destroy (e.g. under a
-            # glare bloom); a failure only counts if it is on an object whose label stays trustworthy.
+            # glare bloom); a failure only counts if it is on an object whose label stays trustworthy
+            # or is a verified false positive (e.g. background hallucination / duplicate).
             ambiguous = {a["annotation_index"] for a in r.get("ambiguous_annotations", [])}
             failed = {o["gt_index"] for o in r["score"]["objects"] if o["status"] != "correct"}
+            fp_count = int(r["score"].get("fp", 0))
             r["trusted_failures"] = sorted(failed - ambiguous)
-            if not failed:
-                r["verification"] = "no_object_failure"
-            elif r["source_image"] in heldout:
-                r["verification"] = "heldout_source"
-            elif not r["trusted_failures"]:
+            r["fp_count"] = fp_count
+            if not failed and fp_count == 0:
+                r["verification"] = "no_failure"
+            elif r["source_image"] in reserved:
+                r["verification"] = "reserved_source"
+            elif failed and not r["trusted_failures"] and fp_count == 0:
                 r["verification"] = "label_ambiguous"
             elif not perception.verify_render(state["domain"], r, scratch):
                 r["verification"] = "not_reproducible"
@@ -304,10 +315,9 @@ def build_graph(store: Store):
         path.write_text(json.dumps(records), encoding="utf-8")
         return ({"n_verified": counts["verified"]},
                 f"{counts['verified']} verified hard cases: re-rendered from provenance with identical SHA-256 and "
-                f"failing on objects whose labels stay trustworthy. Excluded: {counts['label_ambiguous']} whose "
+                f"failing on trustworthy labels or false positives. Excluded: {counts['label_ambiguous']} whose "
                 f"failures were all on visibility-ambiguous objects, "
-                f"{counts['not_reproducible']} not reproducible, {counts['no_object_failure']} without an "
-                f"object-level failure.", counts)
+                f"{counts['not_reproducible']} not reproducible, {counts['no_failure']} without a failure.", counts)
 
     def store_hard_cases(state: LoopState):
         records = json.loads((PROJECT_ROOT / state["generated_file"]).read_text(encoding="utf-8"))
@@ -335,13 +345,20 @@ def build_graph(store: Store):
 
     def freeze_heldout(state: LoopState):
         config, sel = state["config"], state["selection"]
+        device = config.get("device")
+        benchmark_id = config.get("benchmark_id") or f"{state['domain']}-v1"
         items = evaluation.build_heldout(state["domain"], state["run_id"], sel["conditions"], tuple(sel["band"]),
-                                         config["heldout_size"], run_dir(state["run_id"]))
+                                         config["heldout_size"], run_dir(state["run_id"]), benchmark_id=benchmark_id)
         store.save_heldout(state["run_id"], state["domain"], items)
         results = evaluation.evaluate_items(store, state["parent_model"], state["domain"], items,
-                                            progress(state["run_id"], "freeze_heldout", "held-out images scored"))
+                                            progress(state["run_id"], "freeze_heldout", "held-out images scored"),
+                                            device=device)
         stressed, clean = evaluation.split_sets(results)
-        before = {"stressed": perception.aggregate(stressed), "clean": perception.aggregate(clean)}
+        before = {
+            "stressed": perception.aggregate(stressed),
+            "clean": perception.aggregate(clean),
+            "fp_diagnostics": perception.aggregate_fp_diagnostics(stressed + clean),
+        }
         store.add_evaluation(state["run_id"], state["domain"], state["parent_model"], "heldout", before, results)
         failed = before["stressed"]["fn"] + before["clean"]["fn"]
         return ({"before": before},
@@ -377,29 +394,38 @@ def build_graph(store: Store):
     def prepare_dataset(state: LoopState):
         config = state["config"]
         cases = store.hard_cases(run_id=state["run_id"], approval="approved")
-        heldout = set(pools(state["domain"])["heldout"])
-        heldout_rel = {relpath(p) for p in heldout}
+        dom_pools = pools(state["domain"])
+        reserved_paths = {p for key in ("heldout", "calibration", "final_test") for p in dom_pools[key]}
+        reserved_rel = {relpath(p) for p in reserved_paths}
         heldout_sha = {i.get("sha256") for i in store.heldout(state["run_id"])}
         rng = random.Random(perception.derive_seed(state["run_id"], "replay"))
         related = sorted({PROJECT_ROOT / c["source_image"] for c in cases if c["origin"] == "related"})
-        pool = [p for p in split_images(state["domain"], "train") if p not in set(related)]
-        rng.shuffle(pool)
+        train_pool = [p for p in split_images(state["domain"], "train") if p not in set(related)]
+        # Ensure representative negative/background samples (empty label files) are included when available.
+        negatives = [p for p in train_pool if not label_classes(state["domain"], p)]
+        positives = [p for p in train_pool if label_classes(state["domain"], p)]
+        rng.shuffle(negatives)
+        rng.shuffle(positives)
         n_replay = max(len(related), int(round(len(cases) * config["replay_ratio"])))
-        replay = (related + pool)[:n_replay]
+        n_neg = min(len(negatives), max(1, n_replay // 10)) if negatives else 0
+        replay = (related + negatives[:n_neg] + positives)[:n_replay]
         sources = {c["source_image"] for c in cases} | {relpath(p) for p in replay}
-        overlap = sorted(sources & heldout_rel)
+        overlap = sorted(sources & reserved_rel)
         sha_overlap = sorted({c["sha256"] for c in cases} & heldout_sha)
         if overlap or sha_overlap:
             raise RuntimeError(f"Leakage check failed: {len(overlap)} training sources / {len(sha_overlap)} "
-                               "images also appear in the held-out set")
-        info = training.write_dataset(state["domain"], run_dir(state["run_id"]) / "dataset", cases, replay)
-        dataset = {"hard_cases": info["hard_cases"], "replay": info["replay"], "total": info["total"],
-                   "config": relpath(info["config"]), "leakage_check": "passed",
-                   "heldout_images": len(heldout_rel), "training_sources": len(sources)}
+                               "images also appear in reserved evaluation partitions")
+        cal_val = list(dom_pools["calibration"][:min(8, len(dom_pools["calibration"]))])
+        info = training.write_dataset(state["domain"], run_dir(state["run_id"]) / "dataset", cases, replay,
+                                      val_images=cal_val)
+        dataset = {"hard_cases": info["hard_cases"], "replay": info["replay"], "val_images": info["val_images"],
+                   "negative_replay": n_neg, "total": info["total"], "config": relpath(info["config"]),
+                   "leakage_check": "passed", "heldout_images": len(reserved_rel),
+                   "training_sources": len(sources)}
         return ({"dataset": dataset},
                 f"Training set: {info['hard_cases']} approved hard cases + {info['replay']} clean replay images "
                 f"= {info['total']}. Leakage check passed: none of {len(sources)} training sources is among the "
-                f"{len(heldout_rel)} held-out images.", dataset)
+                f"{len(reserved_rel)} reserved evaluation images.", dataset)
 
     def retrain(state: LoopState):
         config, dom = state["config"], get_domain(state["domain"])
@@ -411,36 +437,49 @@ def build_graph(store: Store):
             store.add_event(state["run_id"], "epoch", "retrain", f"epoch {info['epoch']}/{info['epochs']}: {losses}",
                             info)
 
+        telemetry: dict[str, Any] = {}
         weights = training.finetune(PROJECT_ROOT / parent["path"], PROJECT_ROOT / state["dataset"]["config"], out,
                                     epochs=config["epochs"], batch=config["batch"], lr0=config["lr0"],
-                                    seed=config["seed"], on_epoch=on_epoch, freeze=config.get("freeze", 0))
+                                    seed=config["seed"], on_epoch=on_epoch, freeze=config.get("freeze", 0),
+                                    device=config.get("device"), telemetry_out=telemetry)
         version = f"{dom.key}-{state['run_id']}"
         target = ROOT / "models" / f"{version}.pt"
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(weights, target)
         model = store.register_model(version, dom.key, target, parent["version"], state["run_id"], "candidate")
         store.update_run(state["run_id"], candidate_model=version)
-        return ({"candidate_model": version},
+        return ({"candidate_model": version, "train_telemetry": telemetry},
                 f"Fine-tuned {parent['version']} for {config['epochs']} epochs on {state['dataset']['total']} images "
-                f"(lr {config['lr0']}, batch {config['batch']}, backbone layers frozen: {config.get('freeze', 0)}, one optimizer step per batch, CPU). Candidate {version} "
-                f"(SHA-256 {model['sha256'][:12]}…).", {"candidate": version})
+                f"(lr {config['lr0']}, batch {telemetry.get('actual_batch', config['batch'])}, backbone layers frozen: "
+                f"{config.get('freeze', 0)}, {telemetry.get('optimizer_steps', '?')} optimizer steps, "
+                f"device={telemetry.get('device', 'cpu')}, peak_mem={telemetry.get('peak_memory_mb', 0):.0f} MiB). "
+                f"Candidate {version} (SHA-256 {model['sha256'][:12]}…).",
+                {"candidate": version, "telemetry": telemetry})
 
     def regression_evaluation(state: LoopState):
+        device = (state.get("config") or {}).get("device")
         items = store.heldout(state["run_id"])
         results = evaluation.evaluate_items(store, state["candidate_model"], state["domain"], items,
                                             progress(state["run_id"], "regression_evaluation",
-                                                     "held-out images re-scored"))
+                                                     "held-out images re-scored"),
+                                            device=device)
         stressed, clean = evaluation.split_sets(results)
-        after = {"stressed": perception.aggregate(stressed), "clean": perception.aggregate(clean)}
+        after = {
+            "stressed": perception.aggregate(stressed),
+            "clean": perception.aggregate(clean),
+            "fp_diagnostics": perception.aggregate_fp_diagnostics(stressed + clean),
+        }
         store.add_evaluation(state["run_id"], state["domain"], state["candidate_model"], "heldout", after, results)
         before_results = store.evaluation(state["run_id"], state["parent_model"], "heldout")["objects"]
         b_stressed, b_clean = evaluation.split_sets(before_results)
         recovery = {"stressed": evaluation.compare(b_stressed, stressed), "clean": evaluation.compare(b_clean, clean),
                     "all": evaluation.compare(before_results, results)}
         verdict = evaluation.gate(state["before"]["stressed"], after["stressed"], state["before"]["clean"],
-                                  after["clean"], recovery["all"])
+                                  after["clean"], recovery["all"],
+                                  before_items=before_results, after_items=results)
         for case in store.hard_cases(run_id=state["run_id"], approval="approved"):
-            predictions = perception.predict(store, state["candidate_model"], PROJECT_ROOT / case["image_path"])
+            predictions = perception.predict(store, state["candidate_model"], PROJECT_ROOT / case["image_path"],
+                                             device=device)
             store.update_hard_case(case["case_id"], model_after=state["candidate_model"],
                                    pred_after={"predictions": predictions,
                                                "objects": perception.score(predictions, case["ground_truth"])["objects"],
@@ -472,6 +511,7 @@ def build_graph(store: Store):
             run_id, clean=state.get("clean", {}) and {k: state["clean"][k] for k in ("precision", "recall", "f1")},
             selection=state.get("selection"), n_generated=state.get("n_generated"), n_failing=state.get("n_failing"),
             n_verified=state.get("n_verified"), approval=state.get("approval"), dataset=state.get("dataset"),
+            train_telemetry=state.get("train_telemetry"),
             before=state.get("before"), after=state.get("after"), gate=state.get("gate"),
             recovery=state.get("recovery"), skip_reason=state.get("skip_reason"), error=state.get("error"),
             finished_at=now())
