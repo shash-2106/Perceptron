@@ -219,7 +219,8 @@ def build_graph(store: Store):
         image = PROJECT_ROOT / state["image"]
         out = run_dir(state["run_id"]) / "generated"
         low, high = sel["band"]
-        severities = [round(low + (high - low) * i / 2, 3) for i in range(3)]
+        train_high = min(0.85, high) if config.get("sequence_diverse") else high
+        severities = [round(low + (train_high - low) * i / 2, 3) for i in range(3)]
         records = []
         for condition in sel["conditions"]:
             for severity in severities:
@@ -257,7 +258,6 @@ def build_graph(store: Store):
         related_sources = related
         for idx_src, source in enumerate(related_sources):
             conds = [sel["conditions"][idx_src % len(sel["conditions"])]] if config.get("sequence_diverse") else sel["conditions"]
-            train_high = min(0.85, high) if config.get("sequence_diverse") else high
             for condition in conds:
                 seed = perception.derive_seed(state["run_id"], "related", source.name, condition)
                 severity = low + (train_high - low) * ((seed % 1000) / 999)
@@ -438,13 +438,20 @@ def build_graph(store: Store):
         mg_frac = float(config.get("multigen_replay_fraction", 0.0) or 0.0)
         if mg_frac > 0 and state["parent_model"] != f"{state['domain']}-base":
             mg_target = max(1, int(round(len(cases) * mg_frac)))
-            candidates_mg = [c for c in store.hard_cases(domain=state["domain"], approval="approved")
-                             if c["run_id"] != state["run_id"]
-                             and c["source_image"] not in reserved_rel
-                             and (PROJECT_ROOT / c["image_path"]).is_file()]
-            rng.shuffle(candidates_mg)
+            promoted_runs = {m["run_id"] for m in store.models(state["domain"])
+                             if m["status"] in ("promoted", "base") and m.get("run_id")}
+            all_approved_mg = [c for c in store.hard_cases(domain=state["domain"], approval="approved")
+                               if c["run_id"] != state["run_id"]
+                               and c["source_image"] not in reserved_rel
+                               and (PROJECT_ROOT / c["image_path"]).is_file()]
+            # Prioritize previously recovered/promoted cases over cases from rejected runs
+            promoted_mg = [c for c in all_approved_mg
+                           if c.get("model_after") == state["parent_model"] or c["run_id"] in promoted_runs]
+            fallback_mg = [c for c in all_approved_mg if c not in promoted_mg]
+            rng.shuffle(promoted_mg)
+            rng.shuffle(fallback_mg)
             seen_mg_seqs: set[str] = set()
-            for c in candidates_mg:
+            for c in promoted_mg + fallback_mg:
                 seq = source_group(state["domain"], PROJECT_ROOT / c["source_image"])
                 if seq not in seen_mg_seqs:
                     seen_mg_seqs.add(seq)

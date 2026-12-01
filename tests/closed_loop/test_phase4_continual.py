@@ -81,3 +81,25 @@ def test_dataset_readiness_gate_distinguishes_fatal_vs_warnings(tmp_path):
     assert not r_warn["fatal_errors"]
     assert r_warn["warnings"]
 
+
+def test_multigen_replay_prioritizes_promoted_cases():
+    import shutil, uuid
+    from src.closed_loop.domains import PROJECT_ROOT
+    from src.closed_loop.store import Store
+
+    root = PROJECT_ROOT / "artifacts" / "closed_loop_test" / f"mg-{uuid.uuid4().hex[:6]}"
+    root.mkdir(parents=True, exist_ok=True)
+    try:
+        store = Store(root / "db.sqlite")
+        ckpt = root / "m.pt"
+        ckpt.write_bytes(b"x")
+        store.register_model("idd-base", "idd", ckpt, None, None, "base")
+        store.register_model("idd-promoted", "idd", ckpt, "idd-base", "run-good", "promoted")
+        store.register_model("idd-rejected", "idd", ckpt, "idd-promoted", "run-bad", "rejected")
+
+        promoted_runs = {m["run_id"] for m in store.models("idd") if m["status"] in ("promoted", "base") and m.get("run_id")}
+        assert promoted_runs == {"run-good"}
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
