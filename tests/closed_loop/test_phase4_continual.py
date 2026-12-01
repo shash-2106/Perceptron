@@ -53,3 +53,31 @@ def test_kd_loss_returns_zero_when_all_teacher_anchors_low_confidence():
     )
     assert stats["kd_anchors"] == 0
     assert float(loss.item()) == 0.0
+
+
+def test_dataset_readiness_gate_distinguishes_fatal_vs_warnings(tmp_path):
+    from src.closed_loop import training
+    from src.closed_loop.domains import get_domain, pools, relpath
+
+    if not get_domain("idd").available()[0]:
+        return
+    src = pools("idd")["probe"][0]
+    img_copy = tmp_path / "hc.png"
+    img_copy.write_bytes(src.read_bytes())
+
+    # Fatal: empty hard cases
+    r_empty = training.assess_dataset_readiness("idd", [], [], set(), set())
+    assert r_empty["status"] == "FAIL"
+    assert r_empty["fatal_errors"]
+
+    # Fatal: leakage with reserved set
+    case = {"image_path": relpath(src), "source_image": relpath(src), "sha256": "abc"}
+    r_leak = training.assess_dataset_readiness("idd", [case], [], {relpath(src)}, set())
+    assert r_leak["status"] == "FAIL"
+
+    # Warning (not fatal): low sequence diversity (1 < 25)
+    r_warn = training.assess_dataset_readiness("idd", [case], [], set(), set(), min_unique_sequences=25, warn_unique_sequences=40)
+    assert r_warn["status"] == "WARN"
+    assert not r_warn["fatal_errors"]
+    assert r_warn["warnings"]
+

@@ -33,7 +33,7 @@ def create_run(store: Store, domain: str, image: str, overrides: dict | None = N
     if any(r["status"] == "awaiting_approval" and r["domain"] == domain for r in store.list_runs(domain)):
         raise ValueError(f"A {dom.title} run is waiting for approval; approve or reject it first")
     config = {**dom.defaults, "seed": 0, **(overrides or {})}
-    unknown = set(config) - set(dom.defaults) - {"seed"}
+    unknown = set(config) - set(dom.defaults) - {"seed", "benchmark_id"}
     if unknown:
         raise ValueError(f"Unknown run settings: {sorted(unknown)}")
     resolved_dev = resolve_device(config.get("device"))

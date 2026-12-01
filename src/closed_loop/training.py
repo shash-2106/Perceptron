@@ -9,8 +9,79 @@ from typing import Callable
 
 import yaml
 
-from src.closed_loop.domains import PROJECT_ROOT, get_domain, label_path
+from src.closed_loop.domains import PROJECT_ROOT, get_domain, label_classes, label_path, source_group
 from src.closed_loop.hardware import clear_device_cache, is_oom_error, peak_memory_mb, resolve_device
+
+
+def assess_dataset_readiness(
+    domain: str,
+    cases: list[dict],
+    replay: list[Path],
+    reserved_rel: set[str],
+    heldout_sha: set[str],
+    *,
+    min_unique_sequences: int = 1,
+    warn_unique_sequences: int = 1,
+    max_empty_fraction: float = 0.25,
+) -> dict:
+    """Pre-training data-readiness gate distinguishing fatal integrity errors from coverage warnings."""
+    fatal_errors: list[str] = []
+    warnings: list[str] = []
+
+    if not cases:
+        fatal_errors.append("no approved hard cases in training dataset")
+    if not cases and not replay:
+        fatal_errors.append("training dataset is empty")
+
+    for c in cases:
+        if not (PROJECT_ROOT / c["image_path"]).is_file():
+            fatal_errors.append(f"missing hard-case image: {c['image_path']}")
+            break
+        if not label_path(PROJECT_ROOT / c["source_image"]).is_file():
+            fatal_errors.append(f"missing hard-case label for: {c['source_image']}")
+            break
+    for p in replay:
+        if not p.is_file() or not label_path(p).is_file():
+            fatal_errors.append(f"missing replay image or label: {p.name}")
+            break
+
+    sources = {c["source_image"] for c in cases} | {
+        (p.relative_to(PROJECT_ROOT).as_posix() if p.is_relative_to(PROJECT_ROOT) else p.as_posix())
+        for p in replay
+    }
+    overlap = sorted(sources & reserved_rel)
+    sha_overlap = sorted({c["sha256"] for c in cases} & heldout_sha)
+    if overlap or sha_overlap:
+        fatal_errors.append(
+            f"leakage check failed: {len(overlap)} sources / {len(sha_overlap)} image hashes overlap reserved evaluation"
+        )
+
+    hc_seqs = {source_group(domain, PROJECT_ROOT / c["source_image"]) for c in cases}
+    rep_seqs = {source_group(domain, p) for p in replay}
+    all_seqs = hc_seqs | rep_seqs
+
+    if len(hc_seqs) < min_unique_sequences:
+        warnings.append(f"low hard-case sequence diversity: {len(hc_seqs)} < {min_unique_sequences}")
+    elif len(hc_seqs) < warn_unique_sequences:
+        warnings.append(f"moderate hard-case sequence diversity: {len(hc_seqs)} < {warn_unique_sequences}")
+
+    empty_replay = sum(1 for p in replay if not label_classes(domain, p))
+    total = len(cases) + len(replay)
+    empty_frac = empty_replay / total if total else 0.0
+    if empty_frac > max_empty_fraction:
+        warnings.append(f"high empty-label replay fraction: {empty_frac:.2f} > {max_empty_fraction:.2f}")
+
+    status = "FAIL" if fatal_errors else ("WARN" if warnings else "PASS")
+    return {
+        "status": status,
+        "fatal_errors": fatal_errors,
+        "warnings": warnings,
+        "unique_hc_sequences": len(hc_seqs),
+        "unique_replay_sequences": len(rep_seqs),
+        "unique_total_sequences": len(all_seqs),
+        "empty_replay": empty_replay,
+        "total_images": total,
+    }
 
 
 def write_dataset(domain: str, dataset_dir: Path, hard_cases: list[dict], replay: list[Path],

@@ -254,10 +254,13 @@ def build_graph(store: Store):
             related = diverse
         else:
             related = candidates[:config["related_images"]]
-        for source in related:
-            for condition in sel["conditions"]:
+        related_sources = related
+        for idx_src, source in enumerate(related_sources):
+            conds = [sel["conditions"][idx_src % len(sel["conditions"])]] if config.get("sequence_diverse") else sel["conditions"]
+            train_high = min(0.85, high) if config.get("sequence_diverse") else high
+            for condition in conds:
                 seed = perception.derive_seed(state["run_id"], "related", source.name, condition)
-                severity = low + (high - low) * ((seed % 1000) / 999)
+                severity = low + (train_high - low) * ((seed % 1000) / 999)
                 r = perception.render_stress(state["domain"], source, condition, severity, seed,
                                              out / f"rel_{source.stem}_{condition}.png")
                 records.append({**r, "origin": "related"})
@@ -418,14 +421,37 @@ def build_graph(store: Store):
         heldout_sha = {i.get("sha256") for i in store.heldout(state["run_id"])}
         rng = random.Random(perception.derive_seed(state["run_id"], "replay"))
         related = sorted({PROJECT_ROOT / c["source_image"] for c in cases if c["origin"] == "related"})
-        train_pool = [p for p in split_images(state["domain"], "train") if p not in set(related)]
-        # Ensure representative negative/background samples (empty label files) are included when available.
+        hc_source_paths = {PROJECT_ROOT / c["source_image"] for c in cases}
+        train_pool = [p for p in split_images(state["domain"], "train")
+                      if p not in (hc_source_paths if config.get("class_balanced_replay") else set(related))]
         negatives = [p for p in train_pool if not label_classes(state["domain"], p)]
         positives = [p for p in train_pool if label_classes(state["domain"], p)]
         rng.shuffle(negatives)
         rng.shuffle(positives)
-        n_replay = max(len(related), int(round(len(cases) * config["replay_ratio"])))
-        n_neg = min(len(negatives), max(1, n_replay // 10)) if negatives else 0
+        n_replay = max(1 if config.get("class_balanced_replay") else len(related),
+                       int(round(len(cases) * config["replay_ratio"])))
+        neg_frac = float(config.get("negative_replay_fraction", 0.1 if not config.get("class_balanced_replay") else 0.0))
+        n_neg = min(len(negatives), int(round(n_replay * neg_frac))) if (negatives and neg_frac > 0) else 0
+
+        # Multi-generation replay memory: when adapting a non-base model, retain prior verified hard cases
+        prior_cases: list[dict] = []
+        mg_frac = float(config.get("multigen_replay_fraction", 0.0) or 0.0)
+        if mg_frac > 0 and state["parent_model"] != f"{state['domain']}-base":
+            mg_target = max(1, int(round(len(cases) * mg_frac)))
+            candidates_mg = [c for c in store.hard_cases(domain=state["domain"], approval="approved")
+                             if c["run_id"] != state["run_id"]
+                             and c["source_image"] not in reserved_rel
+                             and (PROJECT_ROOT / c["image_path"]).is_file()]
+            rng.shuffle(candidates_mg)
+            seen_mg_seqs: set[str] = set()
+            for c in candidates_mg:
+                seq = source_group(state["domain"], PROJECT_ROOT / c["source_image"])
+                if seq not in seen_mg_seqs:
+                    seen_mg_seqs.add(seq)
+                    prior_cases.append(c)
+                if len(prior_cases) >= mg_target:
+                    break
+
         if config.get("class_balanced_replay") and positives:
             by_cls: dict[int, list[Path]] = {}
             cls_freq: dict[int, int] = {}
@@ -434,8 +460,8 @@ def build_graph(store: Store):
                     by_cls.setdefault(cid, []).append(p)
                     cls_freq[cid] = cls_freq.get(cid, 0) + 1
             rare_order = sorted(cls_freq, key=lambda c: cls_freq[c])
-            balanced, seen = [], set(related) | set(negatives[:n_neg])
-            while len(related) + n_neg + len(balanced) < n_replay:
+            balanced, seen = [], set(negatives[:n_neg])
+            while n_neg + len(balanced) < n_replay:
                 progressed = False
                 for cid in rare_order:
                     while by_cls[cid]:
@@ -445,30 +471,71 @@ def build_graph(store: Store):
                             balanced.append(cand)
                             progressed = True
                             break
-                    if len(related) + n_neg + len(balanced) >= n_replay:
+                    if n_neg + len(balanced) >= n_replay:
                         break
                 if not progressed:
                     break
-            replay = (related + negatives[:n_neg] + balanced + positives)[:n_replay]
+            replay = (negatives[:n_neg] + balanced + positives)[:n_replay]
         else:
             replay = (related + negatives[:n_neg] + positives)[:n_replay]
-        sources = {c["source_image"] for c in cases} | {relpath(p) for p in replay}
-        overlap = sorted(sources & reserved_rel)
-        sha_overlap = sorted({c["sha256"] for c in cases} & heldout_sha)
-        if overlap or sha_overlap:
-            raise RuntimeError(f"Leakage check failed: {len(overlap)} training sources / {len(sha_overlap)} "
-                               "images also appear in reserved evaluation partitions")
-        cal_val = list(dom_pools["calibration"][:min(8, len(dom_pools["calibration"]))])
-        info = training.write_dataset(state["domain"], run_dir(state["run_id"]) / "dataset", cases, replay,
+
+        all_cases = cases + prior_cases
+        repairs: list[str] = []
+        # Bounded automatic repair: if replay lacks rare classes present in positives, swap common-class tail
+        if config.get("class_balanced_replay") and positives and replay:
+            rep_cls_counts: dict[int, int] = {}
+            for p in replay:
+                for cid in label_classes(state["domain"], p):
+                    rep_cls_counts[cid] = rep_cls_counts.get(cid, 0) + 1
+            missing_rare = [cid for cid in sorted(get_domain(state["domain"]).class_names)
+                            if rep_cls_counts.get(cid, 0) == 0]
+            if missing_rare:
+                swapped = 0
+                rep_set = set(replay)
+                for cid in missing_rare:
+                    cand = next((p for p in positives if p not in rep_set and cid in label_classes(state["domain"], p)), None)
+                    if cand is not None and len(replay) > swapped:
+                        replay[-(swapped + 1)] = cand
+                        rep_set.add(cand)
+                        swapped += 1
+                if swapped:
+                    repairs.append(f"swapped {swapped} replay slots to cover missing classes {missing_rare[:swapped]}")
+
+        # Warn thresholds informed by Phase 4 (49-seq autonomous & 50-seq KD50) without rejecting valid runs
+        min_seq = int(config.get("min_unique_hc_sequences", 1))
+        warn_seq = int(config.get("warn_unique_hc_sequences", 40 if state["domain"] == "idd" else 5))
+        if len(all_cases) < 10:
+            min_seq, warn_seq = 1, 1  # small smoke runs
+        readiness = training.assess_dataset_readiness(
+            state["domain"], all_cases, replay, reserved_rel, heldout_sha,
+            min_unique_sequences=min_seq, warn_unique_sequences=warn_seq,
+        )
+        if repairs:
+            readiness["repairs"] = repairs
+            if readiness["status"] == "PASS":
+                readiness["status"] = "REPAIRED"
+        if readiness["status"] == "FAIL":
+            raise RuntimeError("Data-readiness gate failed: " + "; ".join(readiness["fatal_errors"]))
+
+        cal_val = list(dom_pools["calibration"][:min(12, len(dom_pools["calibration"]))])
+        info = training.write_dataset(state["domain"], run_dir(state["run_id"]) / "dataset", all_cases, replay,
                                       val_images=cal_val)
-        dataset = {"hard_cases": info["hard_cases"], "replay": info["replay"], "val_images": info["val_images"],
-                   "negative_replay": n_neg, "total": info["total"], "config": relpath(info["config"]),
-                   "leakage_check": "passed", "heldout_images": len(reserved_rel),
-                   "training_sources": len(sources)}
+        hc_seqs = {source_group(state["domain"], PROJECT_ROOT / c["source_image"]) for c in all_cases}
+        rep_seqs = {source_group(state["domain"], p) for p in replay}
+        sources = {c["source_image"] for c in all_cases} | {relpath(p) for p in replay}
+        dataset = {"hard_cases": info["hard_cases"], "new_hard_cases": len(cases),
+                   "prior_gen_hard_cases": len(prior_cases), "replay": info["replay"],
+                   "val_images": info["val_images"], "negative_replay": n_neg, "total": info["total"],
+                   "unique_hc_sources": len({c["source_image"] for c in all_cases}),
+                   "unique_hc_sequences": len(hc_seqs), "unique_replay_sequences": len(rep_seqs),
+                   "unique_total_sequences": len(hc_seqs | rep_seqs),
+                   "readiness": readiness,
+                   "config": relpath(info["config"]), "leakage_check": "passed",
+                   "heldout_images": len(reserved_rel), "training_sources": len(sources)}
         return ({"dataset": dataset},
-                f"Training set: {info['hard_cases']} approved hard cases + {info['replay']} clean replay images "
-                f"= {info['total']}. Leakage check passed: none of {len(sources)} training sources is among the "
-                f"{len(reserved_rel)} reserved evaluation images.", dataset)
+                f"Training set: {info['hard_cases']} hard cases ({len(hc_seqs)} sequences) + {info['replay']} clean "
+                f"replay = {info['total']} ({len(hc_seqs | rep_seqs)} total sequences). Readiness: {readiness['status']}.",
+                dataset)
 
     def retrain(state: LoopState):
         config, dom = state["config"], get_domain(state["domain"])

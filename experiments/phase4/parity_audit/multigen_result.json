@@ -1,0 +1,147 @@
+{
+  "kind": "multigen_from_idd_p4_kd50",
+  "run_id": "idd-20261202-001352",
+  "status": "completed",
+  "dataset": {
+    "hard_cases": 58,
+    "new_hard_cases": 46,
+    "prior_gen_hard_cases": 12,
+    "replay": 46,
+    "val_images": 12,
+    "negative_replay": 0,
+    "total": 104,
+    "unique_hc_sources": 56,
+    "unique_hc_sequences": 55,
+    "unique_replay_sequences": 36,
+    "unique_total_sequences": 73,
+    "config": "experiments/phase4/parity_audit/multigen/runs/idd-20261202-001352/dataset/data.yaml",
+    "leakage_check": "passed",
+    "heldout_images": 369,
+    "training_sources": 100
+  },
+  "before_clean_f1": 0.696,
+  "before_stressed_f1": 0.6024,
+  "after_clean_f1": 0.7085,
+  "after_stressed_f1": 0.612,
+  "recovery": {
+    "cases": 498,
+    "previously_failed": 215,
+    "recovered": 10,
+    "remaining": 205,
+    "newly_broken": 8,
+    "kept": 275,
+    "recovered_pct": 4.651162790697675
+  },
+  "gate": {
+    "status": "FAIL",
+    "legacy_status": "FAIL",
+    "expanded_status": "FAIL",
+    "checks": [
+      {
+        "name": "stressed_f1_gain",
+        "value": 0.0096,
+        "limit": 0.01,
+        "passed": false,
+        "text": "held-out stressed F1 0.602 -> 0.612"
+      },
+      {
+        "name": "recovered_exceeds_newly_broken",
+        "value": 2,
+        "limit": 0,
+        "passed": true,
+        "text": "recovered 10 vs newly broken 8 held-out cases (clean + stressed)"
+      },
+      {
+        "name": "clean_recall_drop",
+        "value": 0.0,
+        "limit": 0.02,
+        "passed": true,
+        "text": "clean held-out recall 0.635 -> 0.635"
+      },
+      {
+        "name": "clean_precision_drop",
+        "value": -0.0313,
+        "limit": 0.03,
+        "passed": true,
+        "text": "clean held-out precision 0.771 -> 0.802"
+      },
+      {
+        "name": "stressed_precision_drop",
+        "value": -0.012,
+        "limit": 0.05,
+        "passed": true,
+        "text": "held-out stressed precision 0.753 -> 0.765"
+      },
+      {
+        "name": "stressed_recall_drop",
+        "value": -0.008,
+        "limit": 0.02,
+        "passed": true,
+        "text": "held-out stressed recall 0.502 -> 0.510"
+      }
+    ],
+    "legacy_checks": [
+      {
+        "name": "stressed_f1_gain",
+        "value": 0.0096,
+        "limit": 0.01,
+        "passed": false,
+        "text": "held-out stressed F1 0.602 -> 0.612"
+      },
+      {
+        "name": "recovered_exceeds_newly_broken",
+        "value": 2,
+        "limit": 0,
+        "passed": true,
+        "text": "recovered 10 vs newly broken 8 held-out cases (clean + stressed)"
+      },
+      {
+        "name": "clean_recall_drop",
+        "value": 0.0,
+        "limit": 0.02,
+        "passed": true,
+        "text": "clean held-out recall 0.635 -> 0.635"
+      },
+      {
+        "name": "clean_precision_drop",
+        "value": -0.0313,
+        "limit": 0.03,
+        "passed": true,
+        "text": "clean held-out precision 0.771 -> 0.802"
+      }
+    ],
+    "expanded_checks": [
+      {
+        "name": "stressed_precision_drop",
+        "value": -0.012,
+        "limit": 0.05,
+        "passed": true,
+        "text": "held-out stressed precision 0.753 -> 0.765"
+      },
+      {
+        "name": "stressed_recall_drop",
+        "value": -0.008,
+        "limit": 0.02,
+        "passed": true,
+        "text": "held-out stressed recall 0.502 -> 0.510"
+      }
+    ],
+    "condition_regressions": {
+      "low_light": {
+        "precision_before": 0.7530120481927711,
+        "precision_after": 0.7650602409638554,
+        "precision_drop": -0.012,
+        "recall_before": 0.5020080321285141,
+        "recall_after": 0.5100401606425703,
+        "recall_drop": -0.008,
+        "f1_before": 0.6024096385542169,
+        "f1_after": 0.6120481927710844,
+        "f1_delta": 0.0096,
+        "regressed": false
+      }
+    },
+    "reasons": [
+      "\u2717 held-out stressed F1 0.602 -> 0.612"
+    ]
+  }
+}

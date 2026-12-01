@@ -2,10 +2,22 @@
 
 ## 1. Release Status & Summary
 
-- **Branch**: `phase2-experiments` (Release Candidate tag `rc-phase4-final`; `main` untouched at `c99a4c3`).
+- **Branch**: `phase2-experiments` (tags `rc-phase4-final` and `rc-prod-parity`; `main` untouched at `c99a4c3`).
 - **Active Registered Models** ([perceptron.db](file:///Users/shash/Downloads/5th_el/Perceptron/artifacts/closed_loop/perceptron.db)):
   - **Autonomous Driving (`idd`)**: `idd-p4-kd50` (`promoted`, SHA-256 `a133d1bcc8fb...`, parent/rollback target `idd-base`).
-  - **PCB Inspection (`pcb`)**: `pcb-pcb-20261201-214442` (`promoted`, parent/rollback target `pcb-base`), with Phase 2 standalone `pcb-pcb-r2` (`PCB-R2-R3`) preserved in `experiments/phase2/`.
+  - **PCB Inspection (`pcb`)**: `pcb-pcb-20261201-214442` (`promoted`, SHA-256 `7d4eb168...` parent `pcb-base`), distinct from standalone research `pcb-pcb-r2` (`PCB-R2-R3`).
+- **Additional Reliability Docs**: [RESEARCH_APPLICATION_PARITY_AUDIT.md](file:///Users/shash/Downloads/5th_el/Perceptron/docs/RESEARCH_APPLICATION_PARITY_AUDIT.md), [TRAINING_DATA_READINESS_POLICY.md](file:///Users/shash/Downloads/5th_el/Perceptron/docs/TRAINING_DATA_READINESS_POLICY.md), [MULTI_GENERATION_LEARNING.md](file:///Users/shash/Downloads/5th_el/Perceptron/docs/MULTI_GENERATION_LEARNING.md).
+
+### Track Separation (Research vs Reproduction vs Autonomous Orchestrated vs Multi-Gen)
+
+| Category | Run / ID | Domain | Parent | Clean F1 | Stressed F1 | Gate |
+|---|---|---|---|---:|---:|---|
+| Standalone Research | `IDD-P4-KD50` | `idd` | `idd-base` (Gen 1) | 0.6960 | 0.6677 | **PASS** |
+| Controlled Reproduction | `idd-repro-kd50` | `idd` | `idd-base` (Gen 1) | 0.6960 | 0.6677 | **PASS** (0.0 L2 Δ) |
+| Autonomous Orchestrated (Scratch) | `idd-20261202-001000` | `idd` | `idd-base` (Gen 1) | 0.6996 | 0.6396 | **PASS** |
+| Multi-Gen Orchestrated (Scratch) | `idd-20261202-001352` | `idd` | `idd-p4-kd50` (Gen 2) | 0.7085 | 0.6120 | FAIL (`+0.0096 < 0.01`) |
+| Standalone Research | `PCB-R2-R3` (`pcb-pcb-r2`) | `pcb` | `pcb-base` (Gen 1) | 0.8936 | 0.8839 | **PASS** |
+| Autonomous Orchestrated (Live DB) | `pcb-20261201-214442` | `pcb` | `pcb-base` (Gen 1) | — | — | **PASS** (promoted) |
 - **Hardware Execution**: Native ARM64 `.venv_arm64` (`Python 3.14.10`, `torch 2.15.0`) with Apple M5 MPS (`31.9 ms/img` inference, `0.6s/epoch` steady-state training).
 
 ---

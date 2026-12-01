@@ -186,7 +186,18 @@ def api_research_experiments() -> dict:
         })
     confirm_path = p4_dir / "IDD-P4-CONFIRM.json"
     confirm = json.loads(confirm_path.read_text(encoding="utf-8")) if confirm_path.is_file() else None
-    return {"phase2_3": rows, "phase4": p4_rows, "phase4_confirmation": confirm}
+    parity_dir = PROJECT_ROOT / "experiments" / "phase4" / "parity_audit"
+    parity_runs = []
+    for fname, label in (
+        ("repro_result.json", "controlled_reproduction"),
+        ("autonomous_result.json", "autonomous_orchestrated_scratch"),
+        ("multigen_result.json", "multigen_orchestrated_scratch"),
+    ):
+        fp = parity_dir / fname
+        if fp.is_file():
+            d = json.loads(fp.read_text(encoding="utf-8"))
+            parity_runs.append({"source": label, **d})
+    return {"phase2_3": rows, "phase4": p4_rows, "phase4_confirmation": confirm, "parity_audit": parity_runs}
 
 
 def port_open(port: int) -> bool:

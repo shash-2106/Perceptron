@@ -1,0 +1,149 @@
+{
+  "kind": "autonomous_from_idd_base",
+  "run_id": "idd-20261202-001000",
+  "status": "completed",
+  "n_generated": 53,
+  "n_verified": 51,
+  "dataset": {
+    "hard_cases": 51,
+    "new_hard_cases": 51,
+    "prior_gen_hard_cases": 0,
+    "replay": 51,
+    "val_images": 12,
+    "negative_replay": 0,
+    "total": 102,
+    "unique_hc_sources": 49,
+    "unique_hc_sequences": 49,
+    "unique_replay_sequences": 37,
+    "unique_total_sequences": 63,
+    "config": "experiments/phase4/parity_audit/autonomous/runs/idd-20261202-001000/dataset/data.yaml",
+    "leakage_check": "passed",
+    "heldout_images": 369,
+    "training_sources": 100
+  },
+  "before_clean_f1": 0.6756,
+  "before_stressed_f1": 0.6244,
+  "after_clean_f1": 0.6996,
+  "after_stressed_f1": 0.6396,
+  "recovery": {
+    "cases": 498,
+    "previously_failed": 218,
+    "recovered": 21,
+    "remaining": 197,
+    "newly_broken": 11,
+    "kept": 269,
+    "recovered_pct": 9.63302752293578
+  },
+  "gate": {
+    "status": "PASS",
+    "legacy_status": "PASS",
+    "expanded_status": "PASS",
+    "checks": [
+      {
+        "name": "stressed_f1_gain",
+        "value": 0.0152,
+        "limit": 0.01,
+        "passed": true,
+        "text": "held-out stressed F1 0.624 -> 0.640"
+      },
+      {
+        "name": "recovered_exceeds_newly_broken",
+        "value": 10,
+        "limit": 0,
+        "passed": true,
+        "text": "recovered 21 vs newly broken 11 held-out cases (clean + stressed)"
+      },
+      {
+        "name": "clean_recall_drop",
+        "value": -0.0161,
+        "limit": 0.02,
+        "passed": true,
+        "text": "clean held-out recall 0.610 -> 0.627"
+      },
+      {
+        "name": "clean_precision_drop",
+        "value": -0.0357,
+        "limit": 0.03,
+        "passed": true,
+        "text": "clean held-out precision 0.756 -> 0.792"
+      },
+      {
+        "name": "stressed_precision_drop",
+        "value": 0.0068,
+        "limit": 0.05,
+        "passed": true,
+        "text": "held-out stressed precision 0.795 -> 0.788"
+      },
+      {
+        "name": "stressed_recall_drop",
+        "value": -0.0241,
+        "limit": 0.02,
+        "passed": true,
+        "text": "held-out stressed recall 0.514 -> 0.538"
+      }
+    ],
+    "legacy_checks": [
+      {
+        "name": "stressed_f1_gain",
+        "value": 0.0152,
+        "limit": 0.01,
+        "passed": true,
+        "text": "held-out stressed F1 0.624 -> 0.640"
+      },
+      {
+        "name": "recovered_exceeds_newly_broken",
+        "value": 10,
+        "limit": 0,
+        "passed": true,
+        "text": "recovered 21 vs newly broken 11 held-out cases (clean + stressed)"
+      },
+      {
+        "name": "clean_recall_drop",
+        "value": -0.0161,
+        "limit": 0.02,
+        "passed": true,
+        "text": "clean held-out recall 0.610 -> 0.627"
+      },
+      {
+        "name": "clean_precision_drop",
+        "value": -0.0357,
+        "limit": 0.03,
+        "passed": true,
+        "text": "clean held-out precision 0.756 -> 0.792"
+      }
+    ],
+    "expanded_checks": [
+      {
+        "name": "stressed_precision_drop",
+        "value": 0.0068,
+        "limit": 0.05,
+        "passed": true,
+        "text": "held-out stressed precision 0.795 -> 0.788"
+      },
+      {
+        "name": "stressed_recall_drop",
+        "value": -0.0241,
+        "limit": 0.02,
+        "passed": true,
+        "text": "held-out stressed recall 0.514 -> 0.538"
+      }
+    ],
+    "condition_regressions": {
+      "low_light": {
+        "precision_before": 0.7950310559006211,
+        "precision_after": 0.788235294117647,
+        "precision_drop": 0.0068,
+        "recall_before": 0.5140562248995983,
+        "recall_after": 0.5381526104417671,
+        "recall_drop": -0.0241,
+        "f1_before": 0.624390243902439,
+        "f1_after": 0.639618138424821,
+        "f1_delta": 0.0152,
+        "regressed": false
+      }
+    },
+    "reasons": [
+      "all regression checks passed"
+    ]
+  }
+}
