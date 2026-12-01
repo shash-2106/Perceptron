@@ -69,7 +69,8 @@ def domain_info(key: str) -> dict:
         current = store.current_model(key)
         info.update({"classes": list(dom.class_names.values()), "current_model": current["version"],
                      "models": [{"version": m["version"], "status": m["status"], "is_current": bool(m["is_current"]),
-                                 "parent": m["parent"], "run_id": m["run_id"]} for m in store.models(key)],
+                                 "parent": m["parent"], "run_id": m["run_id"], "sha256": m["sha256"][:12]}
+                                for m in store.models(key)],
                      "pool": {k: len(v) for k, v in pools(key).items()}, "defaults": dom.defaults})
     return info
 
@@ -162,6 +163,32 @@ def api_simulator() -> dict:
             "streamlit": {"port": STREAMLIT_PORT, "running": port_open(STREAMLIT_PORT)}}
 
 
+def api_research_experiments() -> dict:
+    table_path = PROJECT_ROOT / "experiments" / "phase3" / "comparison_table.json"
+    rows = json.loads(table_path.read_text(encoding="utf-8")) if table_path.is_file() else []
+    p4_dir = PROJECT_ROOT / "experiments" / "phase4" / "metrics"
+    p4_rows = []
+    for jid in ("IDD-P4-S25", "IDD-P4-S50", "IDD-P4-S100", "IDD-P4-KD50", "IDD-P4-KD100"):
+        p = p4_dir / f"{jid}.json"
+        if not p.is_file():
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        fe = d["fixed_eval"]
+        p4_rows.append({
+            "job_id": jid, "domain": d["domain"], "model": d["model"], "description": d["description"],
+            "clean_p": round(fe["clean"]["precision"], 4), "clean_r": round(fe["clean"]["recall"], 4),
+            "clean_f1": round(fe["clean"]["f1"], 4),
+            "stressed_p": round(fe["stressed"]["precision"], 4), "stressed_r": round(fe["stressed"]["recall"], 4),
+            "stressed_f1": round(fe["stressed"]["f1"], 4),
+            "recovered": d["recovery"]["recovered"], "newly_broken": d["recovery"]["newly_broken"],
+            "kd_weight": d["train_telemetry"].get("kd_weight", 0.0),
+            "gate_status": d["gate"]["status"], "reasons": d["gate"]["reasons"],
+        })
+    confirm_path = p4_dir / "IDD-P4-CONFIRM.json"
+    confirm = json.loads(confirm_path.read_text(encoding="utf-8")) if confirm_path.is_file() else None
+    return {"phase2_3": rows, "phase4": p4_rows, "phase4_confirmation": confirm}
+
+
 def port_open(port: int) -> bool:
     with socket.socket() as s:
         s.settimeout(0.3)
@@ -233,6 +260,8 @@ def route(method: str, path: str, query: dict, body: dict) -> tuple[int, dict]:
             return 200, {"ok": True}
     if method == "GET" and parts == ["hard-cases"]:
         return 200, api_hard_cases(query)
+    if method == "GET" and parts == ["research-experiments"]:
+        return 200, api_research_experiments()
     if method == "GET" and parts == ["simulator"]:
         return 200, api_simulator()
     if method == "POST" and parts == ["simulator", "launch"]:

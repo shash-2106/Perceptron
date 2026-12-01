@@ -25,8 +25,8 @@ from langgraph.errors import GraphBubbleUp
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
-from src.closed_loop import evaluation, perception, training
-from src.closed_loop.domains import PROJECT_ROOT, get_domain, label_classes, pools, relpath, split_images
+from src.closed_loop import continual, evaluation, perception, training
+from src.closed_loop.domains import PROJECT_ROOT, get_domain, label_classes, pools, relpath, source_group, split_images
 from src.closed_loop.store import ROOT, Store, now
 
 PROBE_SEVERITIES = (0.35, 0.65, 0.95)
@@ -235,7 +235,25 @@ def build_graph(store: Store):
         rng.shuffle(candidates)
         candidates.sort(key=lambda p: -len(target & label_classes(state["domain"], p)) /
                         max(1, len(target | label_classes(state["domain"], p))))
-        related = candidates[:config["related_images"]]
+        if config.get("sequence_diverse"):
+            by_seq: dict[str, list[Path]] = {}
+            for p in candidates:
+                by_seq.setdefault(source_group(state["domain"], p), []).append(p)
+            diverse, seqs, idx = [], list(by_seq.keys()), 0
+            while len(diverse) < config["related_images"]:
+                added = False
+                for s in seqs:
+                    if idx < len(by_seq[s]):
+                        diverse.append(by_seq[s][idx])
+                        added = True
+                        if len(diverse) >= config["related_images"]:
+                            break
+                if not added:
+                    break
+                idx += 1
+            related = diverse
+        else:
+            related = candidates[:config["related_images"]]
         for source in related:
             for condition in sel["conditions"]:
                 seed = perception.derive_seed(state["run_id"], "related", source.name, condition)
@@ -408,7 +426,32 @@ def build_graph(store: Store):
         rng.shuffle(positives)
         n_replay = max(len(related), int(round(len(cases) * config["replay_ratio"])))
         n_neg = min(len(negatives), max(1, n_replay // 10)) if negatives else 0
-        replay = (related + negatives[:n_neg] + positives)[:n_replay]
+        if config.get("class_balanced_replay") and positives:
+            by_cls: dict[int, list[Path]] = {}
+            cls_freq: dict[int, int] = {}
+            for p in positives:
+                for cid in label_classes(state["domain"], p):
+                    by_cls.setdefault(cid, []).append(p)
+                    cls_freq[cid] = cls_freq.get(cid, 0) + 1
+            rare_order = sorted(cls_freq, key=lambda c: cls_freq[c])
+            balanced, seen = [], set(related) | set(negatives[:n_neg])
+            while len(related) + n_neg + len(balanced) < n_replay:
+                progressed = False
+                for cid in rare_order:
+                    while by_cls[cid]:
+                        cand = by_cls[cid].pop()
+                        if cand not in seen:
+                            seen.add(cand)
+                            balanced.append(cand)
+                            progressed = True
+                            break
+                    if len(related) + n_neg + len(balanced) >= n_replay:
+                        break
+                if not progressed:
+                    break
+            replay = (related + negatives[:n_neg] + balanced + positives)[:n_replay]
+        else:
+            replay = (related + negatives[:n_neg] + positives)[:n_replay]
         sources = {c["source_image"] for c in cases} | {relpath(p) for p in replay}
         overlap = sorted(sources & reserved_rel)
         sha_overlap = sorted({c["sha256"] for c in cases} & heldout_sha)
@@ -438,20 +481,41 @@ def build_graph(store: Store):
                             info)
 
         telemetry: dict[str, Any] = {}
-        weights = training.finetune(PROJECT_ROOT / parent["path"], PROJECT_ROOT / state["dataset"]["config"], out,
-                                    epochs=config["epochs"], batch=config["batch"], lr0=config["lr0"],
-                                    seed=config["seed"], on_epoch=on_epoch, freeze=config.get("freeze", 0),
-                                    device=config.get("device"), telemetry_out=telemetry)
+        kd_weight = float(config.get("kd_weight", 0.0) or 0.0)
+        if kd_weight > 0:
+            weights, kd_tel = continual.finetune_continual(
+                PROJECT_ROOT / parent["path"],
+                PROJECT_ROOT / state["dataset"]["config"],
+                out,
+                epochs=config["epochs"],
+                batch=config["batch"],
+                lr0=config["lr0"],
+                seed=config["seed"],
+                freeze=config.get("freeze", 0),
+                device=config.get("device"),
+                teacher_checkpoint=PROJECT_ROOT / parent["path"],
+                kd_weight=kd_weight,
+                kd_conf_thresh=float(config.get("kd_conf_thresh", 0.35)),
+                on_epoch=on_epoch,
+            )
+            telemetry.update(kd_tel)
+        else:
+            weights = training.finetune(PROJECT_ROOT / parent["path"], PROJECT_ROOT / state["dataset"]["config"], out,
+                                        epochs=config["epochs"], batch=config["batch"], lr0=config["lr0"],
+                                        seed=config["seed"], on_epoch=on_epoch, freeze=config.get("freeze", 0),
+                                        device=config.get("device"), telemetry_out=telemetry)
         version = f"{dom.key}-{state['run_id']}"
         target = ROOT / "models" / f"{version}.pt"
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(weights, target)
         model = store.register_model(version, dom.key, target, parent["version"], state["run_id"], "candidate")
         store.update_run(state["run_id"], candidate_model=version)
+        kd_note = f", KD w={kd_weight}" if kd_weight > 0 else ""
         return ({"candidate_model": version, "train_telemetry": telemetry},
                 f"Fine-tuned {parent['version']} for {config['epochs']} epochs on {state['dataset']['total']} images "
-                f"(lr {config['lr0']}, batch {telemetry.get('actual_batch', config['batch'])}, backbone layers frozen: "
-                f"{config.get('freeze', 0)}, {telemetry.get('optimizer_steps', '?')} optimizer steps, "
+                f"(lr {config['lr0']}, batch {telemetry.get('actual_batch', telemetry.get('batch', config['batch']))}, "
+                f"backbone layers frozen: {config.get('freeze', 0)}{kd_note}, "
+                f"{telemetry.get('optimizer_steps', '?')} optimizer steps, "
                 f"device={telemetry.get('device', 'cpu')}, peak_mem={telemetry.get('peak_memory_mb', 0):.0f} MiB). "
                 f"Candidate {version} (SHA-256 {model['sha256'][:12]}…).",
                 {"candidate": version, "telemetry": telemetry})

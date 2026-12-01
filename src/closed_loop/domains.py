@@ -90,8 +90,9 @@ DOMAINS: dict[str, Domain] = {
             Condition("occlusion", "Wiper occlusion", False,
                       "can hide objects, so labels may no longer be valid: test only, never used for training"),
         ),
-        defaults={"related_images": 24, "variant_seeds": 2, "heldout_size": 48, "epochs": 10, "batch": 8, "freeze": 10,
-                  "lr0": 0.002, "replay_ratio": 1.0, "max_conditions": 2, "device": "auto"},
+        defaults={"related_images": 50, "variant_seeds": 1, "heldout_size": 48, "epochs": 10, "batch": 8, "freeze": 10,
+                  "lr0": 0.001, "replay_ratio": 1.0, "max_conditions": 2, "device": "auto",
+                  "sequence_diverse": True, "class_balanced_replay": True, "kd_weight": 0.5, "kd_conf_thresh": 0.35},
     ),
     "pcb": Domain(
         key="pcb", title="PCB inspection", subtitle="DeepPCB · YOLOv8m", generator_domain="pcb",
@@ -108,7 +109,8 @@ DOMAINS: dict[str, Domain] = {
                "(open, short, mousebite, spur, copper, pin-hole). Historical IEEE-PCB checkpoint "
                "experiments/domain1_pcb/best.pt is preserved separately.",
         defaults={"related_images": 24, "variant_seeds": 2, "heldout_size": 60, "epochs": 10, "batch": 8, "freeze": 10,
-                  "lr0": 0.002, "replay_ratio": 1.0, "max_conditions": 2, "device": "auto"},
+                  "lr0": 0.002, "replay_ratio": 1.0, "max_conditions": 2, "device": "auto",
+                  "sequence_diverse": False, "class_balanced_replay": False, "kd_weight": 0.0, "kd_conf_thresh": 0.35},
     ),
 }
 

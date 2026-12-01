@@ -14,8 +14,9 @@ Use the native ARM64 environment [`.venv_arm64`](file:///Users/shash/Downloads/5
 The persisted SQLite database [perceptron.db](file:///Users/shash/Downloads/5th_el/Perceptron/artifacts/closed_loop/perceptron.db) contains two real end-to-end LangGraph runs:
 
 1. **Overview & Model Registry (`Test Lab` / `Training History`)**:
-   - **Autonomous driving (`idd`)**: Current model is `idd-base` (`best.pt`). Run `idd-20261201-214407` shows **Gate FAIL** (candidate `idd-idd-20261201-214407` marked `rejected`; `idd-base` preserved).
-   - **PCB inspection (`pcb`)**: Current model is `pcb-pcb-20261201-214442` (`promoted`). Run `pcb-20261201-214442` shows **Gate PASS** (`10` verified hard cases, before/after visual comparisons, and promotion).
+   - **Autonomous driving (`idd`)**: Current active model is `idd-p4-kd50` (`promoted`, parent/rollback target `idd-base`). Orchestrated run `idd-20261201-214407` shows **Gate FAIL** (`idd-idd-20261201-214407` marked `rejected`).
+   - **PCB inspection (`pcb`)**: Current active model is `pcb-pcb-20261201-214442` (`promoted`, parent/rollback target `pcb-base`). Orchestrated run `pcb-20261201-214442` shows **Gate PASS** (`10` verified hard cases).
+   - **Standalone Research Experiments (Phases 2–4)**: Displayed in `Training History` via `/api/research-experiments`, clearly separated from orchestrated LangGraph runs.
 2. **Single-Pass Prediction (`02 — Single pass`)**:
    - Select any `probe` image, choose `pcb-base` vs `pcb-pcb-20261201-214442` (or `idd-base`), apply a condition (`blur`, `fog`, `rain`, `low_light`), and inspect real-time MPS predictions and per-object scoring.
 3. **Hard Cases (`Hard Cases` tab)**:
