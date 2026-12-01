@@ -1,0 +1,101 @@
+{
+  "IDD-R0": {
+    "job_id": "IDD-R0",
+    "status": "completed",
+    "pid": 19041,
+    "started_at": "2026-12-01T15:21:40+00:00",
+    "expected_artifact": "experiments/phase2/metrics/IDD-R0.json",
+    "finished_at": "2026-12-01T15:21:59+00:00",
+    "runtime_seconds": 19.41
+  },
+  "PCB-R0": {
+    "job_id": "PCB-R0",
+    "status": "completed",
+    "pid": 19041,
+    "started_at": "2026-12-01T15:21:59+00:00",
+    "expected_artifact": "experiments/phase2/metrics/PCB-R0.json",
+    "finished_at": "2026-12-01T15:22:10+00:00",
+    "runtime_seconds": 10.73
+  },
+  "IDD-CAL": {
+    "job_id": "IDD-CAL",
+    "status": "completed",
+    "pid": 19154,
+    "started_at": "2026-12-01T15:24:49+00:00",
+    "expected_artifact": "experiments/phase2/metrics/IDD-CAL.json",
+    "finished_at": "2026-12-01T15:26:05+00:00",
+    "runtime_seconds": 76.4
+  },
+  "IDD-R1": {
+    "job_id": "IDD-R1",
+    "status": "completed",
+    "pid": 19444,
+    "started_at": "2026-12-01T15:48:44+00:00",
+    "expected_artifact": "experiments/phase2/metrics/IDD-R1.json",
+    "finished_at": "2026-12-01T15:50:59+00:00",
+    "runtime_seconds": 135.18
+  },
+  "IDD-R2": {
+    "job_id": "IDD-R2",
+    "status": "completed",
+    "pid": 19444,
+    "started_at": "2026-12-01T15:50:59+00:00",
+    "expected_artifact": "experiments/phase2/metrics/IDD-R2.json",
+    "finished_at": "2026-12-01T15:53:56+00:00",
+    "runtime_seconds": 177.1
+  },
+  "IDD-R3": {
+    "job_id": "IDD-R3",
+    "status": "completed",
+    "pid": 19444,
+    "started_at": "2026-12-01T15:53:56+00:00",
+    "expected_artifact": "experiments/phase2/metrics/IDD-R3.json",
+    "finished_at": "2026-12-01T15:56:56+00:00",
+    "runtime_seconds": 179.67
+  },
+  "IDD-R4": {
+    "job_id": "IDD-R4",
+    "status": "completed",
+    "pid": 19444,
+    "started_at": "2026-12-01T15:56:56+00:00",
+    "expected_artifact": "experiments/phase2/metrics/IDD-R4.json",
+    "finished_at": "2026-12-01T15:59:56+00:00",
+    "runtime_seconds": 179.58
+  },
+  "PCB-R1": {
+    "job_id": "PCB-R1",
+    "status": "completed",
+    "pid": 20062,
+    "started_at": "2026-12-01T16:08:57+00:00",
+    "expected_artifact": "experiments/phase2/metrics/PCB-R1.json",
+    "finished_at": "2026-12-01T16:09:05+00:00",
+    "runtime_seconds": 8.52
+  },
+  "PCB-R2-R3": {
+    "job_id": "PCB-R2-R3",
+    "status": "completed",
+    "pid": 20169,
+    "started_at": "2026-12-01T16:11:13+00:00",
+    "expected_artifact": "experiments/phase2/metrics/PCB-R2-R3.json",
+    "finished_at": "2026-12-01T16:13:18+00:00",
+    "runtime_seconds": 125.16
+  },
+  "DASHBOARD-E2E": {
+    "job_id": "DASHBOARD-E2E",
+    "status": "completed",
+    "pid": 20305,
+    "started_at": "2026-12-01T16:13:59+00:00",
+    "expected_artifact": "experiments/phase2/metrics/DASHBOARD-E2E.json",
+    "finished_at": "2026-12-01T16:15:01+00:00",
+    "runtime_seconds": 61.27
+  },
+  "FINAL-TEST": {
+    "job_id": "FINAL-TEST",
+    "status": "completed",
+    "pid": 20304,
+    "started_at": "2026-12-01T16:15:04+00:00",
+    "expected_artifact": "experiments/phase2/metrics/FINAL-TEST.json",
+    "finished_at": "2026-12-01T16:17:43+00:00",
+    "runtime_seconds": 158.77
+  }
+}

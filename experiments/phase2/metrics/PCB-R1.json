@@ -1,0 +1,7269 @@
+{
+  "job_id": "PCB-R1",
+  "domain": "pcb",
+  "n_probes": 15,
+  "n_generated": 90,
+  "n_verified": 81,
+  "ambiguous_filtered": 7,
+  "failure_type_distribution": {
+    "missed_detection": 42,
+    "localization_error": 36,
+    "false_positive": 47,
+    "wrong_class": 23,
+    "duplicate_detection": 18
+  },
+  "defect_class_distribution": {
+    "open": 35,
+    "short": 23,
+    "mousebite": 51,
+    "spur": 38,
+    "copper": 17,
+    "pin-hole": 14
+  },
+  "cases": [
+    {
+      "case_id": "pcb-hc-00-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1002.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 4276032490,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1002_blur_0.45.png",
+      "sha256": "5b1dc997218b197d61a5979d14c51653c4db53be04a9e7959becf18efc948ce3",
+      "trusted_failures": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          }
+        ],
+        "tp": 2,
+        "fn": 4,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-00-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1002.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 1741312374,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1002_lighting_variations_0.45.png",
+      "sha256": "d3bd91b9b93a6a5a4fc73ee5876e302938199656ccf17039977b7cc8208cf0f6",
+      "trusted_failures": [
+        0
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 1,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.5702,
+            "fp_type": "localization_error",
+            "iou": 0.478234
+          }
+        ],
+        "failure_types": [
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-00-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1002.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 724118444,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1002_lighting_variations_0.75.png",
+      "sha256": "c733ee4f8496484777be9c0a49ba2138ed65c6252f461764a77b136a5c6628e0",
+      "trusted_failures": [
+        0
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 1,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.5829,
+            "fp_type": "localization_error",
+            "iou": 0.453417
+          }
+        ],
+        "failure_types": [
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-00-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1002.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 861550777,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1002_reflections_0.45.png",
+      "sha256": "46ae16da6208e9d8a67a0fbf061d871b79e551baae88a683e41e25db5a6b0c27",
+      "trusted_failures": [
+        2
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 1,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-01-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1005.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 3423903921,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1005_blur_0.45.png",
+      "sha256": "5068324983af6f8b6a38fe404975f5e3c4f480568423c50c22f689d710b1b0b1",
+      "trusted_failures": [
+        1,
+        2,
+        3,
+        8
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 5,
+        "fn": 4,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-01-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1005.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 3976900078,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1005_lighting_variations_0.45.png",
+      "sha256": "0a87a8e177a1bf455ee0f16007443e67123378fe9a29ce129324b6e9c7a53d99",
+      "trusted_failures": [
+        2,
+        3,
+        7
+      ],
+      "fp_count": 4,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 3,
+        "fp": 4,
+        "fp_details": [
+          {
+            "pred_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.81,
+            "fp_type": "localization_error",
+            "iou": 0.480859
+          },
+          {
+            "pred_index": 7,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.6907,
+            "fp_type": "localization_error",
+            "iou": 0.456963
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.5033,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 9,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.4102,
+            "fp_type": "localization_error",
+            "iou": 0.499021
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-01-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1005.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 1990140673,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1005_lighting_variations_0.75.png",
+      "sha256": "855d0b3c16da9e8aff844ab133e61e39df68ce9d78a9e4bcd37189db90c842b3",
+      "trusted_failures": [
+        2,
+        3,
+        7
+      ],
+      "fp_count": 4,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 3,
+        "fp": 4,
+        "fp_details": [
+          {
+            "pred_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.8093,
+            "fp_type": "localization_error",
+            "iou": 0.474211
+          },
+          {
+            "pred_index": 7,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.6688,
+            "fp_type": "localization_error",
+            "iou": 0.444035
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.4925,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 9,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.4213,
+            "fp_type": "localization_error",
+            "iou": 0.487764
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-01-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1005.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 2645420187,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1005_reflections_0.45.png",
+      "sha256": "1eb21fb449b8acb81962b6a5f1cfe42affee077365be682d8cc64422f759a690",
+      "trusted_failures": [
+        3,
+        7
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 2,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 7,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.7138,
+            "fp_type": "localization_error",
+            "iou": 0.476482
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.5513,
+            "fp_type": "class_confusion",
+            "iou": 0.50712
+          }
+        ],
+        "failure_types": [
+          "localization_error",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-01-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1005.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 754372940,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1005_reflections_0.75.png",
+      "sha256": "15a1fe2c6f1aeee42caa96fdb43f85fe0fbe1fab92595462954aaf900646062b",
+      "trusted_failures": [
+        3,
+        7
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 2,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.7118,
+            "fp_type": "localization_error",
+            "iou": 0.471135
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.5534,
+            "fp_type": "class_confusion",
+            "iou": 0.508777
+          }
+        ],
+        "failure_types": [
+          "localization_error",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-02-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1011.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 1326253652,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1011_blur_0.45.png",
+      "sha256": "c4a92cf029fb13d009fad6456e1387594dfbc24585b244f6a2a5e45f2a646c6e",
+      "trusted_failures": [
+        2,
+        3,
+        5
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 3,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.3457,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-02-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1011.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 2786379186,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1011_lighting_variations_0.45.png",
+      "sha256": "3d6504553fd76805cb8f85aa7d10fdd20762ee92738010048ddc94357e8993c7",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.3695,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-02-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1011.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 1176806813,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1011_lighting_variations_0.75.png",
+      "sha256": "2967d3a97ee295b6ccb5f07da6984edd2547ef2ade36581a8417a164792157d5",
+      "trusted_failures": [
+        4
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.5879,
+            "fp_type": "localization_error",
+            "iou": 0.48519
+          },
+          {
+            "pred_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.4031,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-02-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1011.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 2311474239,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1011_reflections_0.45.png",
+      "sha256": "0a508d4717f5a19f9369555a4493548f362734104ef1544f193fad5b1881127a",
+      "trusted_failures": [],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 0,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.2999,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 8,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.2883,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-02-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1011.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 3025514295,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1011_reflections_0.75.png",
+      "sha256": "e930ecb6342acf0a86460dd3db66cb7fc3117141f182c0d34501642e110be670",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.3064,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-03-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1013.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 2538303391,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1013_blur_0.45.png",
+      "sha256": "70c462ba8ef36c14cab7f9c3849065c8efa3bf8976a2280c9bae0e08c4ab4acd",
+      "trusted_failures": [
+        1,
+        2,
+        8
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 6,
+        "fn": 3,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.6634,
+            "fp_type": "localization_error",
+            "iou": 0.491717
+          },
+          {
+            "pred_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.546,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 8,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.4068,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-03-blur-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1013.jpg",
+      "condition": "blur",
+      "severity": 0.75,
+      "seed": 3774858233,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1013_blur_0.75.png",
+      "sha256": "c0373d4dd565f340fa662d1bfe7e603e76896b38e981cdd1ae0905fb4d94af3e",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 4,
+        "fn": 5,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.2786,
+            "fp_type": "localization_error",
+            "iou": 0.493341
+          }
+        ],
+        "failure_types": [
+          "localization_error",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-03-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1013.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 2152910635,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1013_lighting_variations_0.45.png",
+      "sha256": "3bc72f4af3533243694fb2fa0ccd7198378092f084cfda5bf3ccbb1311b38881",
+      "trusted_failures": [
+        5
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 3,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.8451,
+            "fp_type": "localization_error",
+            "iou": 0.467112
+          },
+          {
+            "pred_index": 9,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.6279,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 10,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.2948,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-03-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1013.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 2281897702,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1013_lighting_variations_0.75.png",
+      "sha256": "59dbbab864e5a37b85aba1f6104ed6f86035d715e1cfdc429f779a7287f81b0d",
+      "trusted_failures": [
+        5
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.8335,
+            "fp_type": "localization_error",
+            "iou": 0.431738
+          },
+          {
+            "pred_index": 9,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.5711,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 10,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.2536,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-03-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1013.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 2240208781,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1013_reflections_0.45.png",
+      "sha256": "85d7961059249757bcae97ed2c3032aca13ff5ab6044e4dde43103c5dc752dfd",
+      "trusted_failures": [
+        5
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 3,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.8538,
+            "fp_type": "localization_error",
+            "iou": 0.488916
+          },
+          {
+            "pred_index": 9,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.6645,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 10,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.3768,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-03-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1013.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 3744761602,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1013_reflections_0.75.png",
+      "sha256": "b3bd740db84f347be0371b6ce2b839f350225c665207541126d936b39b810bd8",
+      "trusted_failures": [
+        0,
+        5
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 2,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 7,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.6728,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 8,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.399,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-04-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1022.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 3610008910,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1022_blur_0.45.png",
+      "sha256": "b46d41b36c4af5734cc68a754bf505d005e23eab9a42bba8e4049b3260eaadb3",
+      "trusted_failures": [
+        2,
+        5,
+        7,
+        9
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 9,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 6,
+        "fn": 4,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-04-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1022.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 2420895658,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1022_lighting_variations_0.45.png",
+      "sha256": "ba2b60ea40a398f2d105eb5f0008fdfab5c1ff2f721d57f4ed5dcbc63b160b9f",
+      "trusted_failures": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "fp_count": 5,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 9,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 4,
+        "fp": 5,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.6396,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.5883,
+            "fp_type": "localization_error",
+            "iou": 0.427871
+          },
+          {
+            "pred_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.5308,
+            "fp_type": "class_confusion",
+            "iou": 0.599063
+          },
+          {
+            "pred_index": 8,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.4563,
+            "fp_type": "localization_error",
+            "iou": 0.37579
+          },
+          {
+            "pred_index": 10,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.2867,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-04-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1022.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 936545858,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1022_lighting_variations_0.75.png",
+      "sha256": "b2c5e69c30411c06ab9548b928f833d3ae6bd18871dfeaa7a5b3f7bf20068890",
+      "trusted_failures": [
+        0,
+        1,
+        2,
+        7,
+        8
+      ],
+      "fp_count": 5,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 9,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 5,
+        "fp": 5,
+        "fp_details": [
+          {
+            "pred_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.8786,
+            "fp_type": "localization_error",
+            "iou": 0.496252
+          },
+          {
+            "pred_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.6254,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.5623,
+            "fp_type": "localization_error",
+            "iou": 0.420921
+          },
+          {
+            "pred_index": 7,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.4724,
+            "fp_type": "localization_error",
+            "iou": 0.373227
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.4412,
+            "fp_type": "class_confusion",
+            "iou": 0.568577
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-04-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1022.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 551282579,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1022_reflections_0.45.png",
+      "sha256": "3e31d3d97261de64754ae82fb5c895f24384b47141ef8d61f478a16a9b655ce0",
+      "trusted_failures": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "fp_count": 4,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 9,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 4,
+        "fp": 4,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.7146,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.6432,
+            "fp_type": "localization_error",
+            "iou": 0.465827
+          },
+          {
+            "pred_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.5965,
+            "fp_type": "class_confusion",
+            "iou": 0.587656
+          },
+          {
+            "pred_index": 8,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.4335,
+            "fp_type": "localization_error",
+            "iou": 0.394273
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-04-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1022.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 150582936,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1022_reflections_0.75.png",
+      "sha256": "d1f6b7dfa36ecdf60b1927f3038da6f4d146fe0c6425faef1f2cfd55347c1600",
+      "trusted_failures": [
+        1,
+        7
+      ],
+      "fp_count": 5,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 9,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 3,
+        "fp": 5,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.7764,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.6575,
+            "fp_type": "localization_error",
+            "iou": 0.499905
+          },
+          {
+            "pred_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.5516,
+            "fp_type": "class_confusion",
+            "iou": 0.65041
+          },
+          {
+            "pred_index": 8,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.4038,
+            "fp_type": "localization_error",
+            "iou": 0.412026
+          },
+          {
+            "pred_index": 11,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.2996,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-05-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1032.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 3017463346,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1032_blur_0.45.png",
+      "sha256": "5520e28eed1ab625da1361a7abf5f71e3002fc7b16c9f7e3d21d399cfc7c690d",
+      "trusted_failures": [
+        3,
+        4
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 2,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 3,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.6893,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-05-blur-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1032.jpg",
+      "condition": "blur",
+      "severity": 0.75,
+      "seed": 383517578,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1032_blur_0.75.png",
+      "sha256": "da1dba945012edfd7fc2538199cb90f99c3c93e4337a7b96c3e584b5b2a18ea8",
+      "trusted_failures": [
+        0
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 3,
+        "fn": 3,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 1,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.4945,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-05-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1032.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 859556215,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1032_lighting_variations_0.45.png",
+      "sha256": "264f87530fa2ff73eb86aa18f0ce5c6aa2a429a0c6e010e529bb7452e02b0acd",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.6717,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-05-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1032.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 616590074,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1032_lighting_variations_0.75.png",
+      "sha256": "4fc53f74f65c16e350ee9e6e8411286143c0496324a25239e1e53c9ca861515b",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.6727,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-05-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1032.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 315633161,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1032_reflections_0.45.png",
+      "sha256": "4b821cb3eb310303e007674b7f95cd98d438bb81800b88a83f3dec098d172cc4",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.6767,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-05-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1032.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 669581688,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1032_reflections_0.75.png",
+      "sha256": "cc30c4d18c0a3379bf65b1a237cf4e443af8d7eadc27a2bc76184f2232c9fd9b",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.6863,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-06-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1039.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 1083323160,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1039_blur_0.45.png",
+      "sha256": "a2b106a4c0d1f6bfa40aefc6a2cf1a0532adb7c7b3db5ea7f7db361bdf970d10",
+      "trusted_failures": [
+        0,
+        2,
+        3
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 3,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.2653,
+            "fp_type": "localization_error",
+            "iou": 0.202311
+          }
+        ],
+        "failure_types": [
+          "localization_error",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-06-blur-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1039.jpg",
+      "condition": "blur",
+      "severity": 0.75,
+      "seed": 221369081,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1039_blur_0.75.png",
+      "sha256": "35f74a92f00e6631d9ca407131bd82428b3f85ea09fac191214e3e64958e2b39",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 1,
+        "fn": 7,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.3465,
+            "fp_type": "localization_error",
+            "iou": 0.201489
+          }
+        ],
+        "failure_types": [
+          "localization_error",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-06-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1039.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 2042068283,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1039_lighting_variations_0.45.png",
+      "sha256": "8f1e04d50385dcc56c5ce9f5caa96c31876c2acbb793b8adc757946bc854ab28",
+      "trusted_failures": [
+        0,
+        3
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 2,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.7021,
+            "fp_type": "duplicate_detection",
+            "iou": 0.620329
+          },
+          {
+            "pred_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.4412,
+            "fp_type": "class_confusion",
+            "iou": 0.659571
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-06-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1039.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 2511917156,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1039_lighting_variations_0.75.png",
+      "sha256": "fa08362c4cd59651f7230f92b8b21f5ac659bde0b2287206f84672fd794c37a4",
+      "trusted_failures": [
+        0,
+        3
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 2,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.6852,
+            "fp_type": "duplicate_detection",
+            "iou": 0.56875
+          },
+          {
+            "pred_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.4383,
+            "fp_type": "class_confusion",
+            "iou": 0.594801
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-06-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1039.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 875618848,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1039_reflections_0.45.png",
+      "sha256": "5751b5b9943ae082b7058ca1ac6698f6aed63922d4dc347ab2dd060011732e08",
+      "trusted_failures": [
+        0,
+        3
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 2,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.7102,
+            "fp_type": "duplicate_detection",
+            "iou": 0.682708
+          },
+          {
+            "pred_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.4694,
+            "fp_type": "class_confusion",
+            "iou": 0.736814
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-06-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1039.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 3388436908,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1039_reflections_0.75.png",
+      "sha256": "82e4c40296034a97d2990953ed54b4cb9ab3c9241ed9674844b8abbec76e93ad",
+      "trusted_failures": [
+        0,
+        3,
+        4
+      ],
+      "fp_count": 4,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 3,
+        "fp": 4,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.7385,
+            "fp_type": "localization_error",
+            "iou": 0.429092
+          },
+          {
+            "pred_index": 6,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.7163,
+            "fp_type": "duplicate_detection",
+            "iou": 0.703126
+          },
+          {
+            "pred_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.4654,
+            "fp_type": "class_confusion",
+            "iou": 0.759631
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2508,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "false_positive",
+          "localization_error",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-07-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__105.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 3066492217,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__105_blur_0.45.png",
+      "sha256": "191edf3df48da6a860b464ca480c8136d5ba9d49b8ab641ab30f6cdb85285f3e",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2687,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-07-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__105.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 1570915426,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__105_lighting_variations_0.45.png",
+      "sha256": "bff6b1443200dc4da917521889f5d66dfdecdb9285ef804d27dcfabcb97cca60",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2851,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-07-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__105.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 2052802800,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__105_lighting_variations_0.75.png",
+      "sha256": "d99c489a5cc42d97a18e6fd75c18f79d2db195a44ea4f8478c65a0581e48f0b1",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2551,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-07-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__105.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 3573742871,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__105_reflections_0.45.png",
+      "sha256": "68af02e7c3a16b4c29119eff39cc1ea48a06223eab1b6b7b485c14e5ddc5dd0f",
+      "trusted_failures": [],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 0,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2717,
+            "fp_type": "duplicate_detection",
+            "iou": 0.766672
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-07-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__105.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 2584768879,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__105_reflections_0.75.png",
+      "sha256": "d6c3364d5f3d5e0d48acac7e84d81877cb966ad9792912766ca6dddd0fe7a6eb",
+      "trusted_failures": [],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 0,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2692,
+            "fp_type": "duplicate_detection",
+            "iou": 0.764159
+          },
+          {
+            "pred_index": 9,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.253,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "false_positive"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-08-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1052.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 3725842742,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1052_blur_0.45.png",
+      "sha256": "c793e9504cbd85f70fd0fb73d32de41d4b6a6f6b8f8179b8366a7917a32c3668",
+      "trusted_failures": [
+        2,
+        3,
+        4
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 3,
+        "fn": 3,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-08-blur-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1052.jpg",
+      "condition": "blur",
+      "severity": 0.75,
+      "seed": 4102972526,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1052_blur_0.75.png",
+      "sha256": "6b07f83979a373f457470aeb3d135d460af0c5ac784776ca3dba4ad73ed84e51",
+      "trusted_failures": [
+        1
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 1,
+        "fn": 5,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-08-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1052.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 3478383655,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1052_lighting_variations_0.45.png",
+      "sha256": "9a0d8d9a9de926b29456445b968e51cd4893160014d80e5de837efff0f511e5e",
+      "trusted_failures": [
+        1,
+        2
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 2,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.8729,
+            "fp_type": "localization_error",
+            "iou": 0.465878
+          },
+          {
+            "pred_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2594,
+            "fp_type": "localization_error",
+            "iou": 0.258296
+          }
+        ],
+        "failure_types": [
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-08-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1052.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 1244151222,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1052_lighting_variations_0.75.png",
+      "sha256": "98a501991c1a76ae8d42337c7a8be02db646f9daafe3f3c18f3581448c2b80ee",
+      "trusted_failures": [
+        1,
+        2
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 2,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.8707,
+            "fp_type": "localization_error",
+            "iou": 0.453453
+          }
+        ],
+        "failure_types": [
+          "localization_error",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-08-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1052.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 1490187155,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1052_reflections_0.45.png",
+      "sha256": "7d88acb3c23f15e9b2a112b22fe1183f7f9ce49f3a8606eed8d0ee99b37ce7d5",
+      "trusted_failures": [
+        1
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.8759,
+            "fp_type": "localization_error",
+            "iou": 0.480375
+          },
+          {
+            "pred_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.3263,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-09-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1054.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 229406290,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1054_blur_0.45.png",
+      "sha256": "d6749be69a0de2ec4f9020e24e2782f3003592b455c2580db9ada4b1dec4acab",
+      "trusted_failures": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 3,
+        "fn": 4,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-09-blur-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1054.jpg",
+      "condition": "blur",
+      "severity": 0.75,
+      "seed": 90014271,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1054_blur_0.75.png",
+      "sha256": "01943131d7197e76a17b85931810d83752d9f0c3106465d2cdb134baf0fe9179",
+      "trusted_failures": [
+        1
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 1,
+        "fn": 6,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-09-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1054.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 2864217680,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1054_lighting_variations_0.45.png",
+      "sha256": "bcd023c98b54dde043b98fd2da82cadca34042bb2b7c8ec9e9ec2f10467593f5",
+      "trusted_failures": [
+        2,
+        3,
+        4
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 3,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.7361,
+            "fp_type": "localization_error",
+            "iou": 0.362231
+          },
+          {
+            "pred_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.4316,
+            "fp_type": "duplicate_detection",
+            "iou": 0.797743
+          },
+          {
+            "pred_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.27,
+            "fp_type": "class_confusion",
+            "iou": 0.817356
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "localization_error",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-09-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1054.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 1587885511,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1054_lighting_variations_0.75.png",
+      "sha256": "012e472c7ca34b29570a938a84355d9d672b3d0afc19199d42e905edc9ca87b4",
+      "trusted_failures": [
+        2,
+        3
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 2,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.6414,
+            "fp_type": "localization_error",
+            "iou": 0.341026
+          }
+        ],
+        "failure_types": [
+          "localization_error",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-09-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1054.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 2713613580,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1054_reflections_0.45.png",
+      "sha256": "1688769db6ff7ab6af574163e54caaa2cc5faa7bc30c2c97394346214543eeb6",
+      "trusted_failures": [
+        2,
+        3,
+        4
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 3,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.7003,
+            "fp_type": "localization_error",
+            "iou": 0.440336
+          },
+          {
+            "pred_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.4217,
+            "fp_type": "duplicate_detection",
+            "iou": 0.808697
+          },
+          {
+            "pred_index": 6,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.3214,
+            "fp_type": "class_confusion",
+            "iou": 0.833288
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "localization_error",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-09-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1054.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 2704590439,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1054_reflections_0.75.png",
+      "sha256": "2df9a235f78fa87e21959f0f7238b7dd00c6f399392ab893e7377f214fff86e4",
+      "trusted_failures": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 3,
+        "fn": 4,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 1,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.6966,
+            "fp_type": "localization_error",
+            "iou": 0.443833
+          },
+          {
+            "pred_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.4212,
+            "fp_type": "duplicate_detection",
+            "iou": 0.808289
+          },
+          {
+            "pred_index": 5,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.322,
+            "fp_type": "class_confusion",
+            "iou": 0.831762
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "localization_error",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-10-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1083.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 1097839262,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1083_blur_0.45.png",
+      "sha256": "50847625ebb5707a590f16df9c2639961d6313f28f05defeb5c6649f7555d7fc",
+      "trusted_failures": [
+        0,
+        5
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 6,
+        "fn": 2,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-10-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1083.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 3934884183,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1083_lighting_variations_0.45.png",
+      "sha256": "cfcdf06860e607f98b727047e339cd2d653fcf9c7ce9022fa675f86b06f5fdbc",
+      "trusted_failures": [
+        0
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.8137,
+            "fp_type": "duplicate_detection",
+            "iou": 0.822769
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2903,
+            "fp_type": "class_confusion",
+            "iou": 0.617549
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-10-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1083.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 548413777,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1083_lighting_variations_0.75.png",
+      "sha256": "2c0ab8abe37239fbecbe736954827e8cf58f8aea25573e08e8e312eb01c751ae",
+      "trusted_failures": [
+        0
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.812,
+            "fp_type": "duplicate_detection",
+            "iou": 0.809581
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2734,
+            "fp_type": "class_confusion",
+            "iou": 0.611906
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-10-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1083.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 2851832345,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1083_reflections_0.45.png",
+      "sha256": "997924dafa5685a61e1f5bb1d68fc8fb5b9d23960dbb067b5ff5cb2ed3b7500f",
+      "trusted_failures": [
+        0
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.7426,
+            "fp_type": "duplicate_detection",
+            "iou": 0.853321
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.3527,
+            "fp_type": "class_confusion",
+            "iou": 0.660089
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-10-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1083.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 2093314789,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1083_reflections_0.75.png",
+      "sha256": "bb5f4c14fd6b33d40b7878ef8c28264b6bdbc0ed7c85a6282c3ff96bf61b1327",
+      "trusted_failures": [],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.808,
+            "fp_type": "duplicate_detection",
+            "iou": 0.877684
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.3899,
+            "fp_type": "class_confusion",
+            "iou": 0.684616
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-11-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1090.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 1151988472,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1090_blur_0.45.png",
+      "sha256": "9d329df238c26cec65b4fec00ef9593bba61675dcb13a4cd6da12a2d4e52280e",
+      "trusted_failures": [
+        4,
+        5
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 2,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 3,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.7039,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-11-blur-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1090.jpg",
+      "condition": "blur",
+      "severity": 0.75,
+      "seed": 1161976340,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1090_blur_0.75.png",
+      "sha256": "b1b18a5975fca882cec42fbdadbfd796f213c40a6d6a3c1677725d1edc1c12de",
+      "trusted_failures": [
+        2
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 5,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 3,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.3758,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-11-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1090.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 1555237148,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1090_lighting_variations_0.45.png",
+      "sha256": "ca458391d38252feddc751639bc4824ea2c956b0ce69d7bc53b49c7ec8a87eeb",
+      "trusted_failures": [
+        2
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.9339,
+            "fp_type": "localization_error",
+            "iou": 0.392036
+          },
+          {
+            "pred_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.759,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-11-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1090.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 2609561924,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1090_lighting_variations_0.75.png",
+      "sha256": "051a7e8154eac017349d28ef230635bac1338a62f3e0b6e35baa9ae08a240b93",
+      "trusted_failures": [
+        2
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.9332,
+            "fp_type": "localization_error",
+            "iou": 0.388849
+          },
+          {
+            "pred_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.7424,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-11-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1090.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 972611854,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1090_reflections_0.45.png",
+      "sha256": "a52a26841e40bbbcf9ce0de930b6bd845291d6c844b32c63c54c214cd0c2130a",
+      "trusted_failures": [
+        2
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.9355,
+            "fp_type": "localization_error",
+            "iou": 0.402865
+          },
+          {
+            "pred_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.776,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 10,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2925,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-11-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1090.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 3783476447,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1090_reflections_0.75.png",
+      "sha256": "2ae931a922fe1ea0b4b71f99b2d44c4b8f81280c172960cd52e72b5606737548",
+      "trusted_failures": [
+        2
+      ],
+      "fp_count": 5,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 5,
+        "fp_details": [
+          {
+            "pred_index": 0,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.9357,
+            "fp_type": "localization_error",
+            "iou": 0.405141
+          },
+          {
+            "pred_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.7812,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 10,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.4578,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 11,
+            "class_id": 1,
+            "class_name": "short",
+            "confidence": 0.4354,
+            "fp_type": "duplicate_detection",
+            "iou": 0.675863
+          },
+          {
+            "pred_index": 12,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2912,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-12-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1091.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 3189280877,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1091_blur_0.45.png",
+      "sha256": "c824db8964f2b579b1464a3914a517a3d88998741c5a87239835b4d20fe8cffb",
+      "trusted_failures": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 4,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 2,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.5675,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-12-blur-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1091.jpg",
+      "condition": "blur",
+      "severity": 0.75,
+      "seed": 2388292151,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1091_blur_0.75.png",
+      "sha256": "66b503cbe1c90312fe7b9020a1ef5b6d674643aa8ccd317ce5b81291851eb55d",
+      "trusted_failures": [
+        1,
+        5
+      ],
+      "fp_count": 1,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 2,
+        "fn": 6,
+        "fp": 1,
+        "fp_details": [
+          {
+            "pred_index": 1,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.6595,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-12-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1091.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 3156728643,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1091_lighting_variations_0.45.png",
+      "sha256": "b682ca9d34364c26421810e68ebd2384027cd25c2c771bbb7626758562d6f494",
+      "trusted_failures": [
+        5
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.7286,
+            "fp_type": "localization_error",
+            "iou": 0.2116
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.3337,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-12-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1091.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 3799914680,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1091_lighting_variations_0.75.png",
+      "sha256": "47b15f727348142967ad82df3a79259a85092a853797ba523be73d18acf25b97",
+      "trusted_failures": [
+        5
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.7425,
+            "fp_type": "localization_error",
+            "iou": 0.202503
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2567,
+            "fp_type": "duplicate_detection",
+            "iou": 0.749513
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-12-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1091.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 1993442423,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1091_reflections_0.45.png",
+      "sha256": "b2df9245ee90100e1b308cbc5df45608c6c133af688a630dd443e24afe3ad7ed",
+      "trusted_failures": [
+        5
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.7394,
+            "fp_type": "localization_error",
+            "iou": 0.238819
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.508,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-12-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1091.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 3379666220,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1091_reflections_0.75.png",
+      "sha256": "663d06c7e124c9a1aaedc27b3ce9657a31eb7815412918bb89552fd780e166e0",
+      "trusted_failures": [
+        5
+      ],
+      "fp_count": 2,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 7,
+        "fn": 1,
+        "fp": 2,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.7398,
+            "fp_type": "localization_error",
+            "iou": 0.239146
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.5099,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-13-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1111.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 2040223699,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1111_blur_0.45.png",
+      "sha256": "5d2ddbc3b9f9373439b3280ac0ab5d0a79ea0b64ff05fddc6d45255d9596d06a",
+      "trusted_failures": [
+        2
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 5,
+        "fn": 1,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-13-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1111.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 2663191086,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1111_lighting_variations_0.45.png",
+      "sha256": "87c25c308a4fee33a40f20c6043d640d0a786762a0b85074c7e6c51b6b090029",
+      "trusted_failures": [
+        2,
+        4
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 2,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.5946,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.5858,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.5092,
+            "fp_type": "class_confusion",
+            "iou": 0.581788
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-13-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1111.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 1984514007,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1111_lighting_variations_0.75.png",
+      "sha256": "fef319797f6c5c011e39e98d191646b1ada1bd0c968509fec9354ee4a8f04f1d",
+      "trusted_failures": [
+        2,
+        4
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 2,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.5962,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.5539,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.5082,
+            "fp_type": "class_confusion",
+            "iou": 0.539265
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-13-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1111.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 1508981032,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1111_reflections_0.45.png",
+      "sha256": "9eae91294b281034fd67bded11f2de55d83ce8e5a68ea69924805995ce3b6287",
+      "trusted_failures": [
+        2,
+        4
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 2,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.6021,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.5811,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.4938,
+            "fp_type": "class_confusion",
+            "iou": 0.606809
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-13-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1111.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 4048267478,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1111_reflections_0.75.png",
+      "sha256": "9731ff3a10c86da0c9c7f304b19a163ac4017c3031ce5b7ab9d76e8a783c5188",
+      "trusted_failures": [
+        2,
+        4
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "correct"
+          }
+        ],
+        "tp": 4,
+        "fn": 2,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 4,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.6074,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 5,
+            "class_id": 3,
+            "class_name": "spur",
+            "confidence": 0.5817,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.4909,
+            "fp_type": "class_confusion",
+            "iou": 0.615568
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "missed_detection",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-14-blur-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1115.jpg",
+      "condition": "blur",
+      "severity": 0.45,
+      "seed": 2606752597,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1115_blur_0.45.png",
+      "sha256": "6eff7465fe8bb26c541913437880ee044778229dad45944337a1bfa3b95c27b8",
+      "trusted_failures": [
+        1,
+        4,
+        5,
+        6,
+        8
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 4,
+        "fn": 5,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-14-blur-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1115.jpg",
+      "condition": "blur",
+      "severity": 0.75,
+      "seed": 1219886054,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1115_blur_0.75.png",
+      "sha256": "282a01b04b27c53a557a3bf062fe6d8dd8d20401681f1dd82a66c748381b7731",
+      "trusted_failures": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "fp_count": 0,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "missed_detection"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 1,
+        "fn": 8,
+        "fp": 0,
+        "fp_details": [],
+        "failure_types": [
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-14-lighting_variations-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1115.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.45,
+      "seed": 1023032387,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1115_lighting_variations_0.45.png",
+      "sha256": "67784970619cd76278829af243d637769d3bd6ec13f2b2e1c36e320e5fa17f1f",
+      "trusted_failures": [
+        0,
+        6,
+        8
+      ],
+      "fp_count": 5,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "localization_error"
+          }
+        ],
+        "tp": 6,
+        "fn": 3,
+        "fp": 5,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.79,
+            "fp_type": "localization_error",
+            "iou": 0.473379
+          },
+          {
+            "pred_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.7183,
+            "fp_type": "class_confusion",
+            "iou": 0.650437
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.4939,
+            "fp_type": "duplicate_detection",
+            "iou": 0.500288
+          },
+          {
+            "pred_index": 9,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.3593,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 10,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.2659,
+            "fp_type": "localization_error",
+            "iou": 0.422272
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "false_positive",
+          "localization_error",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-14-lighting_variations-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1115.jpg",
+      "condition": "lighting_variations",
+      "severity": 0.75,
+      "seed": 653870814,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1115_lighting_variations_0.75.png",
+      "sha256": "ded2c856bc7b7312dd3f64b1f868ce171d8de19ed0eeee9cf1a628d118840d57",
+      "trusted_failures": [
+        0,
+        6,
+        8
+      ],
+      "fp_count": 6,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "localization_error"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "wrong_class"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "localization_error"
+          }
+        ],
+        "tp": 6,
+        "fn": 3,
+        "fp": 6,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 0,
+            "class_name": "open",
+            "confidence": 0.7984,
+            "fp_type": "localization_error",
+            "iou": 0.453194
+          },
+          {
+            "pred_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.6755,
+            "fp_type": "class_confusion",
+            "iou": 0.626016
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.4743,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 9,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.2819,
+            "fp_type": "localization_error",
+            "iou": 0.408345
+          },
+          {
+            "pred_index": 10,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.2792,
+            "fp_type": "background_hallucination",
+            "iou": null
+          },
+          {
+            "pred_index": 11,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "confidence": 0.2644,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "false_positive",
+          "localization_error",
+          "wrong_class"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-14-reflections-45",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1115.jpg",
+      "condition": "reflections",
+      "severity": 0.45,
+      "seed": 70256361,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1115_reflections_0.45.png",
+      "sha256": "dbc3d4f30e99f4701b7e753ae7d3d3689e05121d3163da4637950e26e683b58a",
+      "trusted_failures": [
+        8
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 5,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.7212,
+            "fp_type": "duplicate_detection",
+            "iou": 0.666565
+          },
+          {
+            "pred_index": 8,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.5515,
+            "fp_type": "duplicate_detection",
+            "iou": 0.521675
+          },
+          {
+            "pred_index": 9,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.4419,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    },
+    {
+      "case_id": "pcb-hc-14-reflections-75",
+      "origin": "probe",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1115.jpg",
+      "condition": "reflections",
+      "severity": 0.75,
+      "seed": 295603485,
+      "image_path": "experiments/phase2/runs/PCB-R1/hard_cases/01_PCB__1115_reflections_0.75.png",
+      "sha256": "8c18c6a9ad04e2ded544dc9fdb172d001b52702297e7172432b1e53ffca6c3f0",
+      "trusted_failures": [
+        8
+      ],
+      "fp_count": 3,
+      "score": {
+        "objects": [
+          {
+            "gt_index": 0,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 1,
+            "class_id": 0,
+            "class_name": "open",
+            "status": "correct"
+          },
+          {
+            "gt_index": 2,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 3,
+            "class_id": 1,
+            "class_name": "short",
+            "status": "correct"
+          },
+          {
+            "gt_index": 4,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 5,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "status": "correct"
+          },
+          {
+            "gt_index": 6,
+            "class_id": 3,
+            "class_name": "spur",
+            "status": "correct"
+          },
+          {
+            "gt_index": 7,
+            "class_id": 4,
+            "class_name": "copper",
+            "status": "correct"
+          },
+          {
+            "gt_index": 8,
+            "class_id": 5,
+            "class_name": "pin-hole",
+            "status": "missed_detection"
+          }
+        ],
+        "tp": 8,
+        "fn": 1,
+        "fp": 3,
+        "fp_details": [
+          {
+            "pred_index": 6,
+            "class_id": 4,
+            "class_name": "copper",
+            "confidence": 0.7225,
+            "fp_type": "duplicate_detection",
+            "iou": 0.708639
+          },
+          {
+            "pred_index": 7,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.616,
+            "fp_type": "duplicate_detection",
+            "iou": 0.512173
+          },
+          {
+            "pred_index": 9,
+            "class_id": 2,
+            "class_name": "mousebite",
+            "confidence": 0.4355,
+            "fp_type": "background_hallucination",
+            "iou": null
+          }
+        ],
+        "failure_types": [
+          "duplicate_detection",
+          "false_positive",
+          "missed_detection"
+        ]
+      }
+    }
+  ]
+}

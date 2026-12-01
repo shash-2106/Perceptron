@@ -1,0 +1,30 @@
+{
+  "IDD-P3-1": {
+    "job_id": "IDD-P3-1",
+    "status": "completed",
+    "started_at": "2026-12-01T16:34:05+00:00",
+    "finished_at": "2026-12-01T16:38:57+00:00",
+    "gate": "FAIL"
+  },
+  "IDD-P3-2": {
+    "job_id": "IDD-P3-2",
+    "status": "completed",
+    "started_at": "2026-12-01T16:38:57+00:00",
+    "finished_at": "2026-12-01T16:44:03+00:00",
+    "gate": "FAIL"
+  },
+  "IDD-P3-3": {
+    "job_id": "IDD-P3-3",
+    "status": "completed",
+    "started_at": "2026-12-01T16:44:03+00:00",
+    "finished_at": "2026-12-01T16:48:22+00:00",
+    "gate": "FAIL"
+  },
+  "IDD-P3-4": {
+    "job_id": "IDD-P3-4",
+    "status": "completed",
+    "started_at": "2026-12-01T16:48:22+00:00",
+    "finished_at": "2026-12-01T16:53:02+00:00",
+    "gate": "FAIL"
+  }
+}
