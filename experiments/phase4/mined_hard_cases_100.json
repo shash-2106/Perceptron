@@ -1,0 +1,1890 @@
+[
+  {
+    "case_id": "p4-000-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_102_00000000.png",
+    "source_group": "FOG_102",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 1087517273,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_102_00000000_rain_75.png",
+    "sha256": "db52b52a0ad430b46bb1097388b2591e914268ccbec451d87681796c4f7986d5",
+    "trusted_failures": [
+      0,
+      4,
+      13,
+      14
+    ],
+    "fp_count": 4
+  },
+  {
+    "case_id": "p4-001-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_104_00000000.png",
+    "source_group": "FOG_104",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 1310222866,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_104_00000000_low_light_55.png",
+    "sha256": "0996998c3db3dd162fc0f3ec142973f248cb6a9b4aa43077b3649bd300b23053",
+    "trusted_failures": [
+      0,
+      3
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-002-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_46_00000002.png",
+    "source_group": "FOG_46",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 1231839888,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_46_00000002_fog_75.png",
+    "sha256": "1ff9fce96f478de12c7ec32caf57cb1a4db7716dab5fd6e30c4e65f6f61948e6",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-003-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_47_00000000.png",
+    "source_group": "FOG_47",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 3256755511,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_47_00000000_rain_55.png",
+    "sha256": "a01adf6d27c2e1e204cbc6af49f3d3a88083f956c731e9a43bf58b8ca069f174",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-004-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_48_00000000.png",
+    "source_group": "FOG_48",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 4057845174,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_48_00000000_low_light_75.png",
+    "sha256": "7a2e72ccd7cae80d16780e1d2e587adf897ee8c25c46366de89d6cda9659b5c2",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-005-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_49_00000000.png",
+    "source_group": "FOG_49",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 341304354,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_49_00000000_fog_55.png",
+    "sha256": "70bc3d19aca28d9d95abd06cfa6185f9e1c33e686670c43e64c082a9fddde6b7",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-006-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_50_00000000.png",
+    "source_group": "FOG_50",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 1538791374,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_50_00000000_rain_75.png",
+    "sha256": "69e419dbd2b811695cf34082a9cdc43b118895c1330f59395c2513e09936caaf",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-007-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_51_00000000.png",
+    "source_group": "FOG_51",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 3248239328,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_51_00000000_low_light_55.png",
+    "sha256": "dc4e9d27742d39b481df6ffd489d4d250144ee8a7a2f3e372e5a7eeb3b139478",
+    "trusted_failures": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-008-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_53_00000000.png",
+    "source_group": "FOG_53",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 3679411015,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_53_00000000_rain_55.png",
+    "sha256": "23251c748fe503db1aa89fc45c7b4cd44530be9e2e5a9bc63c012cc9580c677e",
+    "trusted_failures": [
+      0,
+      1,
+      2
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-009-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_60_00000000.png",
+    "source_group": "FOG_60",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 4267749172,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_60_00000000_rain_75.png",
+    "sha256": "fc686afbbc87aecd3b5f4877822f1f911ebd1a325d50418300b74e0b4fd902d4",
+    "trusted_failures": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-010-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_61_00000000.png",
+    "source_group": "FOG_61",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 2181923088,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_61_00000000_low_light_55.png",
+    "sha256": "723915451be8e9cbcc67e498df8644f078c2633499c8884fb479e2ac109b27b1",
+    "trusted_failures": [
+      2,
+      3,
+      5
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-011-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_63_00000000.png",
+    "source_group": "FOG_63",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 405864802,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_63_00000000_fog_75.png",
+    "sha256": "3c8f00a3e5a03a722e8d77e14d281b39be4e6c56830525f2f0b47455fc5b103a",
+    "trusted_failures": [],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-012-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_64_00000000.png",
+    "source_group": "FOG_64",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 1811620445,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_64_00000000_rain_55.png",
+    "sha256": "1eb410f6bf99d2eac09c5056b767ca6bba5da6427c40a80938a2d1c920a6aa40",
+    "trusted_failures": [
+      1,
+      2
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-013-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_65_00000000.png",
+    "source_group": "FOG_65",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 2962415003,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_65_00000000_low_light_75.png",
+    "sha256": "69782eceee8e4927104360ced6d58252a76c68231606025c61ac26f1b4a4786e",
+    "trusted_failures": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-014-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_67_00000000.png",
+    "source_group": "FOG_67",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 708306062,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_67_00000000_fog_55.png",
+    "sha256": "eed40bacbbbd8f34ac1b10a2c80c3110ecd0eb5bb0fe6f77ec599adcabf35d63",
+    "trusted_failures": [
+      0,
+      1,
+      3,
+      5,
+      6,
+      7,
+      8,
+      13,
+      14,
+      15
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-015-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_71_00000000.png",
+    "source_group": "FOG_71",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 3891015804,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_71_00000000_low_light_55.png",
+    "sha256": "e37bbaf82057539bfdceb9fc2bfae087efae26707eea184e3b98305e05377043",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-016-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_72_00000000.png",
+    "source_group": "FOG_72",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 193678059,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_72_00000000_fog_75.png",
+    "sha256": "f0d094666f8ab2e4a2075b5bf6b3b6fc22c502d6e6e16dbaead9d330346014a4",
+    "trusted_failures": [
+      2
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-017-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_76_00000000.png",
+    "source_group": "FOG_76",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 30581824,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_76_00000000_low_light_75.png",
+    "sha256": "6deeb261b4828ed76743e49e06d92fb32fc61cea6cc29179188308f57fc1d831",
+    "trusted_failures": [
+      7
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-018-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_77_00000000.png",
+    "source_group": "FOG_77",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 2661195292,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_77_00000000_fog_55.png",
+    "sha256": "66d29d7e7c6345059e3e14ad0b82b31aa13ca207f37435a4fb67eb3dfc91b5bd",
+    "trusted_failures": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-019-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_78_00000000.png",
+    "source_group": "FOG_78",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 2500191860,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_78_00000000_rain_75.png",
+    "sha256": "ec0d78573863c58d2e1184478fd1a5229cfc45ff040899df0a2188d33dd035af",
+    "trusted_failures": [
+      3
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-020-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_79_00000000.png",
+    "source_group": "FOG_79",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 1587732246,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_79_00000000_low_light_55.png",
+    "sha256": "a547a66f68220a2665345de8d253e1e632ce93b9bf9d80baa2e4b38e1e3130aa",
+    "trusted_failures": [
+      0,
+      1
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-021-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/val/FOG_80_00000000.png",
+    "source_group": "FOG_80",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 1105371433,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_80_00000000_fog_75.png",
+    "sha256": "4e31b863d6164a14fd5252bb61948ea60f60728b222af64948cfcb6696006820",
+    "trusted_failures": [
+      3,
+      4
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-022-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_82_00000000.png",
+    "source_group": "FOG_82",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 354740450,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_82_00000000_low_light_75.png",
+    "sha256": "fb6cd28901b374e728a4612e6f4945995acd222423bb0e2bc40da06cef2ecae8",
+    "trusted_failures": [],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-023-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_83_00000000.png",
+    "source_group": "FOG_83",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 1392629534,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_83_00000000_fog_55.png",
+    "sha256": "0321819427d355b73d3f99a67c16545d2ac423b8622c04e6cf5e24bf868bb8cd",
+    "trusted_failures": [
+      0,
+      1,
+      2
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-024-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_84_00000000.png",
+    "source_group": "FOG_84",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 2074998865,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_84_00000000_rain_75.png",
+    "sha256": "632589f0d80e468910fb9e23204b52e7805c399097a5d7e7db82d74c5ab7186c",
+    "trusted_failures": [
+      3
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-025-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_85_00000000.png",
+    "source_group": "FOG_85",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 1314200775,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_85_00000000_low_light_55.png",
+    "sha256": "229a2a1a79a1b3e791b78918d23c7eeb3a371772aab010c8701be41f8fc2a907",
+    "trusted_failures": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-026-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_87_00000000.png",
+    "source_group": "FOG_87",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 2359108819,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_87_00000000_rain_55.png",
+    "sha256": "16eabba311bd2adc222a5ba174e222e6fb19147c88807cf11fe77e432b4943e2",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-027-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_89_00000000.png",
+    "source_group": "FOG_89",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 2873750696,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_89_00000000_fog_55.png",
+    "sha256": "0dbc2843f512e194c737f142805773bc3e46873c09a00b6219fedf69710b6b28",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      36,
+      38,
+      39
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-028-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_90_00000000.png",
+    "source_group": "FOG_90",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 496035833,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_90_00000000_rain_75.png",
+    "sha256": "691f873e9247d59a857c17a2c34b4f92389effbafea327c467e97b96cfbba786",
+    "trusted_failures": [
+      1,
+      2,
+      3
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-029-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/val/FOG_91_00000000.png",
+    "source_group": "FOG_91",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 4234865128,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_91_00000000_low_light_55.png",
+    "sha256": "a0f3e9e5d996e08b89c06fd033133ad9e425a3460af1ebb2c994992b7eed1bf0",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      14,
+      15,
+      16,
+      17
+    ],
+    "fp_count": 3
+  },
+  {
+    "case_id": "p4-030-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_94_00000000.png",
+    "source_group": "FOG_94",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 2788279740,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_94_00000000_low_light_75.png",
+    "sha256": "3e4d0e847e0a36527ea731c38c8871db089d1181ea904e3a69a74c1f1d03718b",
+    "trusted_failures": [
+      4
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-031-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/FOG_96_00000000.png",
+    "source_group": "FOG_96",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 599219524,
+    "image_path": "experiments/phase4/runs/hc_pool/FOG_96_00000000_fog_55.png",
+    "sha256": "429ac58056a91fb0a1b1192c5649da6b9c8fac1a8f76dfc1bd3e2595a9cdae84",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-032-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_113_00000000.png",
+    "source_group": "LOWLIGHT_113",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 4272368025,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_113_00000000_low_light_55.png",
+    "sha256": "fab04c50ba9386f0ff8c0fc75455a2e25f2264d6daf310d9363e48be02dcae08",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-033-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_116_00000000.png",
+    "source_group": "LOWLIGHT_116",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 2099376973,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_116_00000000_rain_55.png",
+    "sha256": "cf431f8027669fdc0889233d12ea74192018951dacc487ad7f6835d62b8e565d",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      14,
+      15,
+      19,
+      20,
+      21,
+      23,
+      24,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-034-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_117_00000000.png",
+    "source_group": "LOWLIGHT_117",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 1932882708,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_117_00000000_low_light_75.png",
+    "sha256": "f2340d3f6e3830bb7962408c85d2adc0a7680313b8fc00438f5140855554edc3",
+    "trusted_failures": [
+      5,
+      8,
+      9
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-035-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_118_00000000.png",
+    "source_group": "LOWLIGHT_118",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 2458490595,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_118_00000000_fog_55.png",
+    "sha256": "ccb46e023fda90bc97d8d680e5796d92df5c3f933226a7b486bd22bf8df6022f",
+    "trusted_failures": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      18,
+      19,
+      21,
+      22
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-036-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_119_00000000.png",
+    "source_group": "LOWLIGHT_119",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 289384565,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_119_00000000_rain_75.png",
+    "sha256": "96d0eab224298268f93c995204a161e1caa48e5041beba59f9c4d9b82bfcc7ac",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-037-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_120_00000000.png",
+    "source_group": "LOWLIGHT_120",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 1713800121,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_120_00000000_low_light_55.png",
+    "sha256": "7ae7ed3b4b301012c68c82b354c0378c24c2f5b9d35b8387443032f06cbfbbe1",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-038-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_121_00000000.png",
+    "source_group": "LOWLIGHT_121",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 1464398666,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_121_00000000_fog_75.png",
+    "sha256": "96d1712eaa53d0f80abf07547553e8e6c9cf3a985f459bd204c8cd728eaf97a7",
+    "trusted_failures": [
+      1
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-039-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_122_00000000.png",
+    "source_group": "LOWLIGHT_122",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 2805118058,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_122_00000000_rain_55.png",
+    "sha256": "b2a52c67853a06cb25dd701172dc804feaad7c62ce33b43d8c1146bfa1b9cb6e",
+    "trusted_failures": [
+      0,
+      2
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-040-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_125_00000000.png",
+    "source_group": "LOWLIGHT_125",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 2479591751,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_125_00000000_low_light_75.png",
+    "sha256": "1a32edeb0de744f09e3f71a62edd1ddaabf3b90c2a84a323826f705156bab5db",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-041-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_127_00000000.png",
+    "source_group": "LOWLIGHT_127",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 1662231666,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_127_00000000_rain_75.png",
+    "sha256": "cecb3ed1e9d822007ffed529302cac03eb52ebc924d4cf8d2011b98ef49c81bc",
+    "trusted_failures": [
+      0,
+      1
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-042-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_128_00000000.png",
+    "source_group": "LOWLIGHT_128",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 4133440456,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_128_00000000_low_light_55.png",
+    "sha256": "0f441c0a67b9098fd9ea464e96ce6af45eeee86bb736afd018c177e4360ad1ad",
+    "trusted_failures": [
+      2
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-043-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_130_00000000.png",
+    "source_group": "LOWLIGHT_130",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 746561216,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_130_00000000_rain_55.png",
+    "sha256": "746531bbf784399ef20eaf9a3395fe6494c5986e5c5495d2b71a54de0201d202",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-044-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_135_00000000.png",
+    "source_group": "LOWLIGHT_135",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 933687427,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_135_00000000_fog_55.png",
+    "sha256": "1c79a5e1f548a6700f5072820312f1d889f8f4b4e0fbe3733c7af172b6a19440",
+    "trusted_failures": [
+      1,
+      2
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-045-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_140_00000000.png",
+    "source_group": "LOWLIGHT_140",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 2526536850,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_140_00000000_low_light_55.png",
+    "sha256": "249dfe7182168104c278f3c2ee62b3b5179b2be1160e3af0e69f35ca299b7502",
+    "trusted_failures": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-046-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_143_00000000.png",
+    "source_group": "LOWLIGHT_143",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 1994796618,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_143_00000000_low_light_75.png",
+    "sha256": "513841029d4f265389202fdf7bf87d8a40bedd75bc93013fa70395a19ae81db5",
+    "trusted_failures": [
+      1,
+      2,
+      5
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-047-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_144_00000000.png",
+    "source_group": "LOWLIGHT_144",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 2868464361,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_144_00000000_fog_55.png",
+    "sha256": "cdcb9188d8f724e84732314d0b05a6dbc384a0518c6ee824d6cd324bb88c5bf2",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      21,
+      23,
+      24
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-048-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_145_00000000.png",
+    "source_group": "LOWLIGHT_145",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 1936514568,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_145_00000000_rain_75.png",
+    "sha256": "0808f7cff86a22edbbd4fdc3441ab05652541765ad879aa3a133eced8e1f78f7",
+    "trusted_failures": [
+      0,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-049-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_146_00000000.png",
+    "source_group": "LOWLIGHT_146",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 2102734520,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_146_00000000_low_light_55.png",
+    "sha256": "3c9c7c03eb80fafc7ecd645fa5ee576012520dc24d3a0e88df46c300ed676f75",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-050-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_147_00000000.png",
+    "source_group": "LOWLIGHT_147",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 588672980,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_147_00000000_fog_75.png",
+    "sha256": "fe3adc5a6da5b1763362bb0840a6daa6d04292ef816ba38b6a5afa4531cb6f32",
+    "trusted_failures": [
+      3
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-051-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_148_00000000.png",
+    "source_group": "LOWLIGHT_148",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 2574081409,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_148_00000000_rain_55.png",
+    "sha256": "3635958c37840fa34a86be70ae2ca06ead40fae2bb2dd8265de75bcf6ef9b949",
+    "trusted_failures": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      10,
+      11,
+      12
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-052-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_150_00000000.png",
+    "source_group": "LOWLIGHT_150",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 2937118041,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_150_00000000_low_light_75.png",
+    "sha256": "2018b7331a9c9a7ed9cad6c17a6245164e02d570edda9c439cc8b877b46d4f29",
+    "trusted_failures": [
+      1
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-053-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_152_00000000.png",
+    "source_group": "LOWLIGHT_152",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 3879725823,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_152_00000000_fog_55.png",
+    "sha256": "57885d62cb0f9334ebc0eae8348ff85bb358d41711738792c3a127d7673668e9",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      8
+    ],
+    "fp_count": 3
+  },
+  {
+    "case_id": "p4-054-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_154_00000000.png",
+    "source_group": "LOWLIGHT_154",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 978680466,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_154_00000000_rain_75.png",
+    "sha256": "7bcfda2d7ff43baa49b8d02f182bfa8626c118e9b30dc9057c8286ca0a708f24",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-055-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_155_00000000.png",
+    "source_group": "LOWLIGHT_155",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 3909464610,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_155_00000000_low_light_55.png",
+    "sha256": "c76af4add3719cb765e0c2cefaae679c8c764cbf1b3b8d6bb7b3c27221ce4d1b",
+    "trusted_failures": [
+      0,
+      1,
+      2
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-056-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_157_00000000.png",
+    "source_group": "LOWLIGHT_157",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 880527802,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_157_00000000_rain_55.png",
+    "sha256": "d08a8f83100cfe0868b03144b07623cc8a183142c82b57a82ed93e96bbacd82e",
+    "trusted_failures": [
+      0,
+      2,
+      3
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-057-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_159_00000000.png",
+    "source_group": "LOWLIGHT_159",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 3514233124,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_159_00000000_low_light_75.png",
+    "sha256": "0ca20d557a077d8d0fe66f1ae07eed8d923e497a3fa844930711904fba3bfe48",
+    "trusted_failures": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-058-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_160_00000000.png",
+    "source_group": "LOWLIGHT_160",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 3100474903,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_160_00000000_fog_55.png",
+    "sha256": "331afc7f057200dd286a06165b401eae8619190d5150d43793d0b539859d3028",
+    "trusted_failures": [
+      0,
+      1
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-059-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_161_00000000.png",
+    "source_group": "LOWLIGHT_161",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 3016851818,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_161_00000000_rain_75.png",
+    "sha256": "bf618c01c1c1bfe10ed450b09a4b870ba367f4e59c27e4e35eb3e94a68fb008d",
+    "trusted_failures": [
+      2,
+      3,
+      4
+    ],
+    "fp_count": 3
+  },
+  {
+    "case_id": "p4-060-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_162_00000000.png",
+    "source_group": "LOWLIGHT_162",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 2319189313,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_162_00000000_low_light_55.png",
+    "sha256": "c07a0d8c8bcea5807808b655df1c9dbd1c3c344d949c052413fa761d90888538",
+    "trusted_failures": [
+      0,
+      1
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-061-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_164_00000000.png",
+    "source_group": "LOWLIGHT_164",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 3359002562,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_164_00000000_fog_75.png",
+    "sha256": "04908e2ba665ef53e330e934e0c0c16baa28ad5b2f99ac1978c3c9fd329ff9be",
+    "trusted_failures": [],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-062-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_165_00000000.png",
+    "source_group": "LOWLIGHT_165",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 3086685244,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_165_00000000_rain_55.png",
+    "sha256": "7bb9b604e334a6aa8eb2643f038acad62b7f5ff68d22c488d81d0da23f3ecc40",
+    "trusted_failures": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-063-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_166_00000000.png",
+    "source_group": "LOWLIGHT_166",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 42148411,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_166_00000000_low_light_75.png",
+    "sha256": "8333d44df26a883b50457413ccd528da5fdabd5ebc72194ec67ba909ef479140",
+    "trusted_failures": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      18,
+      20,
+      21,
+      22
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-064-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_167_00000000.png",
+    "source_group": "LOWLIGHT_167",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 1036957542,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_167_00000000_fog_55.png",
+    "sha256": "4c5bed09f9576ba625d694e46c584ef32b2847a123972babf8dc6a8961ec32f4",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-065-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_169_00000000.png",
+    "source_group": "LOWLIGHT_169",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 910112593,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_169_00000000_low_light_55.png",
+    "sha256": "cb79a2a67903db638d45336d3d9f1bd16138a27d267abd93348c9fb650010db8",
+    "trusted_failures": [
+      0,
+      2,
+      3
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-066-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_171_00000000.png",
+    "source_group": "LOWLIGHT_171",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 1579031047,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_171_00000000_rain_55.png",
+    "sha256": "07c084929472b6c874655c7893ae3adb00fafbf79a216d734013752062d091a0",
+    "trusted_failures": [
+      1,
+      5
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-067-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_173_00000000.png",
+    "source_group": "LOWLIGHT_173",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 570652598,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_173_00000000_low_light_75.png",
+    "sha256": "4c18d01ce9da0dcc6c1bee7f812e94ebf5c86357c4c2adb95c941b0f905bef5b",
+    "trusted_failures": [
+      2,
+      3
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-068-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_174_00000000.png",
+    "source_group": "LOWLIGHT_174",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 2004608937,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_174_00000000_fog_55.png",
+    "sha256": "4f10e661d3f75211847275a6a58b84c781672e1d5d9d6900f04f66d374b1181b",
+    "trusted_failures": [
+      2,
+      3,
+      4
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-069-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_175_00000002.png",
+    "source_group": "LOWLIGHT_175",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 1763133933,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_175_00000002_rain_75.png",
+    "sha256": "fb1a6491ee3c4d63b6f71b28ed7d9c4229626d30cb0108ac3d0f5c965d64db91",
+    "trusted_failures": [
+      0,
+      1,
+      2
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-070-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/LOWLIGHT_176_00000000.png",
+    "source_group": "LOWLIGHT_176",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 3560103214,
+    "image_path": "experiments/phase4/runs/hc_pool/LOWLIGHT_176_00000000_low_light_55.png",
+    "sha256": "47e40a21aecbbeaa6a6628b8bc8b27514cf042d4b1f21db53f841925a4f76094",
+    "trusted_failures": [
+      0,
+      1,
+      2
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-071-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_1_00000000.png",
+    "source_group": "RAIN_1",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 2284288690,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_1_00000000_fog_75.png",
+    "sha256": "7f42d218cd23cc2a89d19defa5d391490cad6ddeefa7dace4e28819dddfe6eb5",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 3
+  },
+  {
+    "case_id": "p4-072-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_10_00000000.png",
+    "source_group": "RAIN_10",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 3287331407,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_10_00000000_rain_55.png",
+    "sha256": "f34fcac816eca3615d1033e1ff56c5b161674128fdbac6342d2e95d159ed3448",
+    "trusted_failures": [
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      20
+    ],
+    "fp_count": 3
+  },
+  {
+    "case_id": "p4-073-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_11_00000000.png",
+    "source_group": "RAIN_11",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 517235562,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_11_00000000_low_light_75.png",
+    "sha256": "c6631e21681bb6f7763df1f96541ab1ef13c2ab738f672a83a31dee4d27ca82b",
+    "trusted_failures": [
+      9,
+      10
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-074-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_12_00000000.png",
+    "source_group": "RAIN_12",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 3272331328,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_12_00000000_fog_55.png",
+    "sha256": "ebeeab965c00e04349d62bf0349d7556429f278fd448d4b621f4e3d8cb67db90",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-075-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_13_00000000.png",
+    "source_group": "RAIN_13",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 221462437,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_13_00000000_rain_75.png",
+    "sha256": "a00719a4b63ad9d255e6b407c1f16082b751278773b0ceb5682963b6ae14a5fb",
+    "trusted_failures": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14
+    ],
+    "fp_count": 3
+  },
+  {
+    "case_id": "p4-076-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_14_00000000.png",
+    "source_group": "RAIN_14",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 3729550724,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_14_00000000_low_light_55.png",
+    "sha256": "c7a1ec565e713ea058d88dbfbadd497a8364f6f143b38f2378751b51c17fa625",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-077-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_15_00000000.png",
+    "source_group": "RAIN_15",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 497932555,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_15_00000000_fog_75.png",
+    "sha256": "86646f0cc6e6d47e5bbde8548e8a851502d1011755e83dc7787bd1fb8dc66ec3",
+    "trusted_failures": [
+      9
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-078-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_16_00000000.png",
+    "source_group": "RAIN_16",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 645888173,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_16_00000000_rain_55.png",
+    "sha256": "ad300b548bda808c5989a67dde0d75b990b6814205b3326b04366bcd0b73fafb",
+    "trusted_failures": [
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-079-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_17_00000000.png",
+    "source_group": "RAIN_17",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 4191066731,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_17_00000000_low_light_75.png",
+    "sha256": "cfe3bb55f96267d2d097f2055b69c0c9024ea6306464b15e54bf0300170a640c",
+    "trusted_failures": [],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-080-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_2_00000000.png",
+    "source_group": "RAIN_2",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 2976321139,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_2_00000000_fog_55.png",
+    "sha256": "78cdd053898d9c630c30e23272cccce93d9abc445346da99417e7541f5bf0bd6",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-081-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_21_00000000.png",
+    "source_group": "RAIN_21",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 1458770874,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_21_00000000_rain_75.png",
+    "sha256": "0aa875fd9607bd063213eafff42a115486594a62a7fe6cdbde8ebd73ca65b016",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-082-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/val/RAIN_22_00000000.png",
+    "source_group": "RAIN_22",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 92625473,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_22_00000000_low_light_55.png",
+    "sha256": "344c2edfd7cad0a070326f024e2789694cd63643158c529e7b425d865642b42c",
+    "trusted_failures": [
+      0,
+      1,
+      2
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-083-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_23_00000000.png",
+    "source_group": "RAIN_23",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 3463643781,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_23_00000000_fog_75.png",
+    "sha256": "be7aefd60cc79f90a91c1458e21ab5b89aa0efaa412619512a2655b90d11d851",
+    "trusted_failures": [
+      0
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-084-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_25_00000000.png",
+    "source_group": "RAIN_25",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 3470637835,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_25_00000000_rain_55.png",
+    "sha256": "3188c2332c65c850a04295121b5bcdf4b254fe2861ea914737f7818204492dca",
+    "trusted_failures": [],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-085-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_27_00000000.png",
+    "source_group": "RAIN_27",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 4101281881,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_27_00000000_low_light_75.png",
+    "sha256": "b0b4e581ea601245cc0c42596b01a19fb47c2d57feb831f293ddf6119ff7549e",
+    "trusted_failures": [
+      0,
+      1,
+      5,
+      6
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-086-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_29_00000000.png",
+    "source_group": "RAIN_29",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 1701094949,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_29_00000000_fog_55.png",
+    "sha256": "f8857e66ed07bd61417a218239e42898f69d6dd45aa44cab601ff3273c8012e4",
+    "trusted_failures": [
+      0,
+      1,
+      3,
+      7,
+      8,
+      9,
+      10
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-087-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_3_00000000.png",
+    "source_group": "RAIN_3",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 3007016148,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_3_00000000_rain_75.png",
+    "sha256": "412d3a9cc7fc1a1cd3ebc6ddd329463345488b6c0fc6e465f1513ac23320ae21",
+    "trusted_failures": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      27,
+      28,
+      30,
+      31,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-088-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_30_00000000.png",
+    "source_group": "RAIN_30",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 745061825,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_30_00000000_low_light_55.png",
+    "sha256": "b744d77bfb15d9073af11c97ef88bd0d68139bd948c76b53f118edb64bbee3e7",
+    "trusted_failures": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-089-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_32_00000000.png",
+    "source_group": "RAIN_32",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 3197374844,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_32_00000000_rain_55.png",
+    "sha256": "de6d6685ce5028c0e8c4e6b9882050154b6821c88754faeb15d4ead03c6eae8d",
+    "trusted_failures": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      24,
+      25,
+      26
+    ],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-090-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_33_00000000.png",
+    "source_group": "RAIN_33",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 879053757,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_33_00000000_low_light_75.png",
+    "sha256": "21973640f42118cfa621ebabbb5b2a4da04935ceb100157aa4fcbdc479f45388",
+    "trusted_failures": [
+      0,
+      1,
+      2
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-091-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_34_00000000.png",
+    "source_group": "RAIN_34",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 3897462222,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_34_00000000_fog_55.png",
+    "sha256": "2b283f2b70f74ede4a9972efd1afc9d3043fdd81d7b31a6cacede4f4330c0f7c",
+    "trusted_failures": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-092-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_35_00000000.png",
+    "source_group": "RAIN_35",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 2658731175,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_35_00000000_rain_75.png",
+    "sha256": "3050b3a3a7fe1f9b84f631bd58e6b9b8db808358ac9abd93bd0f11ad52ff7f9b",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      12,
+      21
+    ],
+    "fp_count": 6
+  },
+  {
+    "case_id": "p4-093-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_38_00000000.png",
+    "source_group": "RAIN_38",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 1731570129,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_38_00000000_low_light_55.png",
+    "sha256": "86e7e08e44f84e6fd3ed1a6f4f80af44dd02ec8a258f1b061ae72106c1423063",
+    "trusted_failures": [
+      0,
+      1,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-094-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_4_00000000.png",
+    "source_group": "RAIN_4",
+    "condition": "fog",
+    "severity": 0.75,
+    "seed": 844948749,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_4_00000000_fog_75.png",
+    "sha256": "a2ea72ac755bf336fbb97ed0bf2a531bbc8856edbcc93469e00ba150fee352c4",
+    "trusted_failures": [],
+    "fp_count": 1
+  },
+  {
+    "case_id": "p4-095-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_40_00000000.png",
+    "source_group": "RAIN_40",
+    "condition": "rain",
+    "severity": 0.55,
+    "seed": 561980255,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_40_00000000_rain_55.png",
+    "sha256": "fe0bb8328df45dd901e6176527a162e992a6ca6afcddaf35954fd1c2d699970a",
+    "trusted_failures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-096-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_42_00000000.png",
+    "source_group": "RAIN_42",
+    "condition": "low_light",
+    "severity": 0.75,
+    "seed": 796966857,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_42_00000000_low_light_75.png",
+    "sha256": "2b3683c7733e53bf148649b817ec1ff5318b1d604b4905a4600dc75ab8b32535",
+    "trusted_failures": [
+      2
+    ],
+    "fp_count": 3
+  },
+  {
+    "case_id": "p4-097-fog",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_43_00000000.png",
+    "source_group": "RAIN_43",
+    "condition": "fog",
+    "severity": 0.55,
+    "seed": 3229450116,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_43_00000000_fog_55.png",
+    "sha256": "956e6dd8345366ac3c58482de041e9efef61f12f95335694ba5bb451a1e43013",
+    "trusted_failures": [
+      1,
+      2
+    ],
+    "fp_count": 0
+  },
+  {
+    "case_id": "p4-098-rain",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_45_00000000.png",
+    "source_group": "RAIN_45",
+    "condition": "rain",
+    "severity": 0.75,
+    "seed": 2832380416,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_45_00000000_rain_75.png",
+    "sha256": "6fd85d0b3e38cc04c06f9d6fab5f0075953407f60455b5f993b686ee0fce4d4c",
+    "trusted_failures": [
+      1
+    ],
+    "fp_count": 2
+  },
+  {
+    "case_id": "p4-099-low_light",
+    "origin": "train_or_probe",
+    "source_image": "data/processed/idd_aw/images/train/RAIN_5_00000000.png",
+    "source_group": "RAIN_5",
+    "condition": "low_light",
+    "severity": 0.55,
+    "seed": 3106514614,
+    "image_path": "experiments/phase4/runs/hc_pool/RAIN_5_00000000_low_light_55.png",
+    "sha256": "33ccfb186432641988f55f7b34892742d82d200b922ba00db16d5031e5f5808d",
+    "trusted_failures": [
+      3
+    ],
+    "fp_count": 0
+  }
+]

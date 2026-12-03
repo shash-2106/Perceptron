@@ -1,0 +1,9 @@
+{
+  "job_id": "IDD-P4-S50",
+  "n_hc": 50,
+  "n_rep": 50,
+  "kd_weight": 0.0,
+  "lr0": 0.001,
+  "freeze": 10,
+  "desc": "Scaling 50 HC + 50 class-balanced replay (Standard SGD)"
+}

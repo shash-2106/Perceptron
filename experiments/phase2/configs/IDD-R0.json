@@ -1,0 +1,5 @@
+{
+  "domain": "idd",
+  "model": "idd-base",
+  "device": "mps"
+}

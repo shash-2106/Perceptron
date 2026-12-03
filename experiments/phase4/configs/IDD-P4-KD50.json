@@ -1,0 +1,9 @@
+{
+  "job_id": "IDD-P4-KD50",
+  "n_hc": 50,
+  "n_rep": 50,
+  "kd_weight": 0.5,
+  "lr0": 0.001,
+  "freeze": 10,
+  "desc": "Teacher-Student KD (w=0.5) on 50 HC + 50 replay"
+}
