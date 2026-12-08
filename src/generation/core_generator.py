@@ -265,7 +265,12 @@ class CoreGenerator:
         for path in sorted(self.split_path.rglob("*")):
             if not path.is_file() or path.suffix.lower() not in _IMAGE_SUFFIXES:
                 continue
-            if cv2.imread(str(path), cv2.IMREAD_COLOR) is None:
+            # Full decoding of every image makes campaign startup scale poorly
+            # on large discovery pools.  The generator already validates the
+            # produced artifact after rendering; use OpenCV's header-level
+            # reader check here and leave pixel decoding to the generation
+            # engine when a source is actually selected.
+            if not cv2.haveImageReader(str(path)):
                 self._invalid_images.append(path)
             else:
                 self._valid_images.append(path)

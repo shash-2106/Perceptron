@@ -1,0 +1,51 @@
+# Frozen configuration for the IDD-AW fixed/random/adaptive comparison.
+experiment_control:
+  domain: idd
+  base_model_version: idd-base
+  base_checkpoint_path: iddaw_yolov8m_baseline/weights/best.pt
+  dataset_config: configs/domain2_idd.yaml
+  seed: 42
+
+checkpoint_selection:
+  ultralytics_val_during_train: false
+  selected_weights_filename: last.pt
+  never_alias_val_to_train: true
+  register_with_sha256: true
+
+training:
+  epochs: 10
+  imgsz: 640
+  batch: 8
+  nbs: 8
+  optimizer: SGD
+  lr0: 0.001
+  lrf: 0.1
+  momentum: 0.9
+  warmup_epochs: 1
+  freeze: 10
+  mosaic: 0.0
+  close_mosaic: 0
+  amp: false
+  deterministic: true
+  workers: 0
+
+continual_learning_and_replay:
+  replay_ratio: 1.0
+  class_balanced_replay: true
+  negative_replay_fraction: 0.0
+
+downstream_evaluation:
+  heldout_manifest: experiments/phase2/manifests/phase2-idd-v1.json
+  final_test_manifest: experiments/phase2/manifests/idd_final/heldout_manifest.json
+  conf_threshold: 0.25
+  nms_iou_threshold: 0.45
+  eval_iou_threshold: 0.50
+
+regression_gate:
+  max_clean_recall_drop: 0.02
+  max_clean_precision_drop: 0.03
+  min_stressed_f1_gain: 0.01
+  max_stressed_precision_drop: 0.05
+  max_stressed_recall_drop: 0.02
+  require_recovered_gt_newly_broken: true
+  require_identical_eval_items_and_hashes: true
