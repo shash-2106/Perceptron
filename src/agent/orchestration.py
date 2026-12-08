@@ -576,9 +576,7 @@ def build_perception_campaign_graph(
             campaign_id=state["campaign_id"],
             iteration=state["iteration"] + 1,
             seed=config.seed,
-            supported_transformations=tuple(
-                adapter_for(state).get_available_transformations()
-            ),
+            supported_transformations=tuple(config.transformations),
             objective=config.objective,
             current_severity=state.get(
                 "active_severity",
@@ -599,7 +597,7 @@ def build_perception_campaign_graph(
         decision = PolicyDecision(**state["policy_decision"])
         config = AgentCampaignConfig.model_validate(state["config"])
 
-        supported = set(adapter_for(state).get_available_transformations())
+        supported = set(config.transformations)
 
         if decision.policy_name != config.selection_policy:
             raise ValueError(

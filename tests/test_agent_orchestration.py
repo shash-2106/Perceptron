@@ -181,6 +181,24 @@ def test_shared_workflow_persists_iteration_history_and_final_report(tmp_path: P
 
 def test_driving_campaign_adapts_conditions_between_iterations(tmp_path: Path):
     adapters, _, driving_yaml, driving_pt, _, _ = _adapters(tmp_path)
+
+    # The first iteration uses both configured transformations.
+    # The next two iterations each use one selected transformation.
+    # Provide enough unique source images for all four scenarios.
+    image_dir = tmp_path / "driving_data" / "images" / "val"
+    label_dir = tmp_path / "driving_data" / "labels" / "val"
+
+    for index in range(2, 4):
+        image_path = image_dir / f"sample_{index}.png"
+        assert cv2.imwrite(
+            str(image_path),
+            np.full((48, 64, 3), 80 + index * 30, dtype=np.uint8),
+        )
+        (label_dir / f"sample_{index}.txt").write_text(
+            "0 0.5 0.5 0.25 0.25\n",
+            encoding="utf-8",
+        )
+
     config = _config(
         tmp_path,
         "driving",
@@ -191,13 +209,18 @@ def test_driving_campaign_adapts_conditions_between_iterations(tmp_path: Path):
         iterations=3,
     )
 
-    result = build_perception_campaign_graph(adapters).invoke(make_initial_state(config))
+    result = build_perception_campaign_graph(adapters).invoke(
+        make_initial_state(config)
+    )
     history = result["history"]
 
     first_decision = history[0]["policy_decision"]
     second_decision = history[1]["policy_decision"]
 
-    assert result["status"] == "completed"
+    assert result["status"] == "completed", (
+        f"Campaign errors: {result.get('errors')}\n"
+        f"Stage status: {result.get('stage_status')}"
+    )
 
     assert {
         scenario["transformation"] for scenario in history[0]["scenarios"]
@@ -219,7 +242,6 @@ def test_driving_campaign_adapts_conditions_between_iterations(tmp_path: Path):
 
     assert len(result["policy_decisions"]) == 2
     assert result["final_report"]["policy_decisions"] == result["policy_decisions"]
-
 
 @pytest.mark.parametrize("policy_name", ["fixed", "random", "adaptive"])
 def test_campaign_uses_configured_selection_policy(
@@ -250,7 +272,7 @@ def test_campaign_uses_configured_selection_policy(
     assert decisions[0]["iteration"] == 2
 
     selected = decisions[0]["selected_transformation"]
-    assert selected in adapters["driving"].get_available_transformations()
+    assert selected in config.transformations
 
     second_iteration_transforms = {
         scenario["transformation"]
