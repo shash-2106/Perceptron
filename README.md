@@ -15,6 +15,17 @@
 
 **Dual Domains**: Industrial PCB Defects (`DeepPCB`) & Autonomous Driving under Adverse Weather (`IDD-AW`)
 
+> **Closed-Loop Web Application & Continual Learning Release (`rc-phase4-final` / `rc-prod-parity`)**
+> Launch the local Perceptron web application with native Apple Silicon MPS acceleration:
+> ```bash
+> .venv_arm64/bin/python -m src.closed_loop serve --host 127.0.0.1 --port 8600 --device mps
+> ```
+> Run the closed-loop test suite (`20 passed` on ARM64 MPS):
+> ```bash
+> .venv_arm64/bin/python -m pytest tests/closed_loop/ -q
+> ```
+> See [FINAL_RELEASE_REPORT.md](docs/FINAL_RELEASE_REPORT.md), [DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md), [RESEARCH_APPLICATION_PARITY_AUDIT.md](docs/RESEARCH_APPLICATION_PARITY_AUDIT.md), [TRAINING_DATA_READINESS_POLICY.md](docs/TRAINING_DATA_READINESS_POLICY.md), and [MULTI_GENERATION_LEARNING.md](docs/MULTI_GENERATION_LEARNING.md).
+
 ---
 
 ## 1. Project Overview & Core Concept

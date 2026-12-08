@@ -14,6 +14,7 @@ class AgentCampaignConfig(BaseModel):
     campaign_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
     domain: str = Field(pattern=r"^[A-Za-z][A-Za-z0-9_-]*$")
     objective: Literal["improve_robustness", "discover_failures"] = "improve_robustness"
+    selection_policy: Literal["fixed", "random", "adaptive"] = "adaptive"
     max_iterations: int = Field(default=1, ge=1)
     dataset_config: str
     dataset_split: str = "val"
@@ -49,6 +50,7 @@ class AgentCampaignState(TypedDict, total=False):
     campaign_id: str
     domain: str
     objective: str
+    selection_policy: str
     max_iterations: int
     iteration: int
     status: str
@@ -56,6 +58,12 @@ class AgentCampaignState(TypedDict, total=False):
     campaign_dir: str
     active_transformations: list[str]
     active_severity: float
+
+    # Policy selection state
+    policy_decision: dict[str, Any]
+    policy_decisions: list[dict[str, Any]]
+
+    # Backward-compatible adaptive state
     adaptive_decision: dict[str, Any]
     adaptive_decisions: list[dict[str, Any]]
     dataset_info: dict[str, Any]

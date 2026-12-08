@@ -25,8 +25,8 @@ from langgraph.errors import GraphBubbleUp
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
-from src.closed_loop import evaluation, perception, training
-from src.closed_loop.domains import PROJECT_ROOT, get_domain, label_classes, pools, relpath, split_images
+from src.closed_loop import continual, evaluation, perception, training
+from src.closed_loop.domains import PROJECT_ROOT, get_domain, label_classes, pools, relpath, source_group, split_images
 from src.closed_loop.store import ROOT, Store, now
 
 PROBE_SEVERITIES = (0.35, 0.65, 0.95)
@@ -69,6 +69,7 @@ class LoopState(TypedDict, total=False):
     before: dict
     approval: dict
     dataset: dict
+    train_telemetry: dict
     candidate_model: str
     after: dict
     gate: dict
@@ -134,8 +135,9 @@ def build_graph(store: Store):
                 {"image": url(state["image"]), "ground_truth": truth, "model": model["version"]})
 
     def initial_inference(state: LoopState):
+        device = (state.get("config") or {}).get("device")
         image = PROJECT_ROOT / state["image"]
-        predictions = perception.predict(store, state["parent_model"], image)
+        predictions = perception.predict(store, state["parent_model"], image, device=device)
         truth = perception.ground_truth(state["domain"], image)
         result = perception.score(predictions, truth)
         clean = {"predictions": predictions, "score": result, **perception.prf(result["tp"], result["fp"], result["fn"])}
@@ -156,6 +158,7 @@ def build_graph(store: Store):
 
     def analyze_conditions(state: LoopState):
         dom = get_domain(state["domain"])
+        device = (state.get("config") or {}).get("device")
         image = PROJECT_ROOT / state["image"]
         truth = perception.ground_truth(state["domain"], image)
         rows = []
@@ -167,7 +170,7 @@ def build_graph(store: Store):
                 record = perception.render_stress(state["domain"], image, condition, severity, seed,
                                                   run_dir(state["run_id"]) / "probe" / f"{condition}_{severity}.png")
                 result = perception.score(perception.predict(store, state["parent_model"],
-                                                             PROJECT_ROOT / record["image_path"]), truth)
+                                                             PROJECT_ROOT / record["image_path"], device=device), truth)
                 rows.append({"condition": condition, "label": dom.condition(condition).label, "severity": severity,
                              "correct": result["tp"], "objects": len(truth), "recall": result["tp"] / len(truth),
                              "false_positives": result["fp"], "image": url(record["image_path"])})
@@ -216,7 +219,8 @@ def build_graph(store: Store):
         image = PROJECT_ROOT / state["image"]
         out = run_dir(state["run_id"]) / "generated"
         low, high = sel["band"]
-        severities = [round(low + (high - low) * i / 2, 3) for i in range(3)]
+        train_high = min(0.85, high) if config.get("sequence_diverse") else high
+        severities = [round(low + (train_high - low) * i / 2, 3) for i in range(3)]
         records = []
         for condition in sel["conditions"]:
             for severity in severities:
@@ -232,11 +236,31 @@ def build_graph(store: Store):
         rng.shuffle(candidates)
         candidates.sort(key=lambda p: -len(target & label_classes(state["domain"], p)) /
                         max(1, len(target | label_classes(state["domain"], p))))
-        related = candidates[:config["related_images"]]
-        for source in related:
-            for condition in sel["conditions"]:
+        if config.get("sequence_diverse"):
+            by_seq: dict[str, list[Path]] = {}
+            for p in candidates:
+                by_seq.setdefault(source_group(state["domain"], p), []).append(p)
+            diverse, seqs, idx = [], list(by_seq.keys()), 0
+            while len(diverse) < config["related_images"]:
+                added = False
+                for s in seqs:
+                    if idx < len(by_seq[s]):
+                        diverse.append(by_seq[s][idx])
+                        added = True
+                        if len(diverse) >= config["related_images"]:
+                            break
+                if not added:
+                    break
+                idx += 1
+            related = diverse
+        else:
+            related = candidates[:config["related_images"]]
+        related_sources = related
+        for idx_src, source in enumerate(related_sources):
+            conds = [sel["conditions"][idx_src % len(sel["conditions"])]] if config.get("sequence_diverse") else sel["conditions"]
+            for condition in conds:
                 seed = perception.derive_seed(state["run_id"], "related", source.name, condition)
-                severity = low + (high - low) * ((seed % 1000) / 999)
+                severity = low + (train_high - low) * ((seed % 1000) / 999)
                 r = perception.render_stress(state["domain"], source, condition, severity, seed,
                                              out / f"rel_{source.stem}_{condition}.png")
                 records.append({**r, "origin": "related"})
@@ -252,6 +276,7 @@ def build_graph(store: Store):
                  "selected": own, "related": len(records) - own})
 
     def evaluate_generated(state: LoopState):
+        device = (state.get("config") or {}).get("device")
         path = PROJECT_ROOT / state["generated_file"]
         records = json.loads(path.read_text(encoding="utf-8"))
         tick = progress(state["run_id"], "evaluate_generated", "generated images scored")
@@ -259,18 +284,21 @@ def build_graph(store: Store):
         for i, r in enumerate(records, 1):
             if r["source_image"] not in truth_cache:
                 truth_cache[r["source_image"]] = perception.ground_truth(state["domain"], PROJECT_ROOT / r["source_image"])
-            r["predictions"] = perception.predict(store, state["parent_model"], PROJECT_ROOT / r["image_path"])
+            r["predictions"] = perception.predict(store, state["parent_model"], PROJECT_ROOT / r["image_path"],
+                                                  device=device)
             r["ground_truth"] = truth_cache[r["source_image"]]
             r["score"] = perception.score(r["predictions"], r["ground_truth"])
             if i % 8 == 0 or i == len(records):
                 tick(i, len(records))
         path.write_text(json.dumps(records), encoding="utf-8")
-        failing = [r for r in records if any(o["status"] != "correct" for o in r["score"]["objects"])]
+        failing = [r for r in records if any(o["status"] != "correct" for o in r["score"]["objects"])
+                   or r["score"].get("fp", 0) > 0]
         missed = sum(sum(o["status"] != "correct" for o in r["score"]["objects"]) for r in failing)
+        fp_total = sum(r["score"].get("fp", 0) for r in failing)
         own = [r for r in failing if r["origin"] == "selected"]
         return ({"n_failing": len(failing)},
-                f"{len(failing)} of {len(records)} generated images expose a failure ({missed} objects not "
-                f"predicted correctly); {len(own)} of them are variants of your image.",
+                f"{len(failing)} of {len(records)} generated images expose a failure ({missed} object errors, "
+                f"{fp_total} false positives); {len(own)} of them are variants of your image.",
                 {"failing": len(failing), "total": len(records),
                  "examples": [{"url": url(r["image_path"]), "condition": r["condition"], "severity": r["severity"],
                                "origin": r["origin"], "predictions": r["predictions"],
@@ -280,21 +308,25 @@ def build_graph(store: Store):
     def verify_failures(state: LoopState):
         path = PROJECT_ROOT / state["generated_file"]
         records = json.loads(path.read_text(encoding="utf-8"))
-        heldout = {relpath(p) for p in pools(state["domain"])["heldout"]}
-        counts = {"verified": 0, "no_object_failure": 0, "not_reproducible": 0, "label_ambiguous": 0,
-                  "heldout_source": 0}
+        dom_pools = pools(state["domain"])
+        reserved = {relpath(p) for key in ("heldout", "calibration", "final_test") for p in dom_pools[key]}
+        counts = {"verified": 0, "no_failure": 0, "not_reproducible": 0, "label_ambiguous": 0,
+                  "reserved_source": 0}
         scratch = run_dir(state["run_id"]) / "verify.png"
         for r in records:
             # The generator flags annotations whose visibility the condition may destroy (e.g. under a
-            # glare bloom); a failure only counts if it is on an object whose label stays trustworthy.
+            # glare bloom); a failure only counts if it is on an object whose label stays trustworthy
+            # or is a verified false positive (e.g. background hallucination / duplicate).
             ambiguous = {a["annotation_index"] for a in r.get("ambiguous_annotations", [])}
             failed = {o["gt_index"] for o in r["score"]["objects"] if o["status"] != "correct"}
+            fp_count = int(r["score"].get("fp", 0))
             r["trusted_failures"] = sorted(failed - ambiguous)
-            if not failed:
-                r["verification"] = "no_object_failure"
-            elif r["source_image"] in heldout:
-                r["verification"] = "heldout_source"
-            elif not r["trusted_failures"]:
+            r["fp_count"] = fp_count
+            if not failed and fp_count == 0:
+                r["verification"] = "no_failure"
+            elif r["source_image"] in reserved:
+                r["verification"] = "reserved_source"
+            elif failed and not r["trusted_failures"] and fp_count == 0:
                 r["verification"] = "label_ambiguous"
             elif not perception.verify_render(state["domain"], r, scratch):
                 r["verification"] = "not_reproducible"
@@ -304,10 +336,9 @@ def build_graph(store: Store):
         path.write_text(json.dumps(records), encoding="utf-8")
         return ({"n_verified": counts["verified"]},
                 f"{counts['verified']} verified hard cases: re-rendered from provenance with identical SHA-256 and "
-                f"failing on objects whose labels stay trustworthy. Excluded: {counts['label_ambiguous']} whose "
+                f"failing on trustworthy labels or false positives. Excluded: {counts['label_ambiguous']} whose "
                 f"failures were all on visibility-ambiguous objects, "
-                f"{counts['not_reproducible']} not reproducible, {counts['no_object_failure']} without an "
-                f"object-level failure.", counts)
+                f"{counts['not_reproducible']} not reproducible, {counts['no_failure']} without a failure.", counts)
 
     def store_hard_cases(state: LoopState):
         records = json.loads((PROJECT_ROOT / state["generated_file"]).read_text(encoding="utf-8"))
@@ -335,13 +366,20 @@ def build_graph(store: Store):
 
     def freeze_heldout(state: LoopState):
         config, sel = state["config"], state["selection"]
+        device = config.get("device")
+        benchmark_id = config.get("benchmark_id") or f"{state['domain']}-v1"
         items = evaluation.build_heldout(state["domain"], state["run_id"], sel["conditions"], tuple(sel["band"]),
-                                         config["heldout_size"], run_dir(state["run_id"]))
+                                         config["heldout_size"], run_dir(state["run_id"]), benchmark_id=benchmark_id)
         store.save_heldout(state["run_id"], state["domain"], items)
         results = evaluation.evaluate_items(store, state["parent_model"], state["domain"], items,
-                                            progress(state["run_id"], "freeze_heldout", "held-out images scored"))
+                                            progress(state["run_id"], "freeze_heldout", "held-out images scored"),
+                                            device=device)
         stressed, clean = evaluation.split_sets(results)
-        before = {"stressed": perception.aggregate(stressed), "clean": perception.aggregate(clean)}
+        before = {
+            "stressed": perception.aggregate(stressed),
+            "clean": perception.aggregate(clean),
+            "fp_diagnostics": perception.aggregate_fp_diagnostics(stressed + clean),
+        }
         store.add_evaluation(state["run_id"], state["domain"], state["parent_model"], "heldout", before, results)
         failed = before["stressed"]["fn"] + before["clean"]["fn"]
         return ({"before": before},
@@ -377,29 +415,134 @@ def build_graph(store: Store):
     def prepare_dataset(state: LoopState):
         config = state["config"]
         cases = store.hard_cases(run_id=state["run_id"], approval="approved")
-        heldout = set(pools(state["domain"])["heldout"])
-        heldout_rel = {relpath(p) for p in heldout}
+        dom_pools = pools(state["domain"])
+        reserved_paths = {p for key in ("heldout", "calibration", "final_test") for p in dom_pools[key]}
+        reserved_rel = {relpath(p) for p in reserved_paths}
         heldout_sha = {i.get("sha256") for i in store.heldout(state["run_id"])}
         rng = random.Random(perception.derive_seed(state["run_id"], "replay"))
         related = sorted({PROJECT_ROOT / c["source_image"] for c in cases if c["origin"] == "related"})
-        pool = [p for p in split_images(state["domain"], "train") if p not in set(related)]
-        rng.shuffle(pool)
-        n_replay = max(len(related), int(round(len(cases) * config["replay_ratio"])))
-        replay = (related + pool)[:n_replay]
-        sources = {c["source_image"] for c in cases} | {relpath(p) for p in replay}
-        overlap = sorted(sources & heldout_rel)
-        sha_overlap = sorted({c["sha256"] for c in cases} & heldout_sha)
-        if overlap or sha_overlap:
-            raise RuntimeError(f"Leakage check failed: {len(overlap)} training sources / {len(sha_overlap)} "
-                               "images also appear in the held-out set")
-        info = training.write_dataset(state["domain"], run_dir(state["run_id"]) / "dataset", cases, replay)
-        dataset = {"hard_cases": info["hard_cases"], "replay": info["replay"], "total": info["total"],
+        hc_source_paths = {PROJECT_ROOT / c["source_image"] for c in cases}
+        train_pool = [p for p in split_images(state["domain"], "train")
+                      if p not in (hc_source_paths if config.get("class_balanced_replay") else set(related))]
+        negatives = [p for p in train_pool if not label_classes(state["domain"], p)]
+        positives = [p for p in train_pool if label_classes(state["domain"], p)]
+        rng.shuffle(negatives)
+        rng.shuffle(positives)
+        n_replay = max(1 if config.get("class_balanced_replay") else len(related),
+                       int(round(len(cases) * config["replay_ratio"])))
+        neg_frac = float(config.get("negative_replay_fraction", 0.1 if not config.get("class_balanced_replay") else 0.0))
+        n_neg = min(len(negatives), int(round(n_replay * neg_frac))) if (negatives and neg_frac > 0) else 0
+
+        # Multi-generation replay memory: when adapting a non-base model, retain prior verified hard cases
+        prior_cases: list[dict] = []
+        mg_frac = float(config.get("multigen_replay_fraction", 0.0) or 0.0)
+        if mg_frac > 0 and state["parent_model"] != f"{state['domain']}-base":
+            mg_target = max(1, int(round(len(cases) * mg_frac)))
+            promoted_runs = {m["run_id"] for m in store.models(state["domain"])
+                             if m["status"] in ("promoted", "base") and m.get("run_id")}
+            all_approved_mg = [c for c in store.hard_cases(domain=state["domain"], approval="approved")
+                               if c["run_id"] != state["run_id"]
+                               and c["source_image"] not in reserved_rel
+                               and (PROJECT_ROOT / c["image_path"]).is_file()]
+            # Prioritize previously recovered/promoted cases over cases from rejected runs
+            promoted_mg = [c for c in all_approved_mg
+                           if c.get("model_after") == state["parent_model"] or c["run_id"] in promoted_runs]
+            fallback_mg = [c for c in all_approved_mg if c not in promoted_mg]
+            rng.shuffle(promoted_mg)
+            rng.shuffle(fallback_mg)
+            seen_mg_seqs: set[str] = set()
+            for c in promoted_mg + fallback_mg:
+                seq = source_group(state["domain"], PROJECT_ROOT / c["source_image"])
+                if seq not in seen_mg_seqs:
+                    seen_mg_seqs.add(seq)
+                    prior_cases.append(c)
+                if len(prior_cases) >= mg_target:
+                    break
+
+        if config.get("class_balanced_replay") and positives:
+            by_cls: dict[int, list[Path]] = {}
+            cls_freq: dict[int, int] = {}
+            for p in positives:
+                for cid in label_classes(state["domain"], p):
+                    by_cls.setdefault(cid, []).append(p)
+                    cls_freq[cid] = cls_freq.get(cid, 0) + 1
+            rare_order = sorted(cls_freq, key=lambda c: cls_freq[c])
+            balanced, seen = [], set(negatives[:n_neg])
+            while n_neg + len(balanced) < n_replay:
+                progressed = False
+                for cid in rare_order:
+                    while by_cls[cid]:
+                        cand = by_cls[cid].pop()
+                        if cand not in seen:
+                            seen.add(cand)
+                            balanced.append(cand)
+                            progressed = True
+                            break
+                    if n_neg + len(balanced) >= n_replay:
+                        break
+                if not progressed:
+                    break
+            replay = (negatives[:n_neg] + balanced + positives)[:n_replay]
+        else:
+            replay = (related + negatives[:n_neg] + positives)[:n_replay]
+
+        all_cases = cases + prior_cases
+        repairs: list[str] = []
+        # Bounded automatic repair: if replay lacks rare classes present in positives, swap common-class tail
+        if config.get("class_balanced_replay") and positives and replay:
+            rep_cls_counts: dict[int, int] = {}
+            for p in replay:
+                for cid in label_classes(state["domain"], p):
+                    rep_cls_counts[cid] = rep_cls_counts.get(cid, 0) + 1
+            missing_rare = [cid for cid in sorted(get_domain(state["domain"]).class_names)
+                            if rep_cls_counts.get(cid, 0) == 0]
+            if missing_rare:
+                swapped = 0
+                rep_set = set(replay)
+                for cid in missing_rare:
+                    cand = next((p for p in positives if p not in rep_set and cid in label_classes(state["domain"], p)), None)
+                    if cand is not None and len(replay) > swapped:
+                        replay[-(swapped + 1)] = cand
+                        rep_set.add(cand)
+                        swapped += 1
+                if swapped:
+                    repairs.append(f"swapped {swapped} replay slots to cover missing classes {missing_rare[:swapped]}")
+
+        # Warn thresholds informed by Phase 4 (49-seq autonomous & 50-seq KD50) without rejecting valid runs
+        min_seq = int(config.get("min_unique_hc_sequences", 1))
+        warn_seq = int(config.get("warn_unique_hc_sequences", 40 if state["domain"] == "idd" else 5))
+        if len(all_cases) < 10:
+            min_seq, warn_seq = 1, 1  # small smoke runs
+        readiness = training.assess_dataset_readiness(
+            state["domain"], all_cases, replay, reserved_rel, heldout_sha,
+            min_unique_sequences=min_seq, warn_unique_sequences=warn_seq,
+        )
+        if repairs:
+            readiness["repairs"] = repairs
+            if readiness["status"] == "PASS":
+                readiness["status"] = "REPAIRED"
+        if readiness["status"] == "FAIL":
+            raise RuntimeError("Data-readiness gate failed: " + "; ".join(readiness["fatal_errors"]))
+
+        cal_val = list(dom_pools["calibration"][:min(12, len(dom_pools["calibration"]))])
+        info = training.write_dataset(state["domain"], run_dir(state["run_id"]) / "dataset", all_cases, replay,
+                                      val_images=cal_val)
+        hc_seqs = {source_group(state["domain"], PROJECT_ROOT / c["source_image"]) for c in all_cases}
+        rep_seqs = {source_group(state["domain"], p) for p in replay}
+        sources = {c["source_image"] for c in all_cases} | {relpath(p) for p in replay}
+        dataset = {"hard_cases": info["hard_cases"], "new_hard_cases": len(cases),
+                   "prior_gen_hard_cases": len(prior_cases), "replay": info["replay"],
+                   "val_images": info["val_images"], "negative_replay": n_neg, "total": info["total"],
+                   "unique_hc_sources": len({c["source_image"] for c in all_cases}),
+                   "unique_hc_sequences": len(hc_seqs), "unique_replay_sequences": len(rep_seqs),
+                   "unique_total_sequences": len(hc_seqs | rep_seqs),
+                   "readiness": readiness,
                    "config": relpath(info["config"]), "leakage_check": "passed",
-                   "heldout_images": len(heldout_rel), "training_sources": len(sources)}
+                   "heldout_images": len(reserved_rel), "training_sources": len(sources)}
         return ({"dataset": dataset},
-                f"Training set: {info['hard_cases']} approved hard cases + {info['replay']} clean replay images "
-                f"= {info['total']}. Leakage check passed: none of {len(sources)} training sources is among the "
-                f"{len(heldout_rel)} held-out images.", dataset)
+                f"Training set: {info['hard_cases']} hard cases ({len(hc_seqs)} sequences) + {info['replay']} clean "
+                f"replay = {info['total']} ({len(hc_seqs | rep_seqs)} total sequences). Readiness: {readiness['status']}.",
+                dataset)
 
     def retrain(state: LoopState):
         config, dom = state["config"], get_domain(state["domain"])
@@ -411,36 +554,70 @@ def build_graph(store: Store):
             store.add_event(state["run_id"], "epoch", "retrain", f"epoch {info['epoch']}/{info['epochs']}: {losses}",
                             info)
 
-        weights = training.finetune(PROJECT_ROOT / parent["path"], PROJECT_ROOT / state["dataset"]["config"], out,
-                                    epochs=config["epochs"], batch=config["batch"], lr0=config["lr0"],
-                                    seed=config["seed"], on_epoch=on_epoch, freeze=config.get("freeze", 0))
+        telemetry: dict[str, Any] = {}
+        kd_weight = float(config.get("kd_weight", 0.0) or 0.0)
+        if kd_weight > 0:
+            weights, kd_tel = continual.finetune_continual(
+                PROJECT_ROOT / parent["path"],
+                PROJECT_ROOT / state["dataset"]["config"],
+                out,
+                epochs=config["epochs"],
+                batch=config["batch"],
+                lr0=config["lr0"],
+                seed=config["seed"],
+                freeze=config.get("freeze", 0),
+                device=config.get("device"),
+                teacher_checkpoint=PROJECT_ROOT / parent["path"],
+                kd_weight=kd_weight,
+                kd_conf_thresh=float(config.get("kd_conf_thresh", 0.35)),
+                on_epoch=on_epoch,
+            )
+            telemetry.update(kd_tel)
+        else:
+            weights = training.finetune(PROJECT_ROOT / parent["path"], PROJECT_ROOT / state["dataset"]["config"], out,
+                                        epochs=config["epochs"], batch=config["batch"], lr0=config["lr0"],
+                                        seed=config["seed"], on_epoch=on_epoch, freeze=config.get("freeze", 0),
+                                        device=config.get("device"), telemetry_out=telemetry)
         version = f"{dom.key}-{state['run_id']}"
         target = ROOT / "models" / f"{version}.pt"
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(weights, target)
         model = store.register_model(version, dom.key, target, parent["version"], state["run_id"], "candidate")
         store.update_run(state["run_id"], candidate_model=version)
-        return ({"candidate_model": version},
+        kd_note = f", KD w={kd_weight}" if kd_weight > 0 else ""
+        return ({"candidate_model": version, "train_telemetry": telemetry},
                 f"Fine-tuned {parent['version']} for {config['epochs']} epochs on {state['dataset']['total']} images "
-                f"(lr {config['lr0']}, batch {config['batch']}, backbone layers frozen: {config.get('freeze', 0)}, one optimizer step per batch, CPU). Candidate {version} "
-                f"(SHA-256 {model['sha256'][:12]}…).", {"candidate": version})
+                f"(lr {config['lr0']}, batch {telemetry.get('actual_batch', telemetry.get('batch', config['batch']))}, "
+                f"backbone layers frozen: {config.get('freeze', 0)}{kd_note}, "
+                f"{telemetry.get('optimizer_steps', '?')} optimizer steps, "
+                f"device={telemetry.get('device', 'cpu')}, peak_mem={telemetry.get('peak_memory_mb', 0):.0f} MiB). "
+                f"Candidate {version} (SHA-256 {model['sha256'][:12]}…).",
+                {"candidate": version, "telemetry": telemetry})
 
     def regression_evaluation(state: LoopState):
+        device = (state.get("config") or {}).get("device")
         items = store.heldout(state["run_id"])
         results = evaluation.evaluate_items(store, state["candidate_model"], state["domain"], items,
                                             progress(state["run_id"], "regression_evaluation",
-                                                     "held-out images re-scored"))
+                                                     "held-out images re-scored"),
+                                            device=device)
         stressed, clean = evaluation.split_sets(results)
-        after = {"stressed": perception.aggregate(stressed), "clean": perception.aggregate(clean)}
+        after = {
+            "stressed": perception.aggregate(stressed),
+            "clean": perception.aggregate(clean),
+            "fp_diagnostics": perception.aggregate_fp_diagnostics(stressed + clean),
+        }
         store.add_evaluation(state["run_id"], state["domain"], state["candidate_model"], "heldout", after, results)
         before_results = store.evaluation(state["run_id"], state["parent_model"], "heldout")["objects"]
         b_stressed, b_clean = evaluation.split_sets(before_results)
         recovery = {"stressed": evaluation.compare(b_stressed, stressed), "clean": evaluation.compare(b_clean, clean),
                     "all": evaluation.compare(before_results, results)}
         verdict = evaluation.gate(state["before"]["stressed"], after["stressed"], state["before"]["clean"],
-                                  after["clean"], recovery["all"])
+                                  after["clean"], recovery["all"],
+                                  before_items=before_results, after_items=results)
         for case in store.hard_cases(run_id=state["run_id"], approval="approved"):
-            predictions = perception.predict(store, state["candidate_model"], PROJECT_ROOT / case["image_path"])
+            predictions = perception.predict(store, state["candidate_model"], PROJECT_ROOT / case["image_path"],
+                                             device=device)
             store.update_hard_case(case["case_id"], model_after=state["candidate_model"],
                                    pred_after={"predictions": predictions,
                                                "objects": perception.score(predictions, case["ground_truth"])["objects"],
@@ -472,6 +649,7 @@ def build_graph(store: Store):
             run_id, clean=state.get("clean", {}) and {k: state["clean"][k] for k in ("precision", "recall", "f1")},
             selection=state.get("selection"), n_generated=state.get("n_generated"), n_failing=state.get("n_failing"),
             n_verified=state.get("n_verified"), approval=state.get("approval"), dataset=state.get("dataset"),
+            train_telemetry=state.get("train_telemetry"),
             before=state.get("before"), after=state.get("after"), gate=state.get("gate"),
             recovery=state.get("recovery"), skip_reason=state.get("skip_reason"), error=state.get("error"),
             finished_at=now())

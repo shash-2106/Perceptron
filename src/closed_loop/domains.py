@@ -9,6 +9,7 @@ Training data only ever comes from the ``train`` split plus variants of the pick
 from __future__ import annotations
 
 import hashlib
+import os
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -89,12 +90,14 @@ DOMAINS: dict[str, Domain] = {
             Condition("occlusion", "Wiper occlusion", False,
                       "can hide objects, so labels may no longer be valid: test only, never used for training"),
         ),
-        defaults={"related_images": 24, "variant_seeds": 2, "heldout_size": 48, "epochs": 10, "batch": 8, "freeze": 10,
-                  "lr0": 0.002, "replay_ratio": 1.0, "max_conditions": 2},
+        defaults={"related_images": 50, "variant_seeds": 1, "heldout_size": 48, "epochs": 10, "batch": 8, "freeze": 10,
+                  "lr0": 0.001, "replay_ratio": 1.0, "max_conditions": 2, "device": "auto",
+                  "sequence_diverse": True, "class_balanced_replay": True, "kd_weight": 0.5, "kd_conf_thresh": 0.35,
+                  "negative_replay_fraction": 0.0, "multigen_replay_fraction": 0.25},
     ),
     "pcb": Domain(
-        key="pcb", title="PCB inspection", subtitle="DeepPCB · YOLOv8s", generator_domain="pcb",
-        dataset_config="configs/domain1_pcb.yaml", base_checkpoint="experiments/domain1_pcb/best.pt",
+        key="pcb", title="PCB inspection", subtitle="DeepPCB · YOLOv8m", generator_domain="pcb",
+        dataset_config="configs/domain1_deeppcb.yaml", base_checkpoint="experiments/domain1_pcb/best_trained_pcb.pt",
         object_word="defect",
         conditions=(
             Condition("lighting_variations", "Uneven lighting", True),
@@ -103,11 +106,13 @@ DOMAINS: dict[str, Domain] = {
             Condition("occlusion", "Dust contamination", False,
                       "particles can cover small defects, so labels may no longer be valid: test only"),
         ),
-        caveat="The PCB checkpoint was trained on a different PCB dataset (not DeepPCB); its DeepPCB "
-               "results therefore also reflect that dataset mismatch. DeepPCB pin-hole is mapped to "
-               "'Missing-hole'.",
+        caveat="Uses the verified DeepPCB YOLOv8m baseline (best_trained_pcb.pt) with DeepPCB's 6-class order "
+               "(open, short, mousebite, spur, copper, pin-hole). Historical IEEE-PCB checkpoint "
+               "experiments/domain1_pcb/best.pt is preserved separately.",
         defaults={"related_images": 24, "variant_seeds": 2, "heldout_size": 60, "epochs": 10, "batch": 8, "freeze": 10,
-                  "lr0": 0.002, "replay_ratio": 1.0, "max_conditions": 2},
+                  "lr0": 0.002, "replay_ratio": 1.0, "max_conditions": 2, "device": "auto",
+                  "sequence_diverse": False, "class_balanced_replay": False, "kd_weight": 0.0, "kd_conf_thresh": 0.35,
+                  "negative_replay_fraction": 0.1, "multigen_replay_fraction": 0.0},
     ),
 }
 
@@ -120,12 +125,13 @@ def get_domain(key: str) -> Domain:
 
 
 def relpath(path: Path | str) -> str:
-    return Path(path).resolve().relative_to(PROJECT_ROOT).as_posix()
+    p = Path(os.path.abspath(path))
+    return p.relative_to(PROJECT_ROOT).as_posix()
 
 
 def abspath(rel: str) -> Path:
-    path = (PROJECT_ROOT / rel).resolve()
-    if PROJECT_ROOT not in path.parents:
+    path = Path(os.path.abspath(PROJECT_ROOT / rel))
+    if PROJECT_ROOT not in path.parents and path != PROJECT_ROOT:
         raise ValueError(f"Path escapes the project: {rel}")
     return path
 
@@ -140,6 +146,18 @@ def _key(path: Path) -> str:
     return hashlib.sha1(path.name.encode("utf-8")).hexdigest()
 
 
+def _group_key(group: str) -> str:
+    return hashlib.sha1(group.encode("utf-8")).hexdigest()
+
+
+def source_group(domain: str, path: Path) -> str:
+    """Group identifier for leakage prevention (e.g. driving sequence ID in IDD-AW)."""
+    if domain == "idd":
+        parts = path.stem.split("_")
+        return "_".join(parts[:2]) if len(parts) >= 2 else path.stem
+    return path.stem
+
+
 @lru_cache(maxsize=None)
 def split_images(domain: str, split: str) -> tuple[Path, ...]:
     root = get_domain(domain).split_dir(split)
@@ -148,10 +166,74 @@ def split_images(domain: str, split: str) -> tuple[Path, ...]:
 
 
 @lru_cache(maxsize=None)
+def partitions(domain: str) -> dict[str, tuple[Path, ...]]:
+    """Disjoint, group-aware partitions: train, calibration, promotion_val, final_test, probe."""
+    val_imgs = split_images(domain, "val")
+    groups: dict[str, list[Path]] = {}
+    for p in val_imgs:
+        groups.setdefault(source_group(domain, p), []).append(p)
+    ordered_groups = [groups[g] for g in sorted(groups, key=_group_key)]
+
+    total = len(val_imgs)
+    cal_target = max(1, int(round(total * 0.15)))
+    prom_target = max(1, int(round(total * 0.25)))
+    test_target = max(1, int(round(total * 0.15)))
+
+    cal, prom, final_test, probe = [], [], [], []
+    for grp in ordered_groups:
+        if len(cal) < cal_target:
+            cal.extend(grp)
+        elif len(prom) < prom_target:
+            prom.extend(grp)
+        elif len(final_test) < test_target:
+            final_test.extend(grp)
+        else:
+            probe.extend(grp)
+
+    return {
+        "train": split_images(domain, "train"),
+        "calibration": tuple(sorted(cal, key=lambda p: p.name)),
+        "promotion_val": tuple(sorted(prom, key=lambda p: p.name)),
+        "final_test": tuple(sorted(final_test, key=lambda p: p.name)),
+        "probe": tuple(sorted(probe, key=lambda p: p.name)),
+    }
+
+
+@lru_cache(maxsize=None)
 def pools(domain: str) -> dict[str, tuple[Path, ...]]:
-    ordered = sorted(split_images(domain, "val"), key=_key)
-    cut = int(len(ordered) * HELDOUT_FRACTION)
-    return {"heldout": tuple(ordered[:cut]), "probe": tuple(sorted(ordered[cut:], key=lambda p: p.name))}
+    parts = partitions(domain)
+    return {
+        "heldout": parts["promotion_val"],
+        "probe": parts["probe"],
+        "calibration": parts["calibration"],
+        "final_test": parts["final_test"],
+    }
+
+
+def audit_partition_leakage(domain: str) -> dict:
+    """Verify zero image, symlink-target, and source-group overlap across all partitions."""
+    parts = partitions(domain)
+    names = list(parts.keys())
+    overlaps = {}
+    for i, a in enumerate(names):
+        a_paths = set(parts[a])
+        a_resolved = {p.resolve() for p in parts[a]}
+        a_groups = {source_group(domain, p) for p in parts[a]}
+        for b in names[i + 1:]:
+            b_paths = set(parts[b])
+            b_resolved = {p.resolve() for p in parts[b]}
+            b_groups = {source_group(domain, p) for p in parts[b]}
+            p_ov = len(a_paths & b_paths)
+            r_ov = len(a_resolved & b_resolved)
+            g_ov = len(a_groups & b_groups)
+            if p_ov or r_ov or g_ov:
+                overlaps[f"{a}_vs_{b}"] = {"path": p_ov, "resolved": r_ov, "group": g_ov}
+    return {
+        "domain": domain,
+        "counts": {k: len(v) for k, v in parts.items()},
+        "overlaps": overlaps,
+        "clean": not overlaps,
+    }
 
 
 def read_labels(domain: str, image: Path, size: tuple[int, int]) -> list[dict]:

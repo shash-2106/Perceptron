@@ -1,0 +1,80 @@
+{
+    "experiment": {
+        "name": "pcb_baseline",
+        "timestamp": "2026-11-09T14:11:59.541652+00:00",
+        "domain": "domain1_pcb",
+        "split": "val"
+    },
+    "artifacts": {
+        "weights": "/Users/shash/Downloads/5th_el/Perceptron/runs/detect/experiments/domain1_pcb/baseline_run/weights/best.pt",
+        "weights_sha256": "7d4eb168084a1acace29c842019eb0bc5c3820cfb1be0beff79f2365d21e0f82",
+        "data_config": "/Users/shash/Downloads/5th_el/Perceptron/configs/domain1_pcb.yaml",
+        "data_config_sha256": "a334bb8d8818e64a87a76cb7d729584d8731d0fd5d13724b1854b4ae4a6f8ad1",
+        "dataset_root": "data/processed/pcb"
+    },
+    "evaluation": {
+        "imgsz": 640,
+        "batch": 16,
+        "device": "cpu"
+    },
+    "environment": {
+        "python": "3.11.15",
+        "torch": "2.2.2",
+        "ultralytics": "8.4.203"
+    },
+    "metrics": {
+        "weights": "/Users/shash/Downloads/5th_el/Perceptron/runs/detect/experiments/domain1_pcb/baseline_run/weights/best.pt",
+        "data_config": "/Users/shash/Downloads/5th_el/Perceptron/configs/domain1_pcb.yaml",
+        "split": "val",
+        "overall": {
+            "precision": 0.883410143834933,
+            "recall": 0.8309651612457095,
+            "mAP50": 0.8649323348046888,
+            "mAP50_95": 0.25850746682398057
+        },
+        "per_class": {
+            "open": {
+                "class_id": 0,
+                "precision": 0.8693489980182489,
+                "recall": 0.7549377624618822,
+                "mAP50": 0.8114208460858721,
+                "mAP50_95": 0.2733220318362993
+            },
+            "short": {
+                "class_id": 1,
+                "precision": 0.9081205161939682,
+                "recall": 0.7752038587113192,
+                "mAP50": 0.8418525527387226,
+                "mAP50_95": 0.28597935697536647
+            },
+            "mousebite": {
+                "class_id": 2,
+                "precision": 0.8651543468651497,
+                "recall": 0.880320572174649,
+                "mAP50": 0.8625977488070147,
+                "mAP50_95": 0.2366476213982375
+            },
+            "spur": {
+                "class_id": 3,
+                "precision": 0.888777844094285,
+                "recall": 0.7659142509656997,
+                "mAP50": 0.8110833197976999,
+                "mAP50_95": 0.19889819452064567
+            },
+            "copper": {
+                "class_id": 4,
+                "precision": 0.9397456445813497,
+                "recall": 0.8969145231607066,
+                "mAP50": 0.9404989980482524,
+                "mAP50_95": 0.2509751043462843
+            },
+            "pin-hole": {
+                "class_id": 5,
+                "precision": 0.8293135132565966,
+                "recall": 0.9125,
+                "mAP50": 0.9221405433505704,
+                "mAP50_95": 0.3052224918670504
+            }
+        }
+    }
+}

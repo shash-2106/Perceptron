@@ -1,0 +1,83 @@
+{
+  "kind": "controlled_reproduction",
+  "run_id": "idd-repro-kd50",
+  "repro_clean_f1": 0.696,
+  "repro_stressed_f1": 0.6677,
+  "repro_gate": "PASS",
+  "ref_clean_f1": 0.696,
+  "ref_stressed_f1": 0.6677,
+  "ref_gate": "PASS",
+  "checkpoint_delta_vs_ref": {
+    "total_tensors": 475,
+    "changed_tensors": 0,
+    "weight_l2_delta": 0.0,
+    "batchnorm_stat_l2_delta": 0.0
+  },
+  "train_telemetry": {
+    "device": "mps",
+    "batch": 8,
+    "nbs": 8,
+    "optimizer": "SGD",
+    "lr0": 0.001,
+    "freeze": 10,
+    "epochs": 10,
+    "kd_enabled": true,
+    "kd_weight": 0.5,
+    "kd_conf_thresh": 0.35,
+    "kd_epoch_logs": [
+      {
+        "epoch": 1,
+        "kd_loss": 0.09484,
+        "kd_anchors": 2418
+      },
+      {
+        "epoch": 2,
+        "kd_loss": 0.10645,
+        "kd_anchors": 2370
+      },
+      {
+        "epoch": 3,
+        "kd_loss": 0.10777,
+        "kd_anchors": 2537
+      },
+      {
+        "epoch": 4,
+        "kd_loss": 0.11409,
+        "kd_anchors": 2481
+      },
+      {
+        "epoch": 5,
+        "kd_loss": 0.11235,
+        "kd_anchors": 2547
+      },
+      {
+        "epoch": 6,
+        "kd_loss": 0.11263,
+        "kd_anchors": 2484
+      },
+      {
+        "epoch": 7,
+        "kd_loss": 0.11942,
+        "kd_anchors": 2479
+      },
+      {
+        "epoch": 8,
+        "kd_loss": 0.11913,
+        "kd_anchors": 2595
+      },
+      {
+        "epoch": 9,
+        "kd_loss": 0.11675,
+        "kd_anchors": 2535
+      },
+      {
+        "epoch": 10,
+        "kd_loss": 0.11856,
+        "kd_anchors": 2500
+      }
+    ],
+    "optimizer_steps": 130,
+    "runtime_seconds": 167.052,
+    "peak_memory_mb": 958.61
+  }
+}

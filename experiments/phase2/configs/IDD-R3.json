@@ -1,0 +1,12 @@
+{
+  "job_id": "IDD-R3",
+  "replay_ratio": 2.0,
+  "neg_fraction": 0.15,
+  "epochs": 10,
+  "batch": 8,
+  "lr0": 0.002,
+  "freeze": 10,
+  "desc": "FP-aware + negative background replay",
+  "n_cases": 24,
+  "device": "mps"
+}

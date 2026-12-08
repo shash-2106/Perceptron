@@ -1,0 +1,1054 @@
+{
+  "job_id": "IDD-P3-4",
+  "description": "Diverse multi-seq HC + class-balanced replay (2:1), lr0=0.0005, freeze=15, BN frozen",
+  "domain": "idd",
+  "model": "idd-idd-p3-4",
+  "checkpoint_path": "experiments/phase3/runs/IDD-P3-4/train/weights/last.pt",
+  "checkpoint_sha256": "cfa2b9c83faa7af935bcec4bd9ef15ed49f64c596f819ebe426af63239dde578",
+  "dataset": {
+    "hard_cases": 20,
+    "hard_case_sequences": 6,
+    "replay": 48,
+    "val_images": 12
+  },
+  "train_telemetry": {
+    "device": "mps",
+    "actual_batch": 8,
+    "nbs": 8,
+    "optimizer": "SGD",
+    "lr0": 0.0005,
+    "freeze": 15,
+    "bn_freeze": true,
+    "epochs": 10,
+    "optimizer_steps": 90,
+    "runtime_seconds": 142.964,
+    "peak_memory_mb": 2027.53
+  },
+  "parameter_delta": {
+    "total_tensors": 475,
+    "changed_tensors": 107,
+    "weight_l2_delta": 0.364879,
+    "batchnorm_stat_l2_delta": 1.900721
+  },
+  "clean_ultralytics_map": {
+    "precision": 0.8324,
+    "recall": 0.6174,
+    "mAP50": 0.719,
+    "mAP50_95": 0.5391
+  },
+  "fixed_eval": {
+    "model": "idd-idd-p3-4",
+    "operating_point": {
+      "conf": 0.25,
+      "nms_iou": 0.45
+    },
+    "overall": {
+      "images": 192,
+      "objects": 996,
+      "tp": 581,
+      "fp": 205,
+      "fn": 415,
+      "precision": 0.7391857506361323,
+      "recall": 0.5833333333333334,
+      "f1": 0.6520763187429854,
+      "by_class": {
+        "auto_rickshaw": {
+          "correct": 9,
+          "objects": 20,
+          "recall": 0.45
+        },
+        "bus": {
+          "correct": 73,
+          "objects": 76,
+          "recall": 0.9605263157894737
+        },
+        "car": {
+          "correct": 223,
+          "objects": 268,
+          "recall": 0.832089552238806
+        },
+        "motorcycle": {
+          "correct": 76,
+          "objects": 156,
+          "recall": 0.48717948717948717
+        },
+        "person": {
+          "correct": 89,
+          "objects": 276,
+          "recall": 0.322463768115942
+        },
+        "rider": {
+          "correct": 43,
+          "objects": 116,
+          "recall": 0.3706896551724138
+        },
+        "truck": {
+          "correct": 68,
+          "objects": 84,
+          "recall": 0.8095238095238095
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "tp": 155,
+          "fp": 58,
+          "fn": 94,
+          "precision": 0.7276995305164319,
+          "recall": 0.6224899598393574,
+          "f1": 0.670995670995671
+        },
+        "fog": {
+          "tp": 137,
+          "fp": 46,
+          "fn": 112,
+          "precision": 0.7486338797814208,
+          "recall": 0.5502008032128514,
+          "f1": 0.6342592592592593
+        },
+        "low_light": {
+          "tp": 130,
+          "fp": 47,
+          "fn": 119,
+          "precision": 0.7344632768361582,
+          "recall": 0.5220883534136547,
+          "f1": 0.6103286384976526
+        },
+        "rain": {
+          "tp": 159,
+          "fp": 54,
+          "fn": 90,
+          "precision": 0.7464788732394366,
+          "recall": 0.6385542168674698,
+          "f1": 0.6883116883116883
+        }
+      }
+    },
+    "clean": {
+      "images": 48,
+      "objects": 249,
+      "tp": 155,
+      "fp": 58,
+      "fn": 94,
+      "precision": 0.7276995305164319,
+      "recall": 0.6224899598393574,
+      "f1": 0.670995670995671,
+      "by_class": {
+        "auto_rickshaw": {
+          "correct": 2,
+          "objects": 5,
+          "recall": 0.4
+        },
+        "bus": {
+          "correct": 18,
+          "objects": 19,
+          "recall": 0.9473684210526315
+        },
+        "car": {
+          "correct": 58,
+          "objects": 67,
+          "recall": 0.8656716417910447
+        },
+        "motorcycle": {
+          "correct": 21,
+          "objects": 39,
+          "recall": 0.5384615384615384
+        },
+        "person": {
+          "correct": 26,
+          "objects": 69,
+          "recall": 0.37681159420289856
+        },
+        "rider": {
+          "correct": 12,
+          "objects": 29,
+          "recall": 0.41379310344827586
+        },
+        "truck": {
+          "correct": 18,
+          "objects": 21,
+          "recall": 0.8571428571428571
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "tp": 155,
+          "fp": 58,
+          "fn": 94,
+          "precision": 0.7276995305164319,
+          "recall": 0.6224899598393574,
+          "f1": 0.670995670995671
+        }
+      }
+    },
+    "stressed": {
+      "images": 144,
+      "objects": 747,
+      "tp": 426,
+      "fp": 147,
+      "fn": 321,
+      "precision": 0.743455497382199,
+      "recall": 0.570281124497992,
+      "f1": 0.6454545454545455,
+      "by_class": {
+        "auto_rickshaw": {
+          "correct": 7,
+          "objects": 15,
+          "recall": 0.4666666666666667
+        },
+        "bus": {
+          "correct": 55,
+          "objects": 57,
+          "recall": 0.9649122807017544
+        },
+        "car": {
+          "correct": 165,
+          "objects": 201,
+          "recall": 0.8208955223880597
+        },
+        "motorcycle": {
+          "correct": 55,
+          "objects": 117,
+          "recall": 0.4700854700854701
+        },
+        "person": {
+          "correct": 63,
+          "objects": 207,
+          "recall": 0.30434782608695654
+        },
+        "rider": {
+          "correct": 31,
+          "objects": 87,
+          "recall": 0.3563218390804598
+        },
+        "truck": {
+          "correct": 50,
+          "objects": 63,
+          "recall": 0.7936507936507936
+        }
+      },
+      "by_condition": {
+        "fog": {
+          "tp": 137,
+          "fp": 46,
+          "fn": 112,
+          "precision": 0.7486338797814208,
+          "recall": 0.5502008032128514,
+          "f1": 0.6342592592592593
+        },
+        "low_light": {
+          "tp": 130,
+          "fp": 47,
+          "fn": 119,
+          "precision": 0.7344632768361582,
+          "recall": 0.5220883534136547,
+          "f1": 0.6103286384976526
+        },
+        "rain": {
+          "tp": 159,
+          "fp": 54,
+          "fn": 90,
+          "precision": 0.7464788732394366,
+          "recall": 0.6385542168674698,
+          "f1": 0.6883116883116883
+        }
+      }
+    },
+    "by_severity": {
+      "clean": {
+        "tp": 155,
+        "fp": 58,
+        "fn": 94,
+        "precision": 0.7276995305164319,
+        "recall": 0.6224899598393574,
+        "f1": 0.670995670995671
+      },
+      "high": {
+        "tp": 159,
+        "fp": 49,
+        "fn": 89,
+        "precision": 0.7644230769230769,
+        "recall": 0.6411290322580645,
+        "f1": 0.6973684210526315
+      },
+      "low": {
+        "tp": 33,
+        "fp": 2,
+        "fn": 23,
+        "precision": 0.9428571428571428,
+        "recall": 0.5892857142857143,
+        "f1": 0.7252747252747253
+      },
+      "medium": {
+        "tp": 234,
+        "fp": 96,
+        "fn": 209,
+        "precision": 0.7090909090909091,
+        "recall": 0.5282167042889391,
+        "f1": 0.6054333764553687
+      }
+    },
+    "by_source_group": {
+      "FOG_105": {
+        "tp": 536,
+        "fp": 181,
+        "fn": 404,
+        "precision": 0.7475592747559274,
+        "recall": 0.5702127659574469,
+        "f1": 0.6469523234761617
+      },
+      "FOG_56": {
+        "tp": 45,
+        "fp": 24,
+        "fn": 11,
+        "precision": 0.6521739130434783,
+        "recall": 0.8035714285714286,
+        "f1": 0.72
+      }
+    },
+    "fp_diagnostics": {
+      "total_fp": 205,
+      "by_type": {
+        "background_hallucination": 104,
+        "class_confusion": 46,
+        "duplicate_detection": 33,
+        "localization_error": 22
+      },
+      "by_condition": {
+        "clean": {
+          "background_hallucination": 30,
+          "class_confusion": 13,
+          "duplicate_detection": 8,
+          "localization_error": 7,
+          "total": 58
+        },
+        "fog": {
+          "background_hallucination": 21,
+          "class_confusion": 14,
+          "duplicate_detection": 7,
+          "localization_error": 4,
+          "total": 46
+        },
+        "low_light": {
+          "background_hallucination": 26,
+          "class_confusion": 10,
+          "duplicate_detection": 7,
+          "localization_error": 4,
+          "total": 47
+        },
+        "rain": {
+          "background_hallucination": 27,
+          "class_confusion": 9,
+          "duplicate_detection": 11,
+          "localization_error": 7,
+          "total": 54
+        }
+      },
+      "by_severity": {
+        "high": {
+          "background_hallucination": 23,
+          "class_confusion": 13,
+          "duplicate_detection": 12,
+          "localization_error": 1,
+          "total": 49
+        },
+        "low": {
+          "background_hallucination": 32,
+          "class_confusion": 13,
+          "duplicate_detection": 8,
+          "localization_error": 7,
+          "total": 60
+        },
+        "medium": {
+          "background_hallucination": 49,
+          "class_confusion": 20,
+          "duplicate_detection": 13,
+          "localization_error": 14,
+          "total": 96
+        }
+      },
+      "by_predicted_class": {
+        "auto_rickshaw": {
+          "background_hallucination": 3,
+          "class_confusion": 1,
+          "duplicate_detection": 1,
+          "total": 5
+        },
+        "bus": {
+          "background_hallucination": 12,
+          "class_confusion": 5,
+          "duplicate_detection": 3,
+          "total": 20
+        },
+        "car": {
+          "background_hallucination": 43,
+          "class_confusion": 6,
+          "duplicate_detection": 10,
+          "total": 59
+        },
+        "motorcycle": {
+          "background_hallucination": 9,
+          "class_confusion": 3,
+          "duplicate_detection": 1,
+          "localization_error": 7,
+          "total": 20
+        },
+        "person": {
+          "background_hallucination": 17,
+          "class_confusion": 4,
+          "localization_error": 15,
+          "total": 36
+        },
+        "rider": {
+          "background_hallucination": 3,
+          "class_confusion": 7,
+          "duplicate_detection": 2,
+          "total": 12
+        },
+        "truck": {
+          "background_hallucination": 17,
+          "class_confusion": 20,
+          "duplicate_detection": 16,
+          "total": 53
+        }
+      },
+      "by_confidence": {
+        "0.35-0.50": {
+          "background_hallucination": 37,
+          "class_confusion": 20,
+          "duplicate_detection": 12,
+          "localization_error": 7,
+          "total": 76
+        },
+        "0.50-0.75": {
+          "background_hallucination": 22,
+          "class_confusion": 11,
+          "duplicate_detection": 11,
+          "localization_error": 6,
+          "total": 50
+        },
+        "<0.35": {
+          "background_hallucination": 39,
+          "class_confusion": 14,
+          "duplicate_detection": 9,
+          "localization_error": 9,
+          "total": 71
+        },
+        ">=0.75": {
+          "background_hallucination": 6,
+          "class_confusion": 1,
+          "duplicate_detection": 1,
+          "total": 8
+        }
+      }
+    },
+    "latency_ms": {
+      "mean": 89.45,
+      "median": 85.75,
+      "p95": 111.67
+    },
+    "confidence_distribution": {
+      "true_positives": {
+        "count": 581,
+        "mean": 0.733,
+        "median": 0.7722,
+        "p10": 0.4529,
+        "p90": 0.9293
+      },
+      "false_positives": {
+        "count": 205,
+        "mean": 0.4321,
+        "median": 0.4077,
+        "p10": 0.2755,
+        "p90": 0.6295
+      }
+    }
+  },
+  "calibration_best_op": {
+    "conf": 0.25,
+    "nms_iou": 0.45,
+    "tp": 695,
+    "fp": 287,
+    "fn": 1213,
+    "precision": 0.7077393075356415,
+    "recall": 0.3642557651991614,
+    "f1": 0.4809688581314879,
+    "fp_by_type": {
+      "background_hallucination": 149,
+      "class_confusion": 53,
+      "duplicate_detection": 46,
+      "localization_error": 39
+    }
+  },
+  "calibrated_eval": {
+    "model": "idd-idd-p3-4",
+    "operating_point": {
+      "conf": 0.25,
+      "nms_iou": 0.45
+    },
+    "overall": {
+      "images": 192,
+      "objects": 996,
+      "tp": 581,
+      "fp": 205,
+      "fn": 415,
+      "precision": 0.7391857506361323,
+      "recall": 0.5833333333333334,
+      "f1": 0.6520763187429854,
+      "by_class": {
+        "auto_rickshaw": {
+          "correct": 9,
+          "objects": 20,
+          "recall": 0.45
+        },
+        "bus": {
+          "correct": 73,
+          "objects": 76,
+          "recall": 0.9605263157894737
+        },
+        "car": {
+          "correct": 223,
+          "objects": 268,
+          "recall": 0.832089552238806
+        },
+        "motorcycle": {
+          "correct": 76,
+          "objects": 156,
+          "recall": 0.48717948717948717
+        },
+        "person": {
+          "correct": 89,
+          "objects": 276,
+          "recall": 0.322463768115942
+        },
+        "rider": {
+          "correct": 43,
+          "objects": 116,
+          "recall": 0.3706896551724138
+        },
+        "truck": {
+          "correct": 68,
+          "objects": 84,
+          "recall": 0.8095238095238095
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "tp": 155,
+          "fp": 58,
+          "fn": 94,
+          "precision": 0.7276995305164319,
+          "recall": 0.6224899598393574,
+          "f1": 0.670995670995671
+        },
+        "fog": {
+          "tp": 137,
+          "fp": 46,
+          "fn": 112,
+          "precision": 0.7486338797814208,
+          "recall": 0.5502008032128514,
+          "f1": 0.6342592592592593
+        },
+        "low_light": {
+          "tp": 130,
+          "fp": 47,
+          "fn": 119,
+          "precision": 0.7344632768361582,
+          "recall": 0.5220883534136547,
+          "f1": 0.6103286384976526
+        },
+        "rain": {
+          "tp": 159,
+          "fp": 54,
+          "fn": 90,
+          "precision": 0.7464788732394366,
+          "recall": 0.6385542168674698,
+          "f1": 0.6883116883116883
+        }
+      }
+    },
+    "clean": {
+      "images": 48,
+      "objects": 249,
+      "tp": 155,
+      "fp": 58,
+      "fn": 94,
+      "precision": 0.7276995305164319,
+      "recall": 0.6224899598393574,
+      "f1": 0.670995670995671,
+      "by_class": {
+        "auto_rickshaw": {
+          "correct": 2,
+          "objects": 5,
+          "recall": 0.4
+        },
+        "bus": {
+          "correct": 18,
+          "objects": 19,
+          "recall": 0.9473684210526315
+        },
+        "car": {
+          "correct": 58,
+          "objects": 67,
+          "recall": 0.8656716417910447
+        },
+        "motorcycle": {
+          "correct": 21,
+          "objects": 39,
+          "recall": 0.5384615384615384
+        },
+        "person": {
+          "correct": 26,
+          "objects": 69,
+          "recall": 0.37681159420289856
+        },
+        "rider": {
+          "correct": 12,
+          "objects": 29,
+          "recall": 0.41379310344827586
+        },
+        "truck": {
+          "correct": 18,
+          "objects": 21,
+          "recall": 0.8571428571428571
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "tp": 155,
+          "fp": 58,
+          "fn": 94,
+          "precision": 0.7276995305164319,
+          "recall": 0.6224899598393574,
+          "f1": 0.670995670995671
+        }
+      }
+    },
+    "stressed": {
+      "images": 144,
+      "objects": 747,
+      "tp": 426,
+      "fp": 147,
+      "fn": 321,
+      "precision": 0.743455497382199,
+      "recall": 0.570281124497992,
+      "f1": 0.6454545454545455,
+      "by_class": {
+        "auto_rickshaw": {
+          "correct": 7,
+          "objects": 15,
+          "recall": 0.4666666666666667
+        },
+        "bus": {
+          "correct": 55,
+          "objects": 57,
+          "recall": 0.9649122807017544
+        },
+        "car": {
+          "correct": 165,
+          "objects": 201,
+          "recall": 0.8208955223880597
+        },
+        "motorcycle": {
+          "correct": 55,
+          "objects": 117,
+          "recall": 0.4700854700854701
+        },
+        "person": {
+          "correct": 63,
+          "objects": 207,
+          "recall": 0.30434782608695654
+        },
+        "rider": {
+          "correct": 31,
+          "objects": 87,
+          "recall": 0.3563218390804598
+        },
+        "truck": {
+          "correct": 50,
+          "objects": 63,
+          "recall": 0.7936507936507936
+        }
+      },
+      "by_condition": {
+        "fog": {
+          "tp": 137,
+          "fp": 46,
+          "fn": 112,
+          "precision": 0.7486338797814208,
+          "recall": 0.5502008032128514,
+          "f1": 0.6342592592592593
+        },
+        "low_light": {
+          "tp": 130,
+          "fp": 47,
+          "fn": 119,
+          "precision": 0.7344632768361582,
+          "recall": 0.5220883534136547,
+          "f1": 0.6103286384976526
+        },
+        "rain": {
+          "tp": 159,
+          "fp": 54,
+          "fn": 90,
+          "precision": 0.7464788732394366,
+          "recall": 0.6385542168674698,
+          "f1": 0.6883116883116883
+        }
+      }
+    },
+    "by_severity": {
+      "clean": {
+        "tp": 155,
+        "fp": 58,
+        "fn": 94,
+        "precision": 0.7276995305164319,
+        "recall": 0.6224899598393574,
+        "f1": 0.670995670995671
+      },
+      "high": {
+        "tp": 159,
+        "fp": 49,
+        "fn": 89,
+        "precision": 0.7644230769230769,
+        "recall": 0.6411290322580645,
+        "f1": 0.6973684210526315
+      },
+      "low": {
+        "tp": 33,
+        "fp": 2,
+        "fn": 23,
+        "precision": 0.9428571428571428,
+        "recall": 0.5892857142857143,
+        "f1": 0.7252747252747253
+      },
+      "medium": {
+        "tp": 234,
+        "fp": 96,
+        "fn": 209,
+        "precision": 0.7090909090909091,
+        "recall": 0.5282167042889391,
+        "f1": 0.6054333764553687
+      }
+    },
+    "by_source_group": {
+      "FOG_105": {
+        "tp": 536,
+        "fp": 181,
+        "fn": 404,
+        "precision": 0.7475592747559274,
+        "recall": 0.5702127659574469,
+        "f1": 0.6469523234761617
+      },
+      "FOG_56": {
+        "tp": 45,
+        "fp": 24,
+        "fn": 11,
+        "precision": 0.6521739130434783,
+        "recall": 0.8035714285714286,
+        "f1": 0.72
+      }
+    },
+    "fp_diagnostics": {
+      "total_fp": 205,
+      "by_type": {
+        "background_hallucination": 104,
+        "class_confusion": 46,
+        "duplicate_detection": 33,
+        "localization_error": 22
+      },
+      "by_condition": {
+        "clean": {
+          "background_hallucination": 30,
+          "class_confusion": 13,
+          "duplicate_detection": 8,
+          "localization_error": 7,
+          "total": 58
+        },
+        "fog": {
+          "background_hallucination": 21,
+          "class_confusion": 14,
+          "duplicate_detection": 7,
+          "localization_error": 4,
+          "total": 46
+        },
+        "low_light": {
+          "background_hallucination": 26,
+          "class_confusion": 10,
+          "duplicate_detection": 7,
+          "localization_error": 4,
+          "total": 47
+        },
+        "rain": {
+          "background_hallucination": 27,
+          "class_confusion": 9,
+          "duplicate_detection": 11,
+          "localization_error": 7,
+          "total": 54
+        }
+      },
+      "by_severity": {
+        "high": {
+          "background_hallucination": 23,
+          "class_confusion": 13,
+          "duplicate_detection": 12,
+          "localization_error": 1,
+          "total": 49
+        },
+        "low": {
+          "background_hallucination": 32,
+          "class_confusion": 13,
+          "duplicate_detection": 8,
+          "localization_error": 7,
+          "total": 60
+        },
+        "medium": {
+          "background_hallucination": 49,
+          "class_confusion": 20,
+          "duplicate_detection": 13,
+          "localization_error": 14,
+          "total": 96
+        }
+      },
+      "by_predicted_class": {
+        "auto_rickshaw": {
+          "background_hallucination": 3,
+          "class_confusion": 1,
+          "duplicate_detection": 1,
+          "total": 5
+        },
+        "bus": {
+          "background_hallucination": 12,
+          "class_confusion": 5,
+          "duplicate_detection": 3,
+          "total": 20
+        },
+        "car": {
+          "background_hallucination": 43,
+          "class_confusion": 6,
+          "duplicate_detection": 10,
+          "total": 59
+        },
+        "motorcycle": {
+          "background_hallucination": 9,
+          "class_confusion": 3,
+          "duplicate_detection": 1,
+          "localization_error": 7,
+          "total": 20
+        },
+        "person": {
+          "background_hallucination": 17,
+          "class_confusion": 4,
+          "localization_error": 15,
+          "total": 36
+        },
+        "rider": {
+          "background_hallucination": 3,
+          "class_confusion": 7,
+          "duplicate_detection": 2,
+          "total": 12
+        },
+        "truck": {
+          "background_hallucination": 17,
+          "class_confusion": 20,
+          "duplicate_detection": 16,
+          "total": 53
+        }
+      },
+      "by_confidence": {
+        "0.35-0.50": {
+          "background_hallucination": 37,
+          "class_confusion": 20,
+          "duplicate_detection": 12,
+          "localization_error": 7,
+          "total": 76
+        },
+        "0.50-0.75": {
+          "background_hallucination": 22,
+          "class_confusion": 11,
+          "duplicate_detection": 11,
+          "localization_error": 6,
+          "total": 50
+        },
+        "<0.35": {
+          "background_hallucination": 39,
+          "class_confusion": 14,
+          "duplicate_detection": 9,
+          "localization_error": 9,
+          "total": 71
+        },
+        ">=0.75": {
+          "background_hallucination": 6,
+          "class_confusion": 1,
+          "duplicate_detection": 1,
+          "total": 8
+        }
+      }
+    },
+    "latency_ms": {
+      "mean": 88.09,
+      "median": 86.24,
+      "p95": 110.36
+    },
+    "confidence_distribution": {
+      "true_positives": {
+        "count": 581,
+        "mean": 0.733,
+        "median": 0.7722,
+        "p10": 0.4529,
+        "p90": 0.9293
+      },
+      "false_positives": {
+        "count": 205,
+        "mean": 0.4321,
+        "median": 0.4077,
+        "p10": 0.2755,
+        "p90": 0.6295
+      }
+    }
+  },
+  "recovery": {
+    "cases": 996,
+    "previously_failed": 424,
+    "recovered": 26,
+    "remaining": 398,
+    "newly_broken": 17,
+    "kept": 555,
+    "recovered_pct": 6.132075471698113
+  },
+  "gate": {
+    "status": "FAIL",
+    "legacy_status": "FAIL",
+    "expanded_status": "FAIL",
+    "checks": [
+      {
+        "name": "stressed_f1_gain",
+        "value": -0.0067,
+        "limit": 0.01,
+        "passed": false,
+        "text": "held-out stressed F1 0.652 -> 0.645"
+      },
+      {
+        "name": "recovered_exceeds_newly_broken",
+        "value": 9,
+        "limit": 0,
+        "passed": true,
+        "text": "recovered 26 vs newly broken 17 held-out cases (clean + stressed)"
+      },
+      {
+        "name": "clean_recall_drop",
+        "value": -0.012,
+        "limit": 0.02,
+        "passed": true,
+        "text": "clean held-out recall 0.610 -> 0.622"
+      },
+      {
+        "name": "clean_precision_drop",
+        "value": 0.0285,
+        "limit": 0.03,
+        "passed": true,
+        "text": "clean held-out precision 0.756 -> 0.728"
+      },
+      {
+        "name": "stressed_precision_drop",
+        "value": 0.0329,
+        "limit": 0.05,
+        "passed": true,
+        "text": "held-out stressed precision 0.776 -> 0.743"
+      },
+      {
+        "name": "stressed_recall_drop",
+        "value": -0.008,
+        "limit": 0.02,
+        "passed": true,
+        "text": "held-out stressed recall 0.562 -> 0.570"
+      }
+    ],
+    "legacy_checks": [
+      {
+        "name": "stressed_f1_gain",
+        "value": -0.0067,
+        "limit": 0.01,
+        "passed": false,
+        "text": "held-out stressed F1 0.652 -> 0.645"
+      },
+      {
+        "name": "recovered_exceeds_newly_broken",
+        "value": 9,
+        "limit": 0,
+        "passed": true,
+        "text": "recovered 26 vs newly broken 17 held-out cases (clean + stressed)"
+      },
+      {
+        "name": "clean_recall_drop",
+        "value": -0.012,
+        "limit": 0.02,
+        "passed": true,
+        "text": "clean held-out recall 0.610 -> 0.622"
+      },
+      {
+        "name": "clean_precision_drop",
+        "value": 0.0285,
+        "limit": 0.03,
+        "passed": true,
+        "text": "clean held-out precision 0.756 -> 0.728"
+      }
+    ],
+    "expanded_checks": [
+      {
+        "name": "stressed_precision_drop",
+        "value": 0.0329,
+        "limit": 0.05,
+        "passed": true,
+        "text": "held-out stressed precision 0.776 -> 0.743"
+      },
+      {
+        "name": "stressed_recall_drop",
+        "value": -0.008,
+        "limit": 0.02,
+        "passed": true,
+        "text": "held-out stressed recall 0.562 -> 0.570"
+      }
+    ],
+    "condition_regressions": {
+      "fog": {
+        "precision_before": 0.7853107344632768,
+        "precision_after": 0.7486338797814208,
+        "precision_drop": 0.0367,
+        "recall_before": 0.5582329317269076,
+        "recall_after": 0.5502008032128514,
+        "recall_drop": 0.008,
+        "f1_before": 0.6525821596244131,
+        "f1_after": 0.6342592592592593,
+        "f1_delta": -0.0183,
+        "regressed": true
+      },
+      "low_light": {
+        "precision_before": 0.7784431137724551,
+        "precision_after": 0.7344632768361582,
+        "precision_drop": 0.044,
+        "recall_before": 0.5220883534136547,
+        "recall_after": 0.5220883534136547,
+        "recall_drop": 0.0,
+        "f1_before": 0.625,
+        "f1_after": 0.6103286384976526,
+        "f1_delta": -0.0147,
+        "regressed": true
+      },
+      "rain": {
+        "precision_before": 0.766497461928934,
+        "precision_after": 0.7464788732394366,
+        "precision_drop": 0.02,
+        "recall_before": 0.606425702811245,
+        "recall_after": 0.6385542168674698,
+        "recall_drop": -0.0321,
+        "f1_before": 0.6771300448430493,
+        "f1_after": 0.6883116883116883,
+        "f1_delta": 0.0112,
+        "regressed": false
+      }
+    },
+    "reasons": [
+      "\u2717 held-out stressed F1 0.652 -> 0.645"
+    ]
+  }
+}

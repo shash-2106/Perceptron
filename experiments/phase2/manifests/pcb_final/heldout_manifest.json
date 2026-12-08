@@ -1,0 +1,5251 @@
+{
+  "manifest_version": "1.0",
+  "domain": "pcb",
+  "run_id": "phase2-pcb-final-v1",
+  "benchmark_id": "phase2-pcb-final-v1",
+  "pool": "final_test",
+  "conditions": [
+    "blur",
+    "lighting_variations",
+    "reflections"
+  ],
+  "severity_band": [
+    0.35,
+    0.85
+  ],
+  "created_at": "2026-12-01T16:17:20+00:00",
+  "items": [
+    {
+      "item_id": "01_PCB__1043|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1043.jpg",
+      "source_sha256": "56d8b5eec2151d1d7a6cce9925e932dd99c6dfdc0f2387ebafe2ca835a3529a7",
+      "source_group": "01_PCB__1043",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1043.jpg",
+      "sha256": "56d8b5eec2151d1d7a6cce9925e932dd99c6dfdc0f2387ebafe2ca835a3529a7"
+    },
+    {
+      "item_id": "01_PCB__1043|blur",
+      "source_sha256": "56d8b5eec2151d1d7a6cce9925e932dd99c6dfdc0f2387ebafe2ca835a3529a7",
+      "source_group": "01_PCB__1043",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1043.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1043_blur.png",
+      "condition": "blur",
+      "severity": 0.7128628628628628,
+      "seed": 2647159725,
+      "sha256": "b80931d18d59e6f0a69b92651e34031f9c8ab6b6a0037beb406311b2d47ff2b8",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.134375,
+            0.428906,
+            0.071875,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00326)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.374219,
+            0.571094,
+            0.051562,
+            0.051562
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00266)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.866406,
+            0.315625,
+            0.070312,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00330)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 4,
+          "bbox": [
+            0.478125,
+            0.298438,
+            0.04375,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00232)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 5,
+          "bbox": [
+            0.820312,
+            0.589063,
+            0.0375,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00176)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1043|lighting_variations",
+      "source_sha256": "56d8b5eec2151d1d7a6cce9925e932dd99c6dfdc0f2387ebafe2ca835a3529a7",
+      "source_group": "01_PCB__1043",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1043.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1043_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.6808308308308308,
+      "seed": 542131661,
+      "sha256": "a4c260adb456b2a78b285592271dc04bc32db4a22733a10657fe74d69ef6843c",
+      "params": {
+        "max_falloff_scale": 0.3404154154154154
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1043|reflections",
+      "source_sha256": "56d8b5eec2151d1d7a6cce9925e932dd99c6dfdc0f2387ebafe2ca835a3529a7",
+      "source_group": "01_PCB__1043",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1043.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1043_reflections.png",
+      "condition": "reflections",
+      "severity": 0.5106606606606606,
+      "seed": 3957876321,
+      "sha256": "4c2391ec427bfc3dff24607f547c381176723300b54fdecad0c95bddb4321903",
+      "params": {
+        "num_glints": 8
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1058|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1058.jpg",
+      "source_sha256": "33c1724d589722e6b85982330c5c298f07211f2b14ea1758f1a18e2b1362a1fe",
+      "source_group": "01_PCB__1058",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1058.jpg",
+      "sha256": "33c1724d589722e6b85982330c5c298f07211f2b14ea1758f1a18e2b1362a1fe"
+    },
+    {
+      "item_id": "01_PCB__1058|blur",
+      "source_sha256": "33c1724d589722e6b85982330c5c298f07211f2b14ea1758f1a18e2b1362a1fe",
+      "source_group": "01_PCB__1058",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1058.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1058_blur.png",
+      "condition": "blur",
+      "severity": 0.385035035035035,
+      "seed": 2480214070,
+      "sha256": "b213667fbcf46e620a0a762641fa9dc48f92a7981a362b148519f75fcbc21056",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1058|lighting_variations",
+      "source_sha256": "33c1724d589722e6b85982330c5c298f07211f2b14ea1758f1a18e2b1362a1fe",
+      "source_group": "01_PCB__1058",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1058.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1058_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7954454454454454,
+      "seed": 3067160890,
+      "sha256": "d2b249d5badbcfda2a2c799043b7f0468fe22eacacdd7837f75317e22ba6b598",
+      "params": {
+        "max_falloff_scale": 0.3977227227227227
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1058|reflections",
+      "source_sha256": "33c1724d589722e6b85982330c5c298f07211f2b14ea1758f1a18e2b1362a1fe",
+      "source_group": "01_PCB__1058",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1058.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1058_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8364864864864865,
+      "seed": 408165972,
+      "sha256": "54dccc236687effcc51fae9e379fb404c0e01ed7c4137f5dd4fa39926814bc7a",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.45,
+            0.475781,
+            0.071875,
+            0.057813
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.378906,
+            0.492969,
+            0.064062,
+            0.051562
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1089|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1089.jpg",
+      "source_sha256": "d7b42610733906c72b027beb0efd5e178a32e85654bb5f9eb24b27c9e5ebdb07",
+      "source_group": "01_PCB__1089",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1089.jpg",
+      "sha256": "d7b42610733906c72b027beb0efd5e178a32e85654bb5f9eb24b27c9e5ebdb07"
+    },
+    {
+      "item_id": "01_PCB__1089|blur",
+      "source_sha256": "d7b42610733906c72b027beb0efd5e178a32e85654bb5f9eb24b27c9e5ebdb07",
+      "source_group": "01_PCB__1089",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1089.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1089_blur.png",
+      "condition": "blur",
+      "severity": 0.7614114114114114,
+      "seed": 2123391822,
+      "sha256": "a90be89a85bc5b149be624b82aa556a7ea9fff3a82324f8a2c65660f6a106b54",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.247656,
+            0.746875,
+            0.039062,
+            0.1
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00391)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 4,
+          "bbox": [
+            0.610156,
+            0.047656,
+            0.067187,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00325)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 5,
+          "bbox": [
+            0.853906,
+            0.61875,
+            0.042188,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00185)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1089|lighting_variations",
+      "source_sha256": "d7b42610733906c72b027beb0efd5e178a32e85654bb5f9eb24b27c9e5ebdb07",
+      "source_group": "01_PCB__1089",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1089.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1089_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7178678678678678,
+      "seed": 520051735,
+      "sha256": "c09c8218e471013c3216105c0fc3888be199b8729a0478fb7c3a46d3f76d9ef3",
+      "params": {
+        "max_falloff_scale": 0.3589339339339339
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1089|reflections",
+      "source_sha256": "d7b42610733906c72b027beb0efd5e178a32e85654bb5f9eb24b27c9e5ebdb07",
+      "source_group": "01_PCB__1089",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1089.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1089_reflections.png",
+      "condition": "reflections",
+      "severity": 0.35850850850850846,
+      "seed": 3560216017,
+      "sha256": "85db7bdb825bb0a7da1d97cd4ef58dda14f0f26e89a2ce61ad1b730c7b3a13c1",
+      "params": {
+        "num_glints": 6
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1094|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1094.jpg",
+      "source_sha256": "a56bc47b325cc9c92b744f24067de2e3e40ac5c06f5124ce6cd8d55041b2569a",
+      "source_group": "01_PCB__1094",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1094.jpg",
+      "sha256": "a56bc47b325cc9c92b744f24067de2e3e40ac5c06f5124ce6cd8d55041b2569a"
+    },
+    {
+      "item_id": "01_PCB__1094|blur",
+      "source_sha256": "a56bc47b325cc9c92b744f24067de2e3e40ac5c06f5124ce6cd8d55041b2569a",
+      "source_group": "01_PCB__1094",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1094.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1094_blur.png",
+      "condition": "blur",
+      "severity": 0.6067567567567567,
+      "seed": 3658255513,
+      "sha256": "ec9e3939ee2f4d87664f41ccc92ac0d9ff70b075e5c36dd5bf58e0aaca741b82",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.085938,
+            0.510156,
+            0.05625,
+            0.060937
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00343)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.057813,
+            0.385937,
+            0.053125,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00282)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.224219,
+            0.035937,
+            0.054688,
+            0.071875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00393)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 5,
+          "bbox": [
+            0.45,
+            0.01875,
+            0.109375,
+            0.0375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00410)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1094|lighting_variations",
+      "source_sha256": "a56bc47b325cc9c92b744f24067de2e3e40ac5c06f5124ce6cd8d55041b2569a",
+      "source_group": "01_PCB__1094",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1094.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1094_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.8404904904904904,
+      "seed": 1103175980,
+      "sha256": "f2e902cb34ade0bf3a7372d31033948ca9570d4a304acf4587d407e3547fc2f8",
+      "params": {
+        "max_falloff_scale": 0.4202452452452452
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1094|reflections",
+      "source_sha256": "a56bc47b325cc9c92b744f24067de2e3e40ac5c06f5124ce6cd8d55041b2569a",
+      "source_group": "01_PCB__1094",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1094.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1094_reflections.png",
+      "condition": "reflections",
+      "severity": 0.5557057057057057,
+      "seed": 3110335411,
+      "sha256": "a061581dcc475e0e4f554c68f7da500e9fbc0daf410ca52ee96b6345d117a8b9",
+      "params": {
+        "num_glints": 8
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__11|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__11.jpg",
+      "source_sha256": "4853f20352a659aa63044dd9a1f13e26f3eb48d3e5b76549ee67bcf661e63a93",
+      "source_group": "01_PCB__11",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__11.jpg",
+      "sha256": "4853f20352a659aa63044dd9a1f13e26f3eb48d3e5b76549ee67bcf661e63a93"
+    },
+    {
+      "item_id": "01_PCB__11|blur",
+      "source_sha256": "4853f20352a659aa63044dd9a1f13e26f3eb48d3e5b76549ee67bcf661e63a93",
+      "source_group": "01_PCB__11",
+      "source_image": "data/processed/pcb/images/val/01_PCB__11.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__11_blur.png",
+      "condition": "blur",
+      "severity": 0.40555555555555556,
+      "seed": 813710111,
+      "sha256": "d251ba36b5bad751b2b9ba5d3f9aa8dcae96592e997fe2f5f4c6ef82f8761af4",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__11|lighting_variations",
+      "source_sha256": "4853f20352a659aa63044dd9a1f13e26f3eb48d3e5b76549ee67bcf661e63a93",
+      "source_group": "01_PCB__11",
+      "source_image": "data/processed/pcb/images/val/01_PCB__11.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__11_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5522022022022022,
+      "seed": 3666721404,
+      "sha256": "a33686b2731352f7702e315fa90cb0be31d28e80290875715992cd2433314a81",
+      "params": {
+        "max_falloff_scale": 0.2761011011011011
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__11|reflections",
+      "source_sha256": "4853f20352a659aa63044dd9a1f13e26f3eb48d3e5b76549ee67bcf661e63a93",
+      "source_group": "01_PCB__11",
+      "source_image": "data/processed/pcb/images/val/01_PCB__11.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__11_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8019519519519519,
+      "seed": 3679607903,
+      "sha256": "769a8d2e127d4c4076355b2c585153ddc545673f8c2aebc88d2cfd5d950cca08",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.360156,
+            0.661719,
+            0.089063,
+            0.067187
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.563281,
+            0.449219,
+            0.064062,
+            0.054688
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1100|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1100.jpg",
+      "source_sha256": "320852ff7ac9f6d1ae7792db0a8eac52b4956b2fce6866288c4c20e390e8cf49",
+      "source_group": "01_PCB__1100",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1100.jpg",
+      "sha256": "320852ff7ac9f6d1ae7792db0a8eac52b4956b2fce6866288c4c20e390e8cf49"
+    },
+    {
+      "item_id": "01_PCB__1100|blur",
+      "source_sha256": "320852ff7ac9f6d1ae7792db0a8eac52b4956b2fce6866288c4c20e390e8cf49",
+      "source_group": "01_PCB__1100",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1100.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1100_blur.png",
+      "condition": "blur",
+      "severity": 0.7884384384384384,
+      "seed": 3799145876,
+      "sha256": "c2b58177f0237aeb2ee7bb8cf287c5a1c43f5abf67e9445b360fc2e2e8a2e936",
+      "params": {
+        "ksize": 17
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.809375,
+            0.515625,
+            0.0375,
+            0.071875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00270)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.89375,
+            0.905469,
+            0.059375,
+            0.060937
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00362)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.875781,
+            0.407031,
+            0.057813,
+            0.057813
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00334)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.139063,
+            0.623437,
+            0.065625,
+            0.075
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00492)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 4,
+          "bbox": [
+            0.478125,
+            0.680469,
+            0.05625,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00308)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 5,
+          "bbox": [
+            0.103906,
+            0.671094,
+            0.045312,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00205)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 5,
+          "bbox": [
+            0.038281,
+            0.828906,
+            0.048438,
+            0.060937
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00295)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1100|lighting_variations",
+      "source_sha256": "320852ff7ac9f6d1ae7792db0a8eac52b4956b2fce6866288c4c20e390e8cf49",
+      "source_group": "01_PCB__1100",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1100.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1100_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5862362362362362,
+      "seed": 4064289472,
+      "sha256": "dfa608c95d460125ef6394d2b49a2ec894ea7f0a0d75c4babee5ceca18217e4f",
+      "params": {
+        "max_falloff_scale": 0.2931181181181181
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1100|reflections",
+      "source_sha256": "320852ff7ac9f6d1ae7792db0a8eac52b4956b2fce6866288c4c20e390e8cf49",
+      "source_group": "01_PCB__1100",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1100.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1100_reflections.png",
+      "condition": "reflections",
+      "severity": 0.41556556556556556,
+      "seed": 2424461131,
+      "sha256": "74835161925ed245170641a36da96381b0f027f9905c90ce7850fd2039c88319",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1158|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1158.jpg",
+      "source_sha256": "2f6f549a40684c16f6bd1257ab466de496d1c65d75c521d1dc2072f3a6812901",
+      "source_group": "01_PCB__1158",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1158.jpg",
+      "sha256": "2f6f549a40684c16f6bd1257ab466de496d1c65d75c521d1dc2072f3a6812901"
+    },
+    {
+      "item_id": "01_PCB__1158|blur",
+      "source_sha256": "2f6f549a40684c16f6bd1257ab466de496d1c65d75c521d1dc2072f3a6812901",
+      "source_group": "01_PCB__1158",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1158.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1158_blur.png",
+      "condition": "blur",
+      "severity": 0.6202702702702703,
+      "seed": 142086540,
+      "sha256": "720f56bc89711ff41b2afec0ca2140bcf314b1874b8e413921f2c9935f058884",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.548438,
+            0.354687,
+            0.065625,
+            0.059375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00390)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.221875,
+            0.289062,
+            0.04375,
+            0.06875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00301)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.3375,
+            0.411719,
+            0.05,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00273)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.497656,
+            0.777344,
+            0.060937,
+            0.057813
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00352)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 5,
+          "bbox": [
+            0.76875,
+            0.192188,
+            0.04375,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00232)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 4,
+          "bbox": [
+            0.528906,
+            0.390625,
+            0.057813,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00253)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 5,
+          "bbox": [
+            0.321094,
+            0.228125,
+            0.048438,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00197)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 2,
+          "bbox": [
+            0.666406,
+            0.50625,
+            0.051562,
+            0.0625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00322)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1158|lighting_variations",
+      "source_sha256": "2f6f549a40684c16f6bd1257ab466de496d1c65d75c521d1dc2072f3a6812901",
+      "source_group": "01_PCB__1158",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1158.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1158_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.6988488488488489,
+      "seed": 2294288697,
+      "sha256": "ae68cfe4cb8f06a0b1ea497597fa9fedfdefde633bc7ba254ba2c69cedfe1b90",
+      "params": {
+        "max_falloff_scale": 0.34942442442442445
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1158|reflections",
+      "source_sha256": "2f6f549a40684c16f6bd1257ab466de496d1c65d75c521d1dc2072f3a6812901",
+      "source_group": "01_PCB__1158",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1158.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1158_reflections.png",
+      "condition": "reflections",
+      "severity": 0.43658658658658656,
+      "seed": 2973978173,
+      "sha256": "faa94c25331cc6fa2d225cf923aea927f15297e8f9a2059e9e3e40f8b476b302",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1171|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1171.jpg",
+      "source_sha256": "10141bfea4fae4ec42f20a3331e5b1fe5314aa415d176c36f9e31134041846a1",
+      "source_group": "01_PCB__1171",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1171.jpg",
+      "sha256": "10141bfea4fae4ec42f20a3331e5b1fe5314aa415d176c36f9e31134041846a1"
+    },
+    {
+      "item_id": "01_PCB__1171|blur",
+      "source_sha256": "10141bfea4fae4ec42f20a3331e5b1fe5314aa415d176c36f9e31134041846a1",
+      "source_group": "01_PCB__1171",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1171.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1171_blur.png",
+      "condition": "blur",
+      "severity": 0.5947447447447447,
+      "seed": 333304489,
+      "sha256": "54bde2a66a522f663de99f04438d2f91e679baa4a616cf99b420fa757db87d2b",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.630469,
+            0.616406,
+            0.073438,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00333)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.380469,
+            0.567969,
+            0.070312,
+            0.064062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00450)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 5,
+          "bbox": [
+            0.29375,
+            0.514844,
+            0.05,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00242)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 4,
+          "bbox": [
+            0.352344,
+            0.307031,
+            0.045312,
+            0.057813
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00262)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.319531,
+            0.397656,
+            0.073438,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00356)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1171|lighting_variations",
+      "source_sha256": "10141bfea4fae4ec42f20a3331e5b1fe5314aa415d176c36f9e31134041846a1",
+      "source_group": "01_PCB__1171",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1171.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1171_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7924424424424424,
+      "seed": 2402788884,
+      "sha256": "63db42b3ddedf17b808ff1ecc7e8d06ab09291ac808faef3b3facb9119a13623",
+      "params": {
+        "max_falloff_scale": 0.3962212212212212
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1171|reflections",
+      "source_sha256": "10141bfea4fae4ec42f20a3331e5b1fe5314aa415d176c36f9e31134041846a1",
+      "source_group": "01_PCB__1171",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1171.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1171_reflections.png",
+      "condition": "reflections",
+      "severity": 0.6568068068068068,
+      "seed": 2217860613,
+      "sha256": "3d3b3a2c7328ee73f88cd118d12a64530a032041a9a111a8cd6d0aff4a114921",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1210|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1210.jpg",
+      "source_sha256": "757b3e965fb7751120572d6d5db3ec7a1f346629c2f7aebf4f5a7fb239802126",
+      "source_group": "01_PCB__1210",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1210.jpg",
+      "sha256": "757b3e965fb7751120572d6d5db3ec7a1f346629c2f7aebf4f5a7fb239802126"
+    },
+    {
+      "item_id": "01_PCB__1210|blur",
+      "source_sha256": "757b3e965fb7751120572d6d5db3ec7a1f346629c2f7aebf4f5a7fb239802126",
+      "source_group": "01_PCB__1210",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1210.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1210_blur.png",
+      "condition": "blur",
+      "severity": 0.7358858858858859,
+      "seed": 3793954771,
+      "sha256": "49b8cdd7c8e05a4359533755d2d77d6291ee177838437261530bc7632f56f476",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.944531,
+            0.558594,
+            0.073438,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00310)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.546875,
+            0.475781,
+            0.040625,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00222)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.227344,
+            0.28125,
+            0.057813,
+            0.075
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00434)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.389844,
+            0.63125,
+            0.082812,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00414)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1210|lighting_variations",
+      "source_sha256": "757b3e965fb7751120572d6d5db3ec7a1f346629c2f7aebf4f5a7fb239802126",
+      "source_group": "01_PCB__1210",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1210.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1210_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.44909909909909906,
+      "seed": 1484007198,
+      "sha256": "22e46a8a885d3aaa725d5375fbe582b434ec52233b5623e9c27588a2d9c74fe1",
+      "params": {
+        "max_falloff_scale": 0.22454954954954953
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1210|reflections",
+      "source_sha256": "757b3e965fb7751120572d6d5db3ec7a1f346629c2f7aebf4f5a7fb239802126",
+      "source_group": "01_PCB__1210",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1210.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1210_reflections.png",
+      "condition": "reflections",
+      "severity": 0.5411911911911912,
+      "seed": 2638653382,
+      "sha256": "7247c263b628d9866f78e72f797a5ed107f7a32ea872627afb523ba1b666bd46",
+      "params": {
+        "num_glints": 8
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1227|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1227.jpg",
+      "source_sha256": "a8ff57253d336e07479be545001087e7fedfadb5f4d1233012da6258aebac3d5",
+      "source_group": "01_PCB__1227",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1227.jpg",
+      "sha256": "a8ff57253d336e07479be545001087e7fedfadb5f4d1233012da6258aebac3d5"
+    },
+    {
+      "item_id": "01_PCB__1227|blur",
+      "source_sha256": "a8ff57253d336e07479be545001087e7fedfadb5f4d1233012da6258aebac3d5",
+      "source_group": "01_PCB__1227",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1227.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1227_blur.png",
+      "condition": "blur",
+      "severity": 0.8454954954954954,
+      "seed": 1541350990,
+      "sha256": "043779cebc276551d9e126ca3d0baef375103cc5b016c811972b57317adda488",
+      "params": {
+        "ksize": 17
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.192969,
+            0.285938,
+            0.051562,
+            0.059375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00306)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.185938,
+            0.569531,
+            0.053125,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00241)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.44375,
+            0.460938,
+            0.0625,
+            0.0625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00391)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.645312,
+            0.542188,
+            0.05625,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00316)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 5,
+          "bbox": [
+            0.172656,
+            0.807813,
+            0.054688,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00222)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 1,
+          "bbox": [
+            0.686719,
+            0.853906,
+            0.070312,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00385)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 4,
+          "bbox": [
+            0.415625,
+            0.227344,
+            0.075,
+            0.060937
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00457)"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 5,
+          "bbox": [
+            0.883594,
+            0.897656,
+            0.054688,
+            0.051562
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00282)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1227|lighting_variations",
+      "source_sha256": "a8ff57253d336e07479be545001087e7fedfadb5f4d1233012da6258aebac3d5",
+      "source_group": "01_PCB__1227",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1227.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1227_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7934434434434434,
+      "seed": 1629803886,
+      "sha256": "faeeca3c2c144cb4ebe242e7a5465163c3eabce2fd4de5276f3d603d56ab7187",
+      "params": {
+        "max_falloff_scale": 0.3967217217217217
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1227|reflections",
+      "source_sha256": "a8ff57253d336e07479be545001087e7fedfadb5f4d1233012da6258aebac3d5",
+      "source_group": "01_PCB__1227",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1227.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1227_reflections.png",
+      "condition": "reflections",
+      "severity": 0.7944444444444444,
+      "seed": 2449234888,
+      "sha256": "398b640fcc20d3c6f4c85fa1f11eff95c002b3bbae8a7ce156dbf38209be13a1",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.44375,
+            0.460938,
+            0.0625,
+            0.0625
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.645312,
+            0.542188,
+            0.05625,
+            0.05625
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 5,
+          "bbox": [
+            0.388281,
+            0.628906,
+            0.082812,
+            0.085938
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__128|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__128.jpg",
+      "source_sha256": "4dd59054b1b41df964fa99515578d30fbbbfae9c3de59ac63a7999b52d2ae18e",
+      "source_group": "01_PCB__128",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__128.jpg",
+      "sha256": "4dd59054b1b41df964fa99515578d30fbbbfae9c3de59ac63a7999b52d2ae18e"
+    },
+    {
+      "item_id": "01_PCB__128|blur",
+      "source_sha256": "4dd59054b1b41df964fa99515578d30fbbbfae9c3de59ac63a7999b52d2ae18e",
+      "source_group": "01_PCB__128",
+      "source_image": "data/processed/pcb/images/val/01_PCB__128.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__128_blur.png",
+      "condition": "blur",
+      "severity": 0.7068568568568568,
+      "seed": 1330744713,
+      "sha256": "ac2c1fbbb5ff52194ecd67b8ddb57a4e674413b490b3690a793e92a1da4f830c",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.274219,
+            0.75,
+            0.048438,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00257)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.464844,
+            0.766406,
+            0.039062,
+            0.064062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00250)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.609375,
+            0.778125,
+            0.0625,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00332)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.292187,
+            0.861719,
+            0.053125,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00224)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 1,
+          "bbox": [
+            0.175,
+            0.708594,
+            0.0375,
+            0.104688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00393)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 1,
+          "bbox": [
+            0.771094,
+            0.767969,
+            0.042188,
+            0.070312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00297)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 5,
+          "bbox": [
+            0.71875,
+            0.459375,
+            0.06875,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00322)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__128|lighting_variations",
+      "source_sha256": "4dd59054b1b41df964fa99515578d30fbbbfae9c3de59ac63a7999b52d2ae18e",
+      "source_group": "01_PCB__128",
+      "source_image": "data/processed/pcb/images/val/01_PCB__128.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__128_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.42007007007007,
+      "seed": 2417504140,
+      "sha256": "951a6075a252e901becca69ea42e5d40551d8aa520604fcdc5f39041dca1ce6f",
+      "params": {
+        "max_falloff_scale": 0.210035035035035
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__128|reflections",
+      "source_sha256": "4dd59054b1b41df964fa99515578d30fbbbfae9c3de59ac63a7999b52d2ae18e",
+      "source_group": "01_PCB__128",
+      "source_image": "data/processed/pcb/images/val/01_PCB__128.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__128_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8464964964964965,
+      "seed": 3051553992,
+      "sha256": "bb256801b9e9d06125a54bf352e151c745ff40fc000cd9068baeb03e0fb48265",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1323|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1323.jpg",
+      "source_sha256": "d07023ce88d9459cbc444ac074df82d9642ac7810ae7716094b34010805a8f31",
+      "source_group": "01_PCB__1323",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1323.jpg",
+      "sha256": "d07023ce88d9459cbc444ac074df82d9642ac7810ae7716094b34010805a8f31"
+    },
+    {
+      "item_id": "01_PCB__1323|blur",
+      "source_sha256": "d07023ce88d9459cbc444ac074df82d9642ac7810ae7716094b34010805a8f31",
+      "source_group": "01_PCB__1323",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1323.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1323_blur.png",
+      "condition": "blur",
+      "severity": 0.43508508508508503,
+      "seed": 1981293170,
+      "sha256": "cb7a82c71a1215a212e9a183e5527765920a15ca85cf30964422bb2704e68a9e",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1323|lighting_variations",
+      "source_sha256": "d07023ce88d9459cbc444ac074df82d9642ac7810ae7716094b34010805a8f31",
+      "source_group": "01_PCB__1323",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1323.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1323_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.3665165165165165,
+      "seed": 2989250033,
+      "sha256": "a83979c28064ca317274ed5d71146d9ea2fda16108c56603848e1df3447ea52c",
+      "params": {
+        "max_falloff_scale": 0.18325825825825826
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1323|reflections",
+      "source_sha256": "d07023ce88d9459cbc444ac074df82d9642ac7810ae7716094b34010805a8f31",
+      "source_group": "01_PCB__1323",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1323.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1323_reflections.png",
+      "condition": "reflections",
+      "severity": 0.808958958958959,
+      "seed": 3414232917,
+      "sha256": "aa38b230c728514402b4420b9c4347ceb8f8b5c845b2419338d9c69275945116",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.436719,
+            0.459375,
+            0.045312,
+            0.05625
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.480469,
+            0.41875,
+            0.060937,
+            0.05
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1404|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1404.jpg",
+      "source_sha256": "37012f9d40d0563a0fc7c4bc8592d72dc6dd00a2b5fe11fef570f63d82f98596",
+      "source_group": "01_PCB__1404",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1404.jpg",
+      "sha256": "37012f9d40d0563a0fc7c4bc8592d72dc6dd00a2b5fe11fef570f63d82f98596"
+    },
+    {
+      "item_id": "01_PCB__1404|blur",
+      "source_sha256": "37012f9d40d0563a0fc7c4bc8592d72dc6dd00a2b5fe11fef570f63d82f98596",
+      "source_group": "01_PCB__1404",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1404.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1404_blur.png",
+      "condition": "blur",
+      "severity": 0.4485985985985986,
+      "seed": 80948197,
+      "sha256": "f66bc6cf49c45bdb09e193dd860c6f9bdc122b22dbb8a7ee17e67676aa4b2a16",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1404|lighting_variations",
+      "source_sha256": "37012f9d40d0563a0fc7c4bc8592d72dc6dd00a2b5fe11fef570f63d82f98596",
+      "source_group": "01_PCB__1404",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1404.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1404_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.37602602602602603,
+      "seed": 2295385052,
+      "sha256": "c7d69d87844070c5b0865221fa03cc9e52813d5d3bd8ebc8f28fd27589ca6131",
+      "params": {
+        "max_falloff_scale": 0.18801301301301301
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1404|reflections",
+      "source_sha256": "37012f9d40d0563a0fc7c4bc8592d72dc6dd00a2b5fe11fef570f63d82f98596",
+      "source_group": "01_PCB__1404",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1404.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1404_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8464964964964965,
+      "seed": 123052992,
+      "sha256": "37cd49c1286776ce0bc89866c1446d319dd8ee295b7f41da816c7a147e001ebb",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.41875,
+            0.471875,
+            0.059375,
+            0.059375
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1426|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1426.jpg",
+      "source_sha256": "08143b7623146cb110568a27ae6f5b82b927340d7292d4f3a8eb1ffc3e5d494a",
+      "source_group": "01_PCB__1426",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1426.jpg",
+      "sha256": "08143b7623146cb110568a27ae6f5b82b927340d7292d4f3a8eb1ffc3e5d494a"
+    },
+    {
+      "item_id": "01_PCB__1426|blur",
+      "source_sha256": "08143b7623146cb110568a27ae6f5b82b927340d7292d4f3a8eb1ffc3e5d494a",
+      "source_group": "01_PCB__1426",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1426.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1426_blur.png",
+      "condition": "blur",
+      "severity": 0.7929429429429429,
+      "seed": 1905186885,
+      "sha256": "b914185d26525c9e38e7866c87a8aa648fd4631ce66308f161a9e717fee10877",
+      "params": {
+        "ksize": 17
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.541406,
+            0.546875,
+            0.076563,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00407)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.471094,
+            0.482812,
+            0.057813,
+            0.065625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00379)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 5,
+          "bbox": [
+            0.2375,
+            0.529687,
+            0.053125,
+            0.08125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00432)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__1426|lighting_variations",
+      "source_sha256": "08143b7623146cb110568a27ae6f5b82b927340d7292d4f3a8eb1ffc3e5d494a",
+      "source_group": "01_PCB__1426",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1426.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1426_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.4851351351351351,
+      "seed": 4280167270,
+      "sha256": "af5b2b59902dca6adfd55423342419fcaa3344424e17a9844e52d8c153cb4bc4",
+      "params": {
+        "max_falloff_scale": 0.24256756756756756
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1426|reflections",
+      "source_sha256": "08143b7623146cb110568a27ae6f5b82b927340d7292d4f3a8eb1ffc3e5d494a",
+      "source_group": "01_PCB__1426",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1426.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1426_reflections.png",
+      "condition": "reflections",
+      "severity": 0.48213213213213213,
+      "seed": 2725038264,
+      "sha256": "0ce9c1f877faaaf28a66d014a9ea58e984325391e35e4f466596df2d5d73d895",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1478|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1478.jpg",
+      "source_sha256": "405199b4809e63904a91bc25a56e5e73b250b2da8323aedd6b98d2ed3c744d72",
+      "source_group": "01_PCB__1478",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__1478.jpg",
+      "sha256": "405199b4809e63904a91bc25a56e5e73b250b2da8323aedd6b98d2ed3c744d72"
+    },
+    {
+      "item_id": "01_PCB__1478|blur",
+      "source_sha256": "405199b4809e63904a91bc25a56e5e73b250b2da8323aedd6b98d2ed3c744d72",
+      "source_group": "01_PCB__1478",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1478.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1478_blur.png",
+      "condition": "blur",
+      "severity": 0.4455955955955956,
+      "seed": 1367114191,
+      "sha256": "a242570f58abf5b3544df927839389644a385da875277b00015ddcc80e1b0caf",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1478|lighting_variations",
+      "source_sha256": "405199b4809e63904a91bc25a56e5e73b250b2da8323aedd6b98d2ed3c744d72",
+      "source_group": "01_PCB__1478",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1478.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1478_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7293793793793794,
+      "seed": 2242243758,
+      "sha256": "d10838bf61e9cf77556bf284889a321b0f94aabd7a3be0ad980ebad599f9be0f",
+      "params": {
+        "max_falloff_scale": 0.3646896896896897
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__1478|reflections",
+      "source_sha256": "405199b4809e63904a91bc25a56e5e73b250b2da8323aedd6b98d2ed3c744d72",
+      "source_group": "01_PCB__1478",
+      "source_image": "data/processed/pcb/images/val/01_PCB__1478.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__1478_reflections.png",
+      "condition": "reflections",
+      "severity": 0.42657657657657655,
+      "seed": 3538468153,
+      "sha256": "fe18251f4020a03269d335acef06a673dd8dd25033c7ad4b3bdc744cfaa0809a",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__152|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__152.jpg",
+      "source_sha256": "0b0dfbcbdf74e22b1c929eb4662af6a1f93ac1f3bc7d778bcb1dcf5593ba6833",
+      "source_group": "01_PCB__152",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__152.jpg",
+      "sha256": "0b0dfbcbdf74e22b1c929eb4662af6a1f93ac1f3bc7d778bcb1dcf5593ba6833"
+    },
+    {
+      "item_id": "01_PCB__152|blur",
+      "source_sha256": "0b0dfbcbdf74e22b1c929eb4662af6a1f93ac1f3bc7d778bcb1dcf5593ba6833",
+      "source_group": "01_PCB__152",
+      "source_image": "data/processed/pcb/images/val/01_PCB__152.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__152_blur.png",
+      "condition": "blur",
+      "severity": 0.4746246246246246,
+      "seed": 2523771249,
+      "sha256": "366d37f143c7565613eadd95b77e6997fc214c81412a0d9dd1a7174dafd35b4f",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__152|lighting_variations",
+      "source_sha256": "0b0dfbcbdf74e22b1c929eb4662af6a1f93ac1f3bc7d778bcb1dcf5593ba6833",
+      "source_group": "01_PCB__152",
+      "source_image": "data/processed/pcb/images/val/01_PCB__152.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__152_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.824974974974975,
+      "seed": 2134730949,
+      "sha256": "f39aff008545d713e92b1c46c380dc73559f165e30b5bc0cacd4267a53d776b5",
+      "params": {
+        "max_falloff_scale": 0.4124874874874875
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__152|reflections",
+      "source_sha256": "0b0dfbcbdf74e22b1c929eb4662af6a1f93ac1f3bc7d778bcb1dcf5593ba6833",
+      "source_group": "01_PCB__152",
+      "source_image": "data/processed/pcb/images/val/01_PCB__152.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__152_reflections.png",
+      "condition": "reflections",
+      "severity": 0.41106106106106105,
+      "seed": 3422819122,
+      "sha256": "58bfda895780dbff40666a84889f983cb109b001a6d002dbb770826b82d09730",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__161|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__161.jpg",
+      "source_sha256": "7ebdfd2549ba5e016607b3e9ab9f9e9dfe20bb7e4ad36cd3f3093e403070a196",
+      "source_group": "01_PCB__161",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__161.jpg",
+      "sha256": "7ebdfd2549ba5e016607b3e9ab9f9e9dfe20bb7e4ad36cd3f3093e403070a196"
+    },
+    {
+      "item_id": "01_PCB__161|blur",
+      "source_sha256": "7ebdfd2549ba5e016607b3e9ab9f9e9dfe20bb7e4ad36cd3f3093e403070a196",
+      "source_group": "01_PCB__161",
+      "source_image": "data/processed/pcb/images/val/01_PCB__161.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__161_blur.png",
+      "condition": "blur",
+      "severity": 0.5321821821821822,
+      "seed": 2049114364,
+      "sha256": "13275ed053d6a0fd682d5014963e80666941f529ae2d0a583440c6b18ba88000",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.196094,
+            0.178125,
+            0.095312,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00417)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.635938,
+            0.322656,
+            0.040625,
+            0.082812
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00336)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.773438,
+            0.325781,
+            0.04375,
+            0.092188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00403)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.279687,
+            0.675,
+            0.05625,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00281)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 1,
+          "bbox": [
+            0.761719,
+            0.765625,
+            0.048438,
+            0.0875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00424)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.773438,
+            0.647656,
+            0.046875,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00198)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 4,
+          "bbox": [
+            0.346094,
+            0.404687,
+            0.057813,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00325)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 5,
+          "bbox": [
+            0.254688,
+            0.60625,
+            0.046875,
+            0.059375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00278)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__161|lighting_variations",
+      "source_sha256": "7ebdfd2549ba5e016607b3e9ab9f9e9dfe20bb7e4ad36cd3f3093e403070a196",
+      "source_group": "01_PCB__161",
+      "source_image": "data/processed/pcb/images/val/01_PCB__161.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__161_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7659159159159159,
+      "seed": 3142660831,
+      "sha256": "821ad1edf733ac817e2a970f977e9b63a98849683d1f29cdfb803d7b7a408613",
+      "params": {
+        "max_falloff_scale": 0.38295795795795795
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__161|reflections",
+      "source_sha256": "7ebdfd2549ba5e016607b3e9ab9f9e9dfe20bb7e4ad36cd3f3093e403070a196",
+      "source_group": "01_PCB__161",
+      "source_image": "data/processed/pcb/images/val/01_PCB__161.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__161_reflections.png",
+      "condition": "reflections",
+      "severity": 0.4881381381381381,
+      "seed": 2820295276,
+      "sha256": "abbe91d185f94856b9385aadb824f35863c88ad2c46d202c721b0856d02a7ac2",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__162|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__162.jpg",
+      "source_sha256": "8fc53263a19a33ce8f054d295d74e754821546f002a761cd302be59d62468468",
+      "source_group": "01_PCB__162",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__162.jpg",
+      "sha256": "8fc53263a19a33ce8f054d295d74e754821546f002a761cd302be59d62468468"
+    },
+    {
+      "item_id": "01_PCB__162|blur",
+      "source_sha256": "8fc53263a19a33ce8f054d295d74e754821546f002a761cd302be59d62468468",
+      "source_group": "01_PCB__162",
+      "source_image": "data/processed/pcb/images/val/01_PCB__162.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__162_blur.png",
+      "condition": "blur",
+      "severity": 0.5221721721721722,
+      "seed": 351276344,
+      "sha256": "7f71dba0d7c9c3e36090cd2fe976cba470dda99d9d8bc12246b447c69d6ec2dc",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.450781,
+            0.692969,
+            0.054688,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00299)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.400781,
+            0.385156,
+            0.064062,
+            0.060937
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00390)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.734375,
+            0.127344,
+            0.05,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00273)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 5,
+          "bbox": [
+            0.136719,
+            0.444531,
+            0.048438,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00265)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 4,
+          "bbox": [
+            0.355469,
+            0.61875,
+            0.054688,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00256)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 3,
+          "bbox": [
+            0.463281,
+            0.877344,
+            0.051562,
+            0.051562
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00266)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 2,
+          "bbox": [
+            0.36875,
+            0.895312,
+            0.0625,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00313)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 4,
+          "bbox": [
+            0.48125,
+            0.322656,
+            0.0625,
+            0.057813
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00361)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__162|lighting_variations",
+      "source_sha256": "8fc53263a19a33ce8f054d295d74e754821546f002a761cd302be59d62468468",
+      "source_group": "01_PCB__162",
+      "source_image": "data/processed/pcb/images/val/01_PCB__162.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__162_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5416916916916916,
+      "seed": 3341885383,
+      "sha256": "04cc9fa1c557e5f91c50c2c061c49200053fc1fc3aee688f78d63349610f09cf",
+      "params": {
+        "max_falloff_scale": 0.2708458458458458
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__162|reflections",
+      "source_sha256": "8fc53263a19a33ce8f054d295d74e754821546f002a761cd302be59d62468468",
+      "source_group": "01_PCB__162",
+      "source_image": "data/processed/pcb/images/val/01_PCB__162.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__162_reflections.png",
+      "condition": "reflections",
+      "severity": 0.5607107107107107,
+      "seed": 3248917421,
+      "sha256": "b09a876ed808b23af2568c448aa8201800df1603306d2aa9ae1ed552c9e30c7d",
+      "params": {
+        "num_glints": 8
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__167|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__167.jpg",
+      "source_sha256": "4871b017a235df126a3676fcc52fe580238a2638186cb80644554f8d3b1ee9e4",
+      "source_group": "01_PCB__167",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__167.jpg",
+      "sha256": "4871b017a235df126a3676fcc52fe580238a2638186cb80644554f8d3b1ee9e4"
+    },
+    {
+      "item_id": "01_PCB__167|blur",
+      "source_sha256": "4871b017a235df126a3676fcc52fe580238a2638186cb80644554f8d3b1ee9e4",
+      "source_group": "01_PCB__167",
+      "source_image": "data/processed/pcb/images/val/01_PCB__167.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__167_blur.png",
+      "condition": "blur",
+      "severity": 0.8204704704704704,
+      "seed": 1077069940,
+      "sha256": "54d51fe25d9f32f613d0f094ee7f88e0c516990adb37a5768a9c4434b5243a13",
+      "params": {
+        "ksize": 17
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.446094,
+            0.380469,
+            0.085938,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00389)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.285156,
+            0.355469,
+            0.067187,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00304)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.513281,
+            0.133594,
+            0.057813,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00244)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.66875,
+            0.116406,
+            0.040625,
+            0.067187
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00273)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.657031,
+            0.23125,
+            0.054688,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00222)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 1,
+          "bbox": [
+            0.878125,
+            0.791406,
+            0.08125,
+            0.039062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00317)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 4,
+          "bbox": [
+            0.203125,
+            0.782813,
+            0.059375,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00260)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 4,
+          "bbox": [
+            0.910156,
+            0.694531,
+            0.060937,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00333)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__167|lighting_variations",
+      "source_sha256": "4871b017a235df126a3676fcc52fe580238a2638186cb80644554f8d3b1ee9e4",
+      "source_group": "01_PCB__167",
+      "source_image": "data/processed/pcb/images/val/01_PCB__167.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__167_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5331831831831831,
+      "seed": 2046219366,
+      "sha256": "973c93e2b9167cfaf0daf515291d8be021642cd4a2dc6362239c8c183497ca70",
+      "params": {
+        "max_falloff_scale": 0.26659159159159157
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__167|reflections",
+      "source_sha256": "4871b017a235df126a3676fcc52fe580238a2638186cb80644554f8d3b1ee9e4",
+      "source_group": "01_PCB__167",
+      "source_image": "data/processed/pcb/images/val/01_PCB__167.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__167_reflections.png",
+      "condition": "reflections",
+      "severity": 0.6302802802802803,
+      "seed": 2601387560,
+      "sha256": "7e14a8690706641e5b26184cfc8fbcb7c82d9c856ecbe83d16f2aa0f5ebf33c3",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__171|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__171.jpg",
+      "source_sha256": "a97843ffbdb8257ba642e827bd25493d489ec3ae93a573949464e4177be9d388",
+      "source_group": "01_PCB__171",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__171.jpg",
+      "sha256": "a97843ffbdb8257ba642e827bd25493d489ec3ae93a573949464e4177be9d388"
+    },
+    {
+      "item_id": "01_PCB__171|blur",
+      "source_sha256": "a97843ffbdb8257ba642e827bd25493d489ec3ae93a573949464e4177be9d388",
+      "source_group": "01_PCB__171",
+      "source_image": "data/processed/pcb/images/val/01_PCB__171.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__171_blur.png",
+      "condition": "blur",
+      "severity": 0.6588088088088088,
+      "seed": 358449617,
+      "sha256": "fdf16a626572bc3cb213edde80305eb925ef2830dc66e73fb14fc57f9bcc3ef7",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.260156,
+            0.639844,
+            0.073438,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00356)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.35625,
+            0.642188,
+            0.090625,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00481)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.13125,
+            0.778906,
+            0.05625,
+            0.051562
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00290)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 0,
+          "bbox": [
+            0.392969,
+            0.842969,
+            0.092188,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00447)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.204687,
+            0.932813,
+            0.05,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00203)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.119531,
+            0.655469,
+            0.048438,
+            0.039062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00189)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 4,
+          "bbox": [
+            0.304688,
+            0.407813,
+            0.04375,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00232)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 5,
+          "bbox": [
+            0.272656,
+            0.028906,
+            0.067187,
+            0.039062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00262)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__171|lighting_variations",
+      "source_sha256": "a97843ffbdb8257ba642e827bd25493d489ec3ae93a573949464e4177be9d388",
+      "source_group": "01_PCB__171",
+      "source_image": "data/processed/pcb/images/val/01_PCB__171.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__171_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.834984984984985,
+      "seed": 2578459969,
+      "sha256": "150a927a1641b6c202dbd8ccb8b3f543e924bcf9420a788b472e55adeb034f61",
+      "params": {
+        "max_falloff_scale": 0.4174924924924925
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__171|reflections",
+      "source_sha256": "a97843ffbdb8257ba642e827bd25493d489ec3ae93a573949464e4177be9d388",
+      "source_group": "01_PCB__171",
+      "source_image": "data/processed/pcb/images/val/01_PCB__171.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__171_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8104604604604604,
+      "seed": 2244827920,
+      "sha256": "c7c8cbb7df6d03b0ceb1e02b7cb1262c13d993c518a70f6f1da6e4c5278a9c50",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.35625,
+            0.642188,
+            0.090625,
+            0.053125
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__215|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__215.jpg",
+      "source_sha256": "1c14c4c9fb900f4f58762d19c5cab4fa430bcd371fe7fb21481f39e5b4862ff7",
+      "source_group": "01_PCB__215",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__215.jpg",
+      "sha256": "1c14c4c9fb900f4f58762d19c5cab4fa430bcd371fe7fb21481f39e5b4862ff7"
+    },
+    {
+      "item_id": "01_PCB__215|blur",
+      "source_sha256": "1c14c4c9fb900f4f58762d19c5cab4fa430bcd371fe7fb21481f39e5b4862ff7",
+      "source_group": "01_PCB__215",
+      "source_image": "data/processed/pcb/images/val/01_PCB__215.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__215_blur.png",
+      "condition": "blur",
+      "severity": 0.7609109109109109,
+      "seed": 307686821,
+      "sha256": "fcbf3c734f6e5ddba86e19bcdcff4466079969194af1285a9e32337788f5e173",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.471875,
+            0.433594,
+            0.0625,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00283)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.603906,
+            0.4125,
+            0.073438,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00390)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 5,
+          "bbox": [
+            0.164062,
+            0.408594,
+            0.06875,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00312)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.246094,
+            0.339062,
+            0.057813,
+            0.065625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00379)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__215|lighting_variations",
+      "source_sha256": "1c14c4c9fb900f4f58762d19c5cab4fa430bcd371fe7fb21481f39e5b4862ff7",
+      "source_group": "01_PCB__215",
+      "source_image": "data/processed/pcb/images/val/01_PCB__215.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__215_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7959459459459459,
+      "seed": 2147746891,
+      "sha256": "229c7c97a5a04a91b461e61c59ac7afe459ae8cb11a41c9ec5c866535149c8f3",
+      "params": {
+        "max_falloff_scale": 0.39797297297297296
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__215|reflections",
+      "source_sha256": "1c14c4c9fb900f4f58762d19c5cab4fa430bcd371fe7fb21481f39e5b4862ff7",
+      "source_group": "01_PCB__215",
+      "source_image": "data/processed/pcb/images/val/01_PCB__215.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__215_reflections.png",
+      "condition": "reflections",
+      "severity": 0.5862362362362362,
+      "seed": 2441494472,
+      "sha256": "402152115efac45d1ee6fcce743dd620d22518e4f6f64b0fd655779dd53abcf4",
+      "params": {
+        "num_glints": 8
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__216|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__216.jpg",
+      "source_sha256": "d7ba4e7e64b89b6ad1f639e9dd2590d1e017d812b3c138b8880b014121e397ae",
+      "source_group": "01_PCB__216",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__216.jpg",
+      "sha256": "d7ba4e7e64b89b6ad1f639e9dd2590d1e017d812b3c138b8880b014121e397ae"
+    },
+    {
+      "item_id": "01_PCB__216|blur",
+      "source_sha256": "d7ba4e7e64b89b6ad1f639e9dd2590d1e017d812b3c138b8880b014121e397ae",
+      "source_group": "01_PCB__216",
+      "source_image": "data/processed/pcb/images/val/01_PCB__216.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__216_blur.png",
+      "condition": "blur",
+      "severity": 0.7203703703703703,
+      "seed": 3450377740,
+      "sha256": "4dac54e8291e06c1edcf1c0c23e19aeaade2f8602a8bd0ab0e1e715bb5d31177",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.096875,
+            0.692969,
+            0.053125,
+            0.064062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00340)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.501563,
+            0.560156,
+            0.05,
+            0.057813
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00289)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.474219,
+            0.225,
+            0.064062,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00280)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.584375,
+            0.185156,
+            0.05625,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00272)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 4,
+          "bbox": [
+            0.45,
+            0.404687,
+            0.05625,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00299)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 5,
+          "bbox": [
+            0.903906,
+            0.422656,
+            0.060937,
+            0.076563
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00467)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__216|lighting_variations",
+      "source_sha256": "d7ba4e7e64b89b6ad1f639e9dd2590d1e017d812b3c138b8880b014121e397ae",
+      "source_group": "01_PCB__216",
+      "source_image": "data/processed/pcb/images/val/01_PCB__216.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__216_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.43208208208208204,
+      "seed": 2433794164,
+      "sha256": "7d7bf342f27ededf0ce4903300a3d929997a07662b1bc79c913e337b381b9a20",
+      "params": {
+        "max_falloff_scale": 0.21604104104104102
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__216|reflections",
+      "source_sha256": "d7ba4e7e64b89b6ad1f639e9dd2590d1e017d812b3c138b8880b014121e397ae",
+      "source_group": "01_PCB__216",
+      "source_image": "data/processed/pcb/images/val/01_PCB__216.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__216_reflections.png",
+      "condition": "reflections",
+      "severity": 0.4626126126126126,
+      "seed": 653956225,
+      "sha256": "df65e32c7408a48a05c10b7fedd3d6d91a564542661f0069f25a56795ee73a11",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__266|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__266.jpg",
+      "source_sha256": "0a74815eb005534b8f2cce2dcb94963f797bb42c5469ac205addd24cdb5f29fa",
+      "source_group": "01_PCB__266",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__266.jpg",
+      "sha256": "0a74815eb005534b8f2cce2dcb94963f797bb42c5469ac205addd24cdb5f29fa"
+    },
+    {
+      "item_id": "01_PCB__266|blur",
+      "source_sha256": "0a74815eb005534b8f2cce2dcb94963f797bb42c5469ac205addd24cdb5f29fa",
+      "source_group": "01_PCB__266",
+      "source_image": "data/processed/pcb/images/val/01_PCB__266.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__266_blur.png",
+      "condition": "blur",
+      "severity": 0.4626126126126126,
+      "seed": 2523409225,
+      "sha256": "58cdba59c1bf44847772c6718195d2b66b0837c89c313a5a2adc1f9b696d8c42",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__266|lighting_variations",
+      "source_sha256": "0a74815eb005534b8f2cce2dcb94963f797bb42c5469ac205addd24cdb5f29fa",
+      "source_group": "01_PCB__266",
+      "source_image": "data/processed/pcb/images/val/01_PCB__266.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__266_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.355005005005005,
+      "seed": 157190010,
+      "sha256": "c29a71c005b331ef98904785158634c10122f2237c5d0b4f7de151ef50b69329",
+      "params": {
+        "max_falloff_scale": 0.1775025025025025
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__266|reflections",
+      "source_sha256": "0a74815eb005534b8f2cce2dcb94963f797bb42c5469ac205addd24cdb5f29fa",
+      "source_group": "01_PCB__266",
+      "source_image": "data/processed/pcb/images/val/01_PCB__266.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__266_reflections.png",
+      "condition": "reflections",
+      "severity": 0.6347847847847847,
+      "seed": 974305569,
+      "sha256": "2ab428f6f5ccea15c1560038f8b42e02cc65de4dd3b7057539c47d2c3d476e37",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__371|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__371.jpg",
+      "source_sha256": "ab52823d18fae6422c24f38de35a2454ff7facd89b5da9d89d5f906413c884d1",
+      "source_group": "01_PCB__371",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__371.jpg",
+      "sha256": "ab52823d18fae6422c24f38de35a2454ff7facd89b5da9d89d5f906413c884d1"
+    },
+    {
+      "item_id": "01_PCB__371|blur",
+      "source_sha256": "ab52823d18fae6422c24f38de35a2454ff7facd89b5da9d89d5f906413c884d1",
+      "source_group": "01_PCB__371",
+      "source_image": "data/processed/pcb/images/val/01_PCB__371.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__371_blur.png",
+      "condition": "blur",
+      "severity": 0.5602102102102102,
+      "seed": 1998495420,
+      "sha256": "37dbec5f6463f3db62a57197d2c6a3f0de77313b5452a7b1ab72a5fee4ef3257",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.266406,
+            0.907813,
+            0.042188,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00224)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.664844,
+            0.960938,
+            0.092188,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00432)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.277344,
+            0.670312,
+            0.054688,
+            0.059375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00325)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 5,
+          "bbox": [
+            0.41875,
+            0.26875,
+            0.05,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00266)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.3625,
+            0.420312,
+            0.05,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00219)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.654687,
+            0.410938,
+            0.059375,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00260)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__371|lighting_variations",
+      "source_sha256": "ab52823d18fae6422c24f38de35a2454ff7facd89b5da9d89d5f906413c884d1",
+      "source_group": "01_PCB__371",
+      "source_image": "data/processed/pcb/images/val/01_PCB__371.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__371_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.4786286286286286,
+      "seed": 853533257,
+      "sha256": "01fdf06fcf70057017a50d502e25c90ffe11766f083c41faba1f8a8b89f4b492",
+      "params": {
+        "max_falloff_scale": 0.2393143143143143
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__371|reflections",
+      "source_sha256": "ab52823d18fae6422c24f38de35a2454ff7facd89b5da9d89d5f906413c884d1",
+      "source_group": "01_PCB__371",
+      "source_image": "data/processed/pcb/images/val/01_PCB__371.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__371_reflections.png",
+      "condition": "reflections",
+      "severity": 0.41006006006006,
+      "seed": 688649120,
+      "sha256": "e467e6536372d1f72bca0e465d1e30d9884e19fde4a56bebce7ef574228abd7a",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__41|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__41.jpg",
+      "source_sha256": "c93b0b888ed915e78a2f7656f812ef8c0c8bb1c64e9900273da6f7d61672e16d",
+      "source_group": "01_PCB__41",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__41.jpg",
+      "sha256": "c93b0b888ed915e78a2f7656f812ef8c0c8bb1c64e9900273da6f7d61672e16d"
+    },
+    {
+      "item_id": "01_PCB__41|blur",
+      "source_sha256": "c93b0b888ed915e78a2f7656f812ef8c0c8bb1c64e9900273da6f7d61672e16d",
+      "source_group": "01_PCB__41",
+      "source_image": "data/processed/pcb/images/val/01_PCB__41.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__41_blur.png",
+      "condition": "blur",
+      "severity": 0.43358358358358356,
+      "seed": 2815407167,
+      "sha256": "e093422df6c713b0c7126d437a74ba9cd8dbb05bfaeeafb036ef17c617be1738",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__41|lighting_variations",
+      "source_sha256": "c93b0b888ed915e78a2f7656f812ef8c0c8bb1c64e9900273da6f7d61672e16d",
+      "source_group": "01_PCB__41",
+      "source_image": "data/processed/pcb/images/val/01_PCB__41.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__41_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7428928928928928,
+      "seed": 370416785,
+      "sha256": "7015b8d587f1787fe2e217df76325a326a9cefb8436c13c0b43f9548dbc6d516",
+      "params": {
+        "max_falloff_scale": 0.3714464464464464
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__41|reflections",
+      "source_sha256": "c93b0b888ed915e78a2f7656f812ef8c0c8bb1c64e9900273da6f7d61672e16d",
+      "source_group": "01_PCB__41",
+      "source_image": "data/processed/pcb/images/val/01_PCB__41.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__41_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8019519519519519,
+      "seed": 2173559903,
+      "sha256": "d221939a5c9ee95f1e7ec19d06a080d96937ebbcff0a679cb41bf5a823ffb8a9",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.366406,
+            0.45,
+            0.045312,
+            0.05625
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 4,
+          "bbox": [
+            0.525,
+            0.529687,
+            0.05625,
+            0.075
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__485|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__485.jpg",
+      "source_sha256": "6c036106a7f41e5d939ac31fb3b5e44fd3cf05b39c8ccfd09bd868db3485d4cc",
+      "source_group": "01_PCB__485",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__485.jpg",
+      "sha256": "6c036106a7f41e5d939ac31fb3b5e44fd3cf05b39c8ccfd09bd868db3485d4cc"
+    },
+    {
+      "item_id": "01_PCB__485|blur",
+      "source_sha256": "6c036106a7f41e5d939ac31fb3b5e44fd3cf05b39c8ccfd09bd868db3485d4cc",
+      "source_group": "01_PCB__485",
+      "source_image": "data/processed/pcb/images/val/01_PCB__485.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__485_blur.png",
+      "condition": "blur",
+      "severity": 0.5657157157157157,
+      "seed": 280211431,
+      "sha256": "e52697f715cccf3c029f5ab9c8ae6cb2924092ca669b69c94ec6da4a4bd0f21d",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.504687,
+            0.373437,
+            0.046875,
+            0.0625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00293)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.750781,
+            0.610938,
+            0.085938,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00376)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.40625,
+            0.353125,
+            0.04375,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00191)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.570312,
+            0.382812,
+            0.059375,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00278)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 4,
+          "bbox": [
+            0.463281,
+            0.30625,
+            0.051562,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00242)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 5,
+          "bbox": [
+            0.432812,
+            0.133594,
+            0.05625,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00237)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 2,
+          "bbox": [
+            0.663281,
+            0.202344,
+            0.048438,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00219)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 1,
+          "bbox": [
+            0.357812,
+            0.414062,
+            0.053125,
+            0.0375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00199)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__485|lighting_variations",
+      "source_sha256": "6c036106a7f41e5d939ac31fb3b5e44fd3cf05b39c8ccfd09bd868db3485d4cc",
+      "source_group": "01_PCB__485",
+      "source_image": "data/processed/pcb/images/val/01_PCB__485.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__485_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.6583083083083083,
+      "seed": 2841400616,
+      "sha256": "740fc5ceb0379e11cdcb3f6d8766d6e026d1ce16c836daad9dd916e5e7f98868",
+      "params": {
+        "max_falloff_scale": 0.32915415415415417
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__485|reflections",
+      "source_sha256": "6c036106a7f41e5d939ac31fb3b5e44fd3cf05b39c8ccfd09bd868db3485d4cc",
+      "source_group": "01_PCB__485",
+      "source_image": "data/processed/pcb/images/val/01_PCB__485.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__485_reflections.png",
+      "condition": "reflections",
+      "severity": 0.41156156156156154,
+      "seed": 753262123,
+      "sha256": "051fc71880d709fb427cc17c2f65499965f7e6d8327603800530a0d44efe2922",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__500|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__500.jpg",
+      "source_sha256": "b1eabcd1722da7102c0b660985419d10d6a6321dd5eb0311c60d27bad010f97e",
+      "source_group": "01_PCB__500",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__500.jpg",
+      "sha256": "b1eabcd1722da7102c0b660985419d10d6a6321dd5eb0311c60d27bad010f97e"
+    },
+    {
+      "item_id": "01_PCB__500|blur",
+      "source_sha256": "b1eabcd1722da7102c0b660985419d10d6a6321dd5eb0311c60d27bad010f97e",
+      "source_group": "01_PCB__500",
+      "source_image": "data/processed/pcb/images/val/01_PCB__500.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__500_blur.png",
+      "condition": "blur",
+      "severity": 0.5522022022022022,
+      "seed": 534933404,
+      "sha256": "f92d67b8cf011bd89f162d08a5b8878583e8e4d3aad80e20c8798aa1c5e3e33c",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.178125,
+            0.301563,
+            0.05,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00266)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.410938,
+            0.2375,
+            0.0375,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00187)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.538281,
+            0.2,
+            0.051562,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00274)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 1,
+          "bbox": [
+            0.110937,
+            0.196094,
+            0.0375,
+            0.057813
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00217)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 1,
+          "bbox": [
+            0.629687,
+            0.290625,
+            0.046875,
+            0.0625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00293)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.676562,
+            0.414062,
+            0.05625,
+            0.0375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00211)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 2,
+          "bbox": [
+            0.436719,
+            0.473438,
+            0.048438,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00197)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 2,
+          "bbox": [
+            0.551562,
+            0.102344,
+            0.05,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00227)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 4,
+          "bbox": [
+            0.225,
+            0.080469,
+            0.05,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00211)"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 4,
+          "bbox": [
+            0.622656,
+            0.542188,
+            0.039062,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00195)"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 5,
+          "bbox": [
+            0.613281,
+            0.423438,
+            0.045312,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00212)"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 5,
+          "bbox": [
+            0.703906,
+            0.221875,
+            0.048438,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00272)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__500|lighting_variations",
+      "source_sha256": "b1eabcd1722da7102c0b660985419d10d6a6321dd5eb0311c60d27bad010f97e",
+      "source_group": "01_PCB__500",
+      "source_image": "data/processed/pcb/images/val/01_PCB__500.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__500_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.6668168168168168,
+      "seed": 3672468633,
+      "sha256": "42975d72a9d71685249098234e2b335f8bc1201fb8f50fed7c568fe48fd00f05",
+      "params": {
+        "max_falloff_scale": 0.3334084084084084
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__500|reflections",
+      "source_sha256": "b1eabcd1722da7102c0b660985419d10d6a6321dd5eb0311c60d27bad010f97e",
+      "source_group": "01_PCB__500",
+      "source_image": "data/processed/pcb/images/val/01_PCB__500.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__500_reflections.png",
+      "condition": "reflections",
+      "severity": 0.6432932932932933,
+      "seed": 971328586,
+      "sha256": "9a3c5d5d80abb8b064fe0509f5c011a490d874e797dcbc6e95daadb778622f32",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__502|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__502.jpg",
+      "source_sha256": "26eaaee408b58e921d67ef979496625917ce68643ebba05aed53bf8d45b92ab6",
+      "source_group": "01_PCB__502",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__502.jpg",
+      "sha256": "26eaaee408b58e921d67ef979496625917ce68643ebba05aed53bf8d45b92ab6"
+    },
+    {
+      "item_id": "01_PCB__502|blur",
+      "source_sha256": "26eaaee408b58e921d67ef979496625917ce68643ebba05aed53bf8d45b92ab6",
+      "source_group": "01_PCB__502",
+      "source_image": "data/processed/pcb/images/val/01_PCB__502.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__502_blur.png",
+      "condition": "blur",
+      "severity": 0.6813313313313314,
+      "seed": 3291529662,
+      "sha256": "985760e437ce60c4b0d5a5a15f1666a14eb26a21cab6d11ed2d7227d4401fd52",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.646875,
+            0.382812,
+            0.053125,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00249)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.740625,
+            0.476562,
+            0.075,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00352)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.135156,
+            0.1375,
+            0.057813,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00289)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 1,
+          "bbox": [
+            0.734375,
+            0.1375,
+            0.040625,
+            0.084375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00343)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.341406,
+            0.130469,
+            0.051562,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00218)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.853906,
+            0.810937,
+            0.054688,
+            0.0625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00342)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 3,
+          "bbox": [
+            0.278125,
+            0.134375,
+            0.04375,
+            0.0375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00164)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 3,
+          "bbox": [
+            0.289844,
+            0.401562,
+            0.051562,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00209)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 4,
+          "bbox": [
+            0.166406,
+            0.525,
+            0.054688,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00239)"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 4,
+          "bbox": [
+            0.4,
+            0.13125,
+            0.046875,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00190)"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 5,
+          "bbox": [
+            0.557031,
+            0.153125,
+            0.045312,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00198)"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 5,
+          "bbox": [
+            0.313281,
+            0.0625,
+            0.048438,
+            0.0375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00182)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__502|lighting_variations",
+      "source_sha256": "26eaaee408b58e921d67ef979496625917ce68643ebba05aed53bf8d45b92ab6",
+      "source_group": "01_PCB__502",
+      "source_image": "data/processed/pcb/images/val/01_PCB__502.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__502_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.6703203203203203,
+      "seed": 2869756640,
+      "sha256": "1253e4519b1b66c8d7269e847b309be689e1a1827bb50909b3e7594dc5f48342",
+      "params": {
+        "max_falloff_scale": 0.33516016016016015
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__502|reflections",
+      "source_sha256": "26eaaee408b58e921d67ef979496625917ce68643ebba05aed53bf8d45b92ab6",
+      "source_group": "01_PCB__502",
+      "source_image": "data/processed/pcb/images/val/01_PCB__502.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__502_reflections.png",
+      "condition": "reflections",
+      "severity": 0.43908908908908906,
+      "seed": 733984178,
+      "sha256": "aa92380df8516e88d8213adbfd87a87ff99c3a6734c049a809b38ab4fedce1d1",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__54|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__54.jpg",
+      "source_sha256": "712c1107e6100ff46916a97a506ac2976ddeb015572dbb26a3ff5465f6e3fe15",
+      "source_group": "01_PCB__54",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__54.jpg",
+      "sha256": "712c1107e6100ff46916a97a506ac2976ddeb015572dbb26a3ff5465f6e3fe15"
+    },
+    {
+      "item_id": "01_PCB__54|blur",
+      "source_sha256": "712c1107e6100ff46916a97a506ac2976ddeb015572dbb26a3ff5465f6e3fe15",
+      "source_group": "01_PCB__54",
+      "source_image": "data/processed/pcb/images/val/01_PCB__54.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__54_blur.png",
+      "condition": "blur",
+      "severity": 0.8094594594594595,
+      "seed": 3864876918,
+      "sha256": "8087db3c7ed2bf759bb349c5e86a44a145210603ea4e78f4b548c46760fe00ca",
+      "params": {
+        "ksize": 17
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.449219,
+            0.392969,
+            0.057813,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00316)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.3,
+            0.3875,
+            0.06875,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00344)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.177344,
+            0.425781,
+            0.048438,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00265)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.292187,
+            0.223438,
+            0.05625,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00281)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 5,
+          "bbox": [
+            0.56875,
+            0.139844,
+            0.06875,
+            0.070312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00483)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 2,
+          "bbox": [
+            0.239063,
+            0.314844,
+            0.059375,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00250)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 0,
+          "bbox": [
+            0.572656,
+            0.669531,
+            0.060937,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00295)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 2,
+          "bbox": [
+            0.346875,
+            0.682813,
+            0.05625,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00281)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__54|lighting_variations",
+      "source_sha256": "712c1107e6100ff46916a97a506ac2976ddeb015572dbb26a3ff5465f6e3fe15",
+      "source_group": "01_PCB__54",
+      "source_image": "data/processed/pcb/images/val/01_PCB__54.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__54_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.35300300300300297,
+      "seed": 2768750006,
+      "sha256": "a37473d7a5328253edaf937481a110c2f164fe3d97239c0f5606b97c2a333620",
+      "params": {
+        "max_falloff_scale": 0.17650150150150148
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__54|reflections",
+      "source_sha256": "712c1107e6100ff46916a97a506ac2976ddeb015572dbb26a3ff5465f6e3fe15",
+      "source_group": "01_PCB__54",
+      "source_image": "data/processed/pcb/images/val/01_PCB__54.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__54_reflections.png",
+      "condition": "reflections",
+      "severity": 0.7318818818818819,
+      "seed": 3071831763,
+      "sha256": "28c49877f65e959bc443938c52a9b81c4999188cb4677afe5a37944ff07cbef0",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 7,
+          "class_id": 0,
+          "bbox": [
+            0.572656,
+            0.669531,
+            0.060937,
+            0.048438
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__563|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__563.jpg",
+      "source_sha256": "ecd36afc9abd4c79d2666aaaa339c9288f5dc65c36489afb59a01bf18b7c6f05",
+      "source_group": "01_PCB__563",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__563.jpg",
+      "sha256": "ecd36afc9abd4c79d2666aaaa339c9288f5dc65c36489afb59a01bf18b7c6f05"
+    },
+    {
+      "item_id": "01_PCB__563|blur",
+      "source_sha256": "ecd36afc9abd4c79d2666aaaa339c9288f5dc65c36489afb59a01bf18b7c6f05",
+      "source_group": "01_PCB__563",
+      "source_image": "data/processed/pcb/images/val/01_PCB__563.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__563_blur.png",
+      "condition": "blur",
+      "severity": 0.5542042042042041,
+      "seed": 3787439408,
+      "sha256": "c2c1a6fb40176541514212632561f9f54c1f32ea0c622fe19d1e15d46aca2de7",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.476562,
+            0.589063,
+            0.05625,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00316)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.538281,
+            0.646875,
+            0.057813,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00289)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 5,
+          "bbox": [
+            0.415625,
+            0.265625,
+            0.05625,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00281)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.473438,
+            0.323437,
+            0.046875,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00264)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 5,
+          "bbox": [
+            0.167187,
+            0.082812,
+            0.04375,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00246)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 2,
+          "bbox": [
+            0.172656,
+            0.18125,
+            0.048438,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00197)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.34375,
+            0.264062,
+            0.059375,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00334)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__563|lighting_variations",
+      "source_sha256": "ecd36afc9abd4c79d2666aaaa339c9288f5dc65c36489afb59a01bf18b7c6f05",
+      "source_group": "01_PCB__563",
+      "source_image": "data/processed/pcb/images/val/01_PCB__563.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__563_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7584084084084084,
+      "seed": 1498179816,
+      "sha256": "d8bbc9bdced6d54c2c0541796a38521a7b58ea7ce3a451f7506307d9dc0ab3a6",
+      "params": {
+        "max_falloff_scale": 0.3792042042042042
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__563|reflections",
+      "source_sha256": "ecd36afc9abd4c79d2666aaaa339c9288f5dc65c36489afb59a01bf18b7c6f05",
+      "source_group": "01_PCB__563",
+      "source_image": "data/processed/pcb/images/val/01_PCB__563.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__563_reflections.png",
+      "condition": "reflections",
+      "severity": 0.3825325325325325,
+      "seed": 494716065,
+      "sha256": "12235b3d31f47dbdd0c3036749c8d83ee0aee1ac8b8273d839f94a4ddce8d0df",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__569|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__569.jpg",
+      "source_sha256": "c2f52da78060c185567b7846b00351b79739edc93ea1ab21d118b5c283395b44",
+      "source_group": "01_PCB__569",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__569.jpg",
+      "sha256": "c2f52da78060c185567b7846b00351b79739edc93ea1ab21d118b5c283395b44"
+    },
+    {
+      "item_id": "01_PCB__569|blur",
+      "source_sha256": "c2f52da78060c185567b7846b00351b79739edc93ea1ab21d118b5c283395b44",
+      "source_group": "01_PCB__569",
+      "source_image": "data/processed/pcb/images/val/01_PCB__569.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__569_blur.png",
+      "condition": "blur",
+      "severity": 0.5341841841841841,
+      "seed": 3088674368,
+      "sha256": "83f5c38166cc82af641dbd2b695b87acc6439094ff33db83225977dfe570d513",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 2,
+          "bbox": [
+            0.292187,
+            0.364844,
+            0.059375,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00325)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.309375,
+            0.480469,
+            0.0625,
+            0.039062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00244)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.513281,
+            0.552344,
+            0.054688,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00265)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 4,
+          "bbox": [
+            0.658594,
+            0.060937,
+            0.076563,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00407)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__569|lighting_variations",
+      "source_sha256": "c2f52da78060c185567b7846b00351b79739edc93ea1ab21d118b5c283395b44",
+      "source_group": "01_PCB__569",
+      "source_image": "data/processed/pcb/images/val/01_PCB__569.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__569_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.4175675675675675,
+      "seed": 2459629135,
+      "sha256": "ba32ae9febd5fb271ea6be7f37ebd7d0b86ee7956585a5b70e3665e8d6e249ff",
+      "params": {
+        "max_falloff_scale": 0.20878378378378376
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__569|reflections",
+      "source_sha256": "c2f52da78060c185567b7846b00351b79739edc93ea1ab21d118b5c283395b44",
+      "source_group": "01_PCB__569",
+      "source_image": "data/processed/pcb/images/val/01_PCB__569.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__569_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8304804804804804,
+      "seed": 346638960,
+      "sha256": "52f996162eaa7f66536beb0a649a1cc144c2693e15a1f2e270758998c5655057",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.513281,
+            0.552344,
+            0.054688,
+            0.048438
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__637|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__637.jpg",
+      "source_sha256": "2994e31171687af37db1ee35031ad3112b2b29fe691e626e434112f420ab18f9",
+      "source_group": "01_PCB__637",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__637.jpg",
+      "sha256": "2994e31171687af37db1ee35031ad3112b2b29fe691e626e434112f420ab18f9"
+    },
+    {
+      "item_id": "01_PCB__637|blur",
+      "source_sha256": "2994e31171687af37db1ee35031ad3112b2b29fe691e626e434112f420ab18f9",
+      "source_group": "01_PCB__637",
+      "source_image": "data/processed/pcb/images/val/01_PCB__637.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__637_blur.png",
+      "condition": "blur",
+      "severity": 0.5807307307307307,
+      "seed": 371389461,
+      "sha256": "46f0d4c25c62fe5a8ba0870f58889f1e533ee7f8a565ece804a292f89b45d3ab",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.383594,
+            0.321875,
+            0.054688,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00308)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.229687,
+            0.425781,
+            0.05,
+            0.060937
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00305)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 5,
+          "bbox": [
+            0.403906,
+            0.564844,
+            0.042188,
+            0.064062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00270)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.325781,
+            0.686719,
+            0.064062,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00270)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__637|lighting_variations",
+      "source_sha256": "2994e31171687af37db1ee35031ad3112b2b29fe691e626e434112f420ab18f9",
+      "source_group": "01_PCB__637",
+      "source_image": "data/processed/pcb/images/val/01_PCB__637.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__637_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5722222222222222,
+      "seed": 1963941444,
+      "sha256": "bee15246a1a7f2a8db09dfe50e7f5592d749ba0e2298271ce7267ae0f651dc5d",
+      "params": {
+        "max_falloff_scale": 0.2861111111111111
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__637|reflections",
+      "source_sha256": "2994e31171687af37db1ee35031ad3112b2b29fe691e626e434112f420ab18f9",
+      "source_group": "01_PCB__637",
+      "source_image": "data/processed/pcb/images/val/01_PCB__637.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__637_reflections.png",
+      "condition": "reflections",
+      "severity": 0.4766266266266266,
+      "seed": 1291023253,
+      "sha256": "b6c8fcacf19fbdfc5b5c6971993ca7c29560a23d2a44dd50eba9382bf04dad44",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__642|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__642.jpg",
+      "source_sha256": "d61e1d35f922bc7eb47bd5f3ef88c2f9d77890a837c55b53af6c366c8c5ebe2b",
+      "source_group": "01_PCB__642",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__642.jpg",
+      "sha256": "d61e1d35f922bc7eb47bd5f3ef88c2f9d77890a837c55b53af6c366c8c5ebe2b"
+    },
+    {
+      "item_id": "01_PCB__642|blur",
+      "source_sha256": "d61e1d35f922bc7eb47bd5f3ef88c2f9d77890a837c55b53af6c366c8c5ebe2b",
+      "source_group": "01_PCB__642",
+      "source_image": "data/processed/pcb/images/val/01_PCB__642.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__642_blur.png",
+      "condition": "blur",
+      "severity": 0.4801301301301301,
+      "seed": 3139862260,
+      "sha256": "b5fa9c5af2adf5f65ad72f36fbfb692bbc5965c70848d9fd5093d322cee5ea88",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__642|lighting_variations",
+      "source_sha256": "d61e1d35f922bc7eb47bd5f3ef88c2f9d77890a837c55b53af6c366c8c5ebe2b",
+      "source_group": "01_PCB__642",
+      "source_image": "data/processed/pcb/images/val/01_PCB__642.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__642_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5021521521521521,
+      "seed": 1630668304,
+      "sha256": "369331d29258b1948c677e2c4844894fc8848d2580985c81d430c552b48e250b",
+      "params": {
+        "max_falloff_scale": 0.25107607607607607
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__642|reflections",
+      "source_sha256": "d61e1d35f922bc7eb47bd5f3ef88c2f9d77890a837c55b53af6c366c8c5ebe2b",
+      "source_group": "01_PCB__642",
+      "source_image": "data/processed/pcb/images/val/01_PCB__642.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__642_reflections.png",
+      "condition": "reflections",
+      "severity": 0.7799299299299299,
+      "seed": 2354330859,
+      "sha256": "343f8a0ab3aeca676ea2804b9a5d94bbc22ca0730a81ce6c9c67094127a80373",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__643|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__643.jpg",
+      "source_sha256": "38622d51cf69f3f75c482d2c50404b25d4ce039de21f4fd5d9c534fd5625a63a",
+      "source_group": "01_PCB__643",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__643.jpg",
+      "sha256": "38622d51cf69f3f75c482d2c50404b25d4ce039de21f4fd5d9c534fd5625a63a"
+    },
+    {
+      "item_id": "01_PCB__643|blur",
+      "source_sha256": "38622d51cf69f3f75c482d2c50404b25d4ce039de21f4fd5d9c534fd5625a63a",
+      "source_group": "01_PCB__643",
+      "source_image": "data/processed/pcb/images/val/01_PCB__643.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__643_blur.png",
+      "condition": "blur",
+      "severity": 0.48463463463463463,
+      "seed": 3376756269,
+      "sha256": "4d2c4c55525cb9876df2a1c786225ea986e002c6e24e9ecb124c811b1fe80cbb",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__643|lighting_variations",
+      "source_sha256": "38622d51cf69f3f75c482d2c50404b25d4ce039de21f4fd5d9c534fd5625a63a",
+      "source_group": "01_PCB__643",
+      "source_image": "data/processed/pcb/images/val/01_PCB__643.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__643_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.3515015015015015,
+      "seed": 601717003,
+      "sha256": "503772bfe36c9dd600a2c026b4c2af05727ac2ea32bb51eb05cf83ccd768bb95",
+      "params": {
+        "max_falloff_scale": 0.17575075075075075
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__643|reflections",
+      "source_sha256": "38622d51cf69f3f75c482d2c50404b25d4ce039de21f4fd5d9c534fd5625a63a",
+      "source_group": "01_PCB__643",
+      "source_image": "data/processed/pcb/images/val/01_PCB__643.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__643_reflections.png",
+      "condition": "reflections",
+      "severity": 0.6212712712712712,
+      "seed": 2982371542,
+      "sha256": "72436b0cf7ac6219aeceac45fab3104d507fb9f220eafef3bd2bf3befc8622a6",
+      "params": {
+        "num_glints": 8
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__658|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__658.jpg",
+      "source_sha256": "6f93d9b098ab4fd497a6d2fa88a20199d11fe980b74037c93b1bfd9221e4b1e6",
+      "source_group": "01_PCB__658",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__658.jpg",
+      "sha256": "6f93d9b098ab4fd497a6d2fa88a20199d11fe980b74037c93b1bfd9221e4b1e6"
+    },
+    {
+      "item_id": "01_PCB__658|blur",
+      "source_sha256": "6f93d9b098ab4fd497a6d2fa88a20199d11fe980b74037c93b1bfd9221e4b1e6",
+      "source_group": "01_PCB__658",
+      "source_image": "data/processed/pcb/images/val/01_PCB__658.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__658_blur.png",
+      "condition": "blur",
+      "severity": 0.3515015015015015,
+      "seed": 1738733003,
+      "sha256": "b11431412a7f1013ca15ad0a628047c3eba68246e2356b2d73e0bbc2b71c4255",
+      "params": {
+        "ksize": 9
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__658|lighting_variations",
+      "source_sha256": "6f93d9b098ab4fd497a6d2fa88a20199d11fe980b74037c93b1bfd9221e4b1e6",
+      "source_group": "01_PCB__658",
+      "source_image": "data/processed/pcb/images/val/01_PCB__658.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__658_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.8034534534534534,
+      "seed": 3596787906,
+      "sha256": "48797528ff66f9c9f4e951f0b5f861257785298a5a7e3d588ffde87a4bb6fece",
+      "params": {
+        "max_falloff_scale": 0.4017267267267267
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__658|reflections",
+      "source_sha256": "6f93d9b098ab4fd497a6d2fa88a20199d11fe980b74037c93b1bfd9221e4b1e6",
+      "source_group": "01_PCB__658",
+      "source_image": "data/processed/pcb/images/val/01_PCB__658.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__658_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8329829829829829,
+      "seed": 591934965,
+      "sha256": "d806c74d183de8ca21adf87de52a9bef6c08e3d95d4fb481fc0930716f2acfba",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.4,
+            0.7,
+            0.0625,
+            0.046875
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__666|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__666.jpg",
+      "source_sha256": "6ba91d30ed14e98194314d8347c7efa660789fdb5ad85d1eaf5a97ed316d421e",
+      "source_group": "01_PCB__666",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__666.jpg",
+      "sha256": "6ba91d30ed14e98194314d8347c7efa660789fdb5ad85d1eaf5a97ed316d421e"
+    },
+    {
+      "item_id": "01_PCB__666|blur",
+      "source_sha256": "6ba91d30ed14e98194314d8347c7efa660789fdb5ad85d1eaf5a97ed316d421e",
+      "source_group": "01_PCB__666",
+      "source_image": "data/processed/pcb/images/val/01_PCB__666.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__666_blur.png",
+      "condition": "blur",
+      "severity": 0.395045045045045,
+      "seed": 4000332090,
+      "sha256": "77aee893a7369f636227df9db9c8ed12c773ac8761507879bdae0f9b4aee610d",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__666|lighting_variations",
+      "source_sha256": "6ba91d30ed14e98194314d8347c7efa660789fdb5ad85d1eaf5a97ed316d421e",
+      "source_group": "01_PCB__666",
+      "source_image": "data/processed/pcb/images/val/01_PCB__666.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__666_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5116616616616616,
+      "seed": 1683928323,
+      "sha256": "f0c97570a8e627934ecec71cbf2381d6d68aa63e71ff9e2e77181781d81fac62",
+      "params": {
+        "max_falloff_scale": 0.2558308308308308
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__666|reflections",
+      "source_sha256": "6ba91d30ed14e98194314d8347c7efa660789fdb5ad85d1eaf5a97ed316d421e",
+      "source_group": "01_PCB__666",
+      "source_image": "data/processed/pcb/images/val/01_PCB__666.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__666_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8429929929929929,
+      "seed": 1079499985,
+      "sha256": "0a4fedd8fb23990bb5123ef8678bcf1c04e6e1a072bd1777e407b40df65745df",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.46875,
+            0.571094,
+            0.053125,
+            0.057813
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__667|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__667.jpg",
+      "source_sha256": "85a5ec468c4d281c5abc8550004549802a7d47aeda2e374e913b5b1631ebb071",
+      "source_group": "01_PCB__667",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__667.jpg",
+      "sha256": "85a5ec468c4d281c5abc8550004549802a7d47aeda2e374e913b5b1631ebb071"
+    },
+    {
+      "item_id": "01_PCB__667|blur",
+      "source_sha256": "85a5ec468c4d281c5abc8550004549802a7d47aeda2e374e913b5b1631ebb071",
+      "source_group": "01_PCB__667",
+      "source_image": "data/processed/pcb/images/val/01_PCB__667.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__667_blur.png",
+      "condition": "blur",
+      "severity": 0.8214714714714715,
+      "seed": 1981150942,
+      "sha256": "586e68aa206d5b27dddb08bcd9a6eb5a92f98e4a4486662b5b946cee8c6b06ff",
+      "params": {
+        "ksize": 17
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.702344,
+            0.696875,
+            0.076563,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00335)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 4,
+          "bbox": [
+            0.296875,
+            0.35625,
+            0.05,
+            0.059375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00297)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 5,
+          "bbox": [
+            0.732812,
+            0.59375,
+            0.05625,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00299)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__667|lighting_variations",
+      "source_sha256": "85a5ec468c4d281c5abc8550004549802a7d47aeda2e374e913b5b1631ebb071",
+      "source_group": "01_PCB__667",
+      "source_image": "data/processed/pcb/images/val/01_PCB__667.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__667_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5592092092092091,
+      "seed": 1302163418,
+      "sha256": "c2579503a9d79e88a599154e471df7fa44c9d7a0922b69a34c74dc8246362ce9",
+      "params": {
+        "max_falloff_scale": 0.27960460460460457
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__667|reflections",
+      "source_sha256": "85a5ec468c4d281c5abc8550004549802a7d47aeda2e374e913b5b1631ebb071",
+      "source_group": "01_PCB__667",
+      "source_image": "data/processed/pcb/images/val/01_PCB__667.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__667_reflections.png",
+      "condition": "reflections",
+      "severity": 0.4511011011011011,
+      "seed": 2792315202,
+      "sha256": "23160c7f5d76f119ebaec3f3672082c61712d1b8ed8d094bfbd032ab746e4ae8",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__697|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__697.jpg",
+      "source_sha256": "babe47311333edbd15eacb82092e67014ca0deebca45edef6f07e86f4cd95960",
+      "source_group": "01_PCB__697",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__697.jpg",
+      "sha256": "babe47311333edbd15eacb82092e67014ca0deebca45edef6f07e86f4cd95960"
+    },
+    {
+      "item_id": "01_PCB__697|blur",
+      "source_sha256": "babe47311333edbd15eacb82092e67014ca0deebca45edef6f07e86f4cd95960",
+      "source_group": "01_PCB__697",
+      "source_image": "data/processed/pcb/images/val/01_PCB__697.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__697_blur.png",
+      "condition": "blur",
+      "severity": 0.6027527527527528,
+      "seed": 323735505,
+      "sha256": "74fbabe908663f52bcc38043d62a7b23e404f07d07b84749698cf8e8d32e7e71",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 2,
+          "bbox": [
+            0.546094,
+            0.344531,
+            0.045312,
+            0.039062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00177)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.692969,
+            0.227344,
+            0.045312,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00191)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.130469,
+            0.250781,
+            0.039062,
+            0.035937
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00140)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 5,
+          "bbox": [
+            0.525781,
+            0.067187,
+            0.042188,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00224)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.933594,
+            0.464062,
+            0.039062,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00159)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 5,
+          "bbox": [
+            0.682031,
+            0.558594,
+            0.039062,
+            0.035937
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00140)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 4,
+          "bbox": [
+            0.144531,
+            0.9125,
+            0.039062,
+            0.0375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00146)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__697|lighting_variations",
+      "source_sha256": "babe47311333edbd15eacb82092e67014ca0deebca45edef6f07e86f4cd95960",
+      "source_group": "01_PCB__697",
+      "source_image": "data/processed/pcb/images/val/01_PCB__697.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__697_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.6588088088088088,
+      "seed": 3438979617,
+      "sha256": "6898fc54d7d95b53d2705c1d13d3379281eec135db9f8ac82ba607a30eabb40d",
+      "params": {
+        "max_falloff_scale": 0.3294044044044044
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__697|reflections",
+      "source_sha256": "babe47311333edbd15eacb82092e67014ca0deebca45edef6f07e86f4cd95960",
+      "source_group": "01_PCB__697",
+      "source_image": "data/processed/pcb/images/val/01_PCB__697.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__697_reflections.png",
+      "condition": "reflections",
+      "severity": 0.43758758758758753,
+      "seed": 342565175,
+      "sha256": "de4cd715395fe74a747b150dbecb6c7fd237807d03910d951adb4bac233dfcb0",
+      "params": {
+        "num_glints": 7
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__7|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__7.jpg",
+      "source_sha256": "e961a4fd700539563a31263a65e960cdbf094c33cd56c5500b4c40474aba3739",
+      "source_group": "01_PCB__7",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__7.jpg",
+      "sha256": "e961a4fd700539563a31263a65e960cdbf094c33cd56c5500b4c40474aba3739"
+    },
+    {
+      "item_id": "01_PCB__7|blur",
+      "source_sha256": "e961a4fd700539563a31263a65e960cdbf094c33cd56c5500b4c40474aba3739",
+      "source_group": "01_PCB__7",
+      "source_image": "data/processed/pcb/images/val/01_PCB__7.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__7_blur.png",
+      "condition": "blur",
+      "severity": 0.6177677677677678,
+      "seed": 393693535,
+      "sha256": "3248a8c31ff2dbebb9e3ee518a1b3e7561070f034f1ad3b86295524fe7887899",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.596875,
+            0.690625,
+            0.0625,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00313)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.441406,
+            0.575,
+            0.064062,
+            0.059375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00380)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 5,
+          "bbox": [
+            0.590625,
+            0.417187,
+            0.05,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00250)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.164844,
+            0.517969,
+            0.045312,
+            0.051562
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00234)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 3,
+          "bbox": [
+            0.180469,
+            0.388281,
+            0.048438,
+            0.051562
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00250)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 2,
+          "bbox": [
+            0.464062,
+            0.395313,
+            0.05,
+            0.0625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00313)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 1,
+          "bbox": [
+            0.254688,
+            0.263281,
+            0.0875,
+            0.045312
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00396)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__7|lighting_variations",
+      "source_sha256": "e961a4fd700539563a31263a65e960cdbf094c33cd56c5500b4c40474aba3739",
+      "source_group": "01_PCB__7",
+      "source_image": "data/processed/pcb/images/val/01_PCB__7.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__7_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.49864864864864866,
+      "seed": 43881297,
+      "sha256": "5574bf641022c5d8bdf07fa42afbc9b1d3ecdf8876129a325d13d04f0e40cd4a",
+      "params": {
+        "max_falloff_scale": 0.24932432432432433
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__7|reflections",
+      "source_sha256": "e961a4fd700539563a31263a65e960cdbf094c33cd56c5500b4c40474aba3739",
+      "source_group": "01_PCB__7",
+      "source_image": "data/processed/pcb/images/val/01_PCB__7.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__7_reflections.png",
+      "condition": "reflections",
+      "severity": 0.7228728728728728,
+      "seed": 12357745,
+      "sha256": "4b155dc1944c3f792155f8cecf3f3cf3c0d551627affdaa781a10fdbd0b6222a",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.596875,
+            0.690625,
+            0.0625,
+            0.05
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.441406,
+            0.575,
+            0.064062,
+            0.059375
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 5,
+          "bbox": [
+            0.590625,
+            0.417187,
+            0.05,
+            0.05
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__796|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__796.jpg",
+      "source_sha256": "4a59f43d59c587bab73e4a7c9107e52af00dcc1897abcb1c05a212dea21296f8",
+      "source_group": "01_PCB__796",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__796.jpg",
+      "sha256": "4a59f43d59c587bab73e4a7c9107e52af00dcc1897abcb1c05a212dea21296f8"
+    },
+    {
+      "item_id": "01_PCB__796|blur",
+      "source_sha256": "4a59f43d59c587bab73e4a7c9107e52af00dcc1897abcb1c05a212dea21296f8",
+      "source_group": "01_PCB__796",
+      "source_image": "data/processed/pcb/images/val/01_PCB__796.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__796_blur.png",
+      "condition": "blur",
+      "severity": 0.7514014014014014,
+      "seed": 3600959802,
+      "sha256": "ef7fe4ad83dc11532cd761e742d8efb211decc0bcd0e87f6cfc5d2e38fe243eb",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.342969,
+            0.68125,
+            0.054688,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00222)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.670312,
+            0.338281,
+            0.04375,
+            0.039062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00171)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 5,
+          "bbox": [
+            0.753906,
+            0.28125,
+            0.045312,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00184)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 4,
+          "bbox": [
+            0.476562,
+            0.6625,
+            0.059375,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00315)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.3625,
+            0.317969,
+            0.05625,
+            0.051562
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00290)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.908594,
+            0.134375,
+            0.048438,
+            0.040625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00197)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 2,
+          "bbox": [
+            0.746875,
+            0.816406,
+            0.046875,
+            0.039062
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00183)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 0,
+          "bbox": [
+            0.203125,
+            0.0875,
+            0.046875,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00234)"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 1,
+          "bbox": [
+            0.104688,
+            0.753125,
+            0.040625,
+            0.0875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00355)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__796|lighting_variations",
+      "source_sha256": "4a59f43d59c587bab73e4a7c9107e52af00dcc1897abcb1c05a212dea21296f8",
+      "source_group": "01_PCB__796",
+      "source_image": "data/processed/pcb/images/val/01_PCB__796.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__796_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.5642142142142141,
+      "seed": 1284898428,
+      "sha256": "194704c9331c58e61c6a6125a7144cdc806c554a7710a3b020d5663de4369984",
+      "params": {
+        "max_falloff_scale": 0.28210710710710707
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__796|reflections",
+      "source_sha256": "4a59f43d59c587bab73e4a7c9107e52af00dcc1897abcb1c05a212dea21296f8",
+      "source_group": "01_PCB__796",
+      "source_image": "data/processed/pcb/images/val/01_PCB__796.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__796_reflections.png",
+      "condition": "reflections",
+      "severity": 0.7729229229229229,
+      "seed": 172776845,
+      "sha256": "55555a020643004b67835757bda6805763a156db95c2088df2fd6b784146e70b",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 3,
+          "class_id": 4,
+          "bbox": [
+            0.476562,
+            0.6625,
+            0.059375,
+            0.053125
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__873|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__873.jpg",
+      "source_sha256": "d9215fd82a1eaab978b1952df5b0977a88620c668548e24372c525fc58bbaca5",
+      "source_group": "01_PCB__873",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__873.jpg",
+      "sha256": "d9215fd82a1eaab978b1952df5b0977a88620c668548e24372c525fc58bbaca5"
+    },
+    {
+      "item_id": "01_PCB__873|blur",
+      "source_sha256": "d9215fd82a1eaab978b1952df5b0977a88620c668548e24372c525fc58bbaca5",
+      "source_group": "01_PCB__873",
+      "source_image": "data/processed/pcb/images/val/01_PCB__873.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__873_blur.png",
+      "condition": "blur",
+      "severity": 0.6062562562562562,
+      "seed": 3456623512,
+      "sha256": "5c78ebbb9abd2efeef39ea7495e49781b63fb0c1cc6c8a2d6417943955bb94c2",
+      "params": {
+        "ksize": 13
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 2,
+          "bbox": [
+            0.242969,
+            0.759375,
+            0.057813,
+            0.05625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00325)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.379688,
+            0.819531,
+            0.05625,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00272)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.496875,
+            0.682813,
+            0.053125,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00282)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.724219,
+            0.828906,
+            0.048438,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00235)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 5,
+          "bbox": [
+            0.105469,
+            0.7875,
+            0.051562,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00242)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__873|lighting_variations",
+      "source_sha256": "d9215fd82a1eaab978b1952df5b0977a88620c668548e24372c525fc58bbaca5",
+      "source_group": "01_PCB__873",
+      "source_image": "data/processed/pcb/images/val/01_PCB__873.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__873_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.6543043043043043,
+      "seed": 2620321608,
+      "sha256": "574e69e586879c8a16abfb41d9313efa0a83b6a1eb8e7f84a3cf6ca06d9ee8e4",
+      "params": {
+        "max_falloff_scale": 0.32715215215215215
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__873|reflections",
+      "source_sha256": "d9215fd82a1eaab978b1952df5b0977a88620c668548e24372c525fc58bbaca5",
+      "source_group": "01_PCB__873",
+      "source_image": "data/processed/pcb/images/val/01_PCB__873.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__873_reflections.png",
+      "condition": "reflections",
+      "severity": 0.7293793793793794,
+      "seed": 2231468758,
+      "sha256": "445988981dacbb64071ae95e2afecb75cfd51a0a7e8b93ab6d1c6547a6ac2206",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 4,
+          "bbox": [
+            0.496875,
+            0.682813,
+            0.053125,
+            0.053125
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__888|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__888.jpg",
+      "source_sha256": "6fb414033bb759f0852f0db16f1b4c471f7333fe51afbeda965008974eae40be",
+      "source_group": "01_PCB__888",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__888.jpg",
+      "sha256": "6fb414033bb759f0852f0db16f1b4c471f7333fe51afbeda965008974eae40be"
+    },
+    {
+      "item_id": "01_PCB__888|blur",
+      "source_sha256": "6fb414033bb759f0852f0db16f1b4c471f7333fe51afbeda965008974eae40be",
+      "source_group": "01_PCB__888",
+      "source_image": "data/processed/pcb/images/val/01_PCB__888.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__888_blur.png",
+      "condition": "blur",
+      "severity": 0.6778278278278278,
+      "seed": 1537145655,
+      "sha256": "fed545bb4c8e161ad473fd9fcccedba0cb9221ba74cffb0466cd4dad08ef996f",
+      "params": {
+        "ksize": 15
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.555469,
+            0.574219,
+            0.082812,
+            0.054688
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00453)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.45625,
+            0.301563,
+            0.05,
+            0.059375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00297)"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.735938,
+            0.36875,
+            0.04375,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00191)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.380469,
+            0.504687,
+            0.048438,
+            0.04375
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00212)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 4,
+          "bbox": [
+            0.275,
+            0.4375,
+            0.053125,
+            0.05
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00266)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 5,
+          "bbox": [
+            0.184375,
+            0.357812,
+            0.046875,
+            0.046875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00220)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 5,
+          "bbox": [
+            0.165625,
+            0.528125,
+            0.0625,
+            0.0625
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00391)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__888|lighting_variations",
+      "source_sha256": "6fb414033bb759f0852f0db16f1b4c471f7333fe51afbeda965008974eae40be",
+      "source_group": "01_PCB__888",
+      "source_image": "data/processed/pcb/images/val/01_PCB__888.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__888_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.7403903903903903,
+      "seed": 2567430780,
+      "sha256": "b3414dea3df69f4a7e6260c343aae37edbd9df9b466d1e8106bbd6f5ba482f7f",
+      "params": {
+        "max_falloff_scale": 0.37019519519519517
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__888|reflections",
+      "source_sha256": "6fb414033bb759f0852f0db16f1b4c471f7333fe51afbeda965008974eae40be",
+      "source_group": "01_PCB__888",
+      "source_image": "data/processed/pcb/images/val/01_PCB__888.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__888_reflections.png",
+      "condition": "reflections",
+      "severity": 0.8144644644644645,
+      "seed": 2404523928,
+      "sha256": "8c54e3625ab922d094b2a56df7c689878f6bbb32d6b0ace5fd4f16ef91105013",
+      "params": {
+        "num_glints": 10
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.555469,
+            0.574219,
+            0.082812,
+            0.054688
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.380469,
+            0.504687,
+            0.048438,
+            0.04375
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__980|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__980.jpg",
+      "source_sha256": "ee5d1cd769e1f6df8925bb50a83988619e884985b191b350fc438d37af7fcdc2",
+      "source_group": "01_PCB__980",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__980.jpg",
+      "sha256": "ee5d1cd769e1f6df8925bb50a83988619e884985b191b350fc438d37af7fcdc2"
+    },
+    {
+      "item_id": "01_PCB__980|blur",
+      "source_sha256": "ee5d1cd769e1f6df8925bb50a83988619e884985b191b350fc438d37af7fcdc2",
+      "source_group": "01_PCB__980",
+      "source_image": "data/processed/pcb/images/val/01_PCB__980.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__980_blur.png",
+      "condition": "blur",
+      "severity": 0.39404404404404403,
+      "seed": 622385088,
+      "sha256": "9753c4c9e375dbeedb8f0a4bf700b7a8482706046cd5ca3aefcc54fb2c6d340a",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__980|lighting_variations",
+      "source_sha256": "ee5d1cd769e1f6df8925bb50a83988619e884985b191b350fc438d37af7fcdc2",
+      "source_group": "01_PCB__980",
+      "source_image": "data/processed/pcb/images/val/01_PCB__980.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__980_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.41306306306306306,
+      "seed": 3767416126,
+      "sha256": "8fc7532cd33bd30f9db0dc84e339be59b53f252840d4581eb93e9c042106f76f",
+      "params": {
+        "max_falloff_scale": 0.20653153153153153
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__980|reflections",
+      "source_sha256": "ee5d1cd769e1f6df8925bb50a83988619e884985b191b350fc438d37af7fcdc2",
+      "source_group": "01_PCB__980",
+      "source_image": "data/processed/pcb/images/val/01_PCB__980.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__980_reflections.png",
+      "condition": "reflections",
+      "severity": 0.5702202202202202,
+      "seed": 3348042440,
+      "sha256": "0c193956dded6387e87be736cc3d1714768e574cb0985dd42222fe16fc02a6b9",
+      "params": {
+        "num_glints": 8
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__994|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__994.jpg",
+      "source_sha256": "da9db2c1296262c514126b25a4bfcba09e601896091f57f02aea7d62c968e488",
+      "source_group": "01_PCB__994",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__994.jpg",
+      "sha256": "da9db2c1296262c514126b25a4bfcba09e601896091f57f02aea7d62c968e488"
+    },
+    {
+      "item_id": "01_PCB__994|blur",
+      "source_sha256": "da9db2c1296262c514126b25a4bfcba09e601896091f57f02aea7d62c968e488",
+      "source_group": "01_PCB__994",
+      "source_image": "data/processed/pcb/images/val/01_PCB__994.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__994_blur.png",
+      "condition": "blur",
+      "severity": 0.4731231231231231,
+      "seed": 2213282246,
+      "sha256": "a2442a9d6d579725363c2baef9c581b501ea21cc60c678cd3c70e459a9176178",
+      "params": {
+        "ksize": 11
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__994|lighting_variations",
+      "source_sha256": "da9db2c1296262c514126b25a4bfcba09e601896091f57f02aea7d62c968e488",
+      "source_group": "01_PCB__994",
+      "source_image": "data/processed/pcb/images/val/01_PCB__994.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__994_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.49964964964964964,
+      "seed": 1362858299,
+      "sha256": "f28c23860b3b40b8dc3cab21a26e5ed2445dc4a866d2fc5ee947a9827da8e8c8",
+      "params": {
+        "max_falloff_scale": 0.24982482482482482
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__994|reflections",
+      "source_sha256": "da9db2c1296262c514126b25a4bfcba09e601896091f57f02aea7d62c968e488",
+      "source_group": "01_PCB__994",
+      "source_image": "data/processed/pcb/images/val/01_PCB__994.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__994_reflections.png",
+      "condition": "reflections",
+      "severity": 0.6257757757757758,
+      "seed": 1913977551,
+      "sha256": "ef0dc5132973a5b03a13fe667b92633acb8631a5d7aea4496a8dde0b0ca917bd",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__995|clean",
+      "source_image": "data/processed/pcb/images/val/01_PCB__995.jpg",
+      "source_sha256": "75cfa90dbd775dd84f53ec96452e7e3efe94088a18eb5aab70feea2e6436b295",
+      "source_group": "01_PCB__995",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/pcb/images/val/01_PCB__995.jpg",
+      "sha256": "75cfa90dbd775dd84f53ec96452e7e3efe94088a18eb5aab70feea2e6436b295"
+    },
+    {
+      "item_id": "01_PCB__995|blur",
+      "source_sha256": "75cfa90dbd775dd84f53ec96452e7e3efe94088a18eb5aab70feea2e6436b295",
+      "source_group": "01_PCB__995",
+      "source_image": "data/processed/pcb/images/val/01_PCB__995.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__995_blur.png",
+      "condition": "blur",
+      "severity": 0.8259759759759759,
+      "seed": 878279951,
+      "sha256": "2ca5f32f74845412dc352e204f287145abd1ba8974f030e72fc78ac463109352",
+      "params": {
+        "ksize": 17
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.425781,
+            0.48125,
+            0.092188,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00490)"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.407813,
+            0.605469,
+            0.040625,
+            0.067187
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00273)"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 1,
+          "bbox": [
+            0.178906,
+            0.570312,
+            0.073438,
+            0.053125
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00390)"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.482031,
+            0.591406,
+            0.048438,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00204)"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 4,
+          "bbox": [
+            0.452344,
+            0.435156,
+            0.048438,
+            0.048438
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00235)"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 4,
+          "bbox": [
+            0.742969,
+            0.830469,
+            0.045312,
+            0.042188
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00191)"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 1,
+          "bbox": [
+            0.269531,
+            0.498437,
+            0.042188,
+            0.06875
+          ],
+          "reason": "Defocus blur kernel exceeds object spatial extent (area fraction: 0.00290)"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "01_PCB__995|lighting_variations",
+      "source_sha256": "75cfa90dbd775dd84f53ec96452e7e3efe94088a18eb5aab70feea2e6436b295",
+      "source_group": "01_PCB__995",
+      "source_image": "data/processed/pcb/images/val/01_PCB__995.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__995_lighting_variations.png",
+      "condition": "lighting_variations",
+      "severity": 0.4751251251251251,
+      "seed": 815891250,
+      "sha256": "7c462e80129ca4d4352b685baabfb270a1f96f406a712384880ed4cf5200dfbc",
+      "params": {
+        "max_falloff_scale": 0.23756256256256256
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "01_PCB__995|reflections",
+      "source_sha256": "75cfa90dbd775dd84f53ec96452e7e3efe94088a18eb5aab70feea2e6436b295",
+      "source_group": "01_PCB__995",
+      "source_image": "data/processed/pcb/images/val/01_PCB__995.jpg",
+      "image_path": "experiments/phase2/manifests/pcb_final/heldout/01_PCB__995_reflections.png",
+      "condition": "reflections",
+      "severity": 0.7063563563563564,
+      "seed": 2170741712,
+      "sha256": "ac66cfa7feb7f0438b1d67e53f6ffde32ba0e1b990934a51867e55e03068b6d2",
+      "params": {
+        "num_glints": 9
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.425781,
+            0.48125,
+            0.092188,
+            0.053125
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.407813,
+            0.605469,
+            0.040625,
+            0.067187
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.482031,
+            0.591406,
+            0.048438,
+            0.042188
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 4,
+          "bbox": [
+            0.452344,
+            0.435156,
+            0.048438,
+            0.048438
+          ],
+          "reason": "High-intensity specular bloom saturation covers annotation bounding box"
+        }
+      ],
+      "label_ambiguity_flag": true
+    }
+  ]
+}

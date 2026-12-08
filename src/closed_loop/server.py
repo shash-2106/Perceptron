@@ -21,6 +21,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from src.closed_loop import perception, runner
 from src.closed_loop.domains import DOMAINS, PROJECT_ROOT, abspath, get_domain, label_classes, pools, relpath
 from src.closed_loop.graph import STAGES, graph_structure, run_dir
+from src.closed_loop.hardware import detect_hardware, resolve_device
 from src.closed_loop.store import ROOT, Store
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -28,6 +29,7 @@ FILE_ROOTS = ("data/processed/", "artifacts/closed_loop/", "artifacts/physical_s
 STREAMLIT_PORT = 8501
 store = Store()
 _streamlit: subprocess.Popen | None = None
+_default_device: str = "auto"
 
 
 class ApiError(Exception):
@@ -67,7 +69,8 @@ def domain_info(key: str) -> dict:
         current = store.current_model(key)
         info.update({"classes": list(dom.class_names.values()), "current_model": current["version"],
                      "models": [{"version": m["version"], "status": m["status"], "is_current": bool(m["is_current"]),
-                                 "parent": m["parent"], "run_id": m["run_id"]} for m in store.models(key)],
+                                 "parent": m["parent"], "run_id": m["run_id"], "sha256": m["sha256"][:12]}
+                                for m in store.models(key)],
                      "pool": {k: len(v) for k, v in pools(key).items()}, "defaults": dom.defaults})
     return info
 
@@ -104,15 +107,17 @@ def api_predict(body: dict) -> dict:
     conf = float(body.get("conf", perception.CONF_THRESHOLD))
     if not 0.05 <= conf <= 0.95:
         raise ApiError("Confidence threshold must be between 0.05 and 0.95")
+    device = body.get("device") or _default_device
     truth = perception.ground_truth(domain, image)
 
     def evaluate(path: Path) -> dict:
-        predictions = perception.predict(store, version, path, conf)
+        predictions = perception.predict(store, version, path, conf, device=device)
         result = perception.score(predictions, truth)
         return {"url": f"/files/{relpath(path)}", "predictions": predictions, "objects": result["objects"],
                 "metrics": perception.prf(result["tp"], result["fp"], result["fn"])}
 
-    out = {"model": version, "conf": conf, "ground_truth": truth, "original": evaluate(image), "stressed": None}
+    out = {"model": version, "conf": conf, "device": resolve_device(device)["device"],
+           "ground_truth": truth, "original": evaluate(image), "stressed": None}
     condition = body.get("condition")
     if condition:
         dom.condition(condition)
@@ -158,6 +163,43 @@ def api_simulator() -> dict:
             "streamlit": {"port": STREAMLIT_PORT, "running": port_open(STREAMLIT_PORT)}}
 
 
+def api_research_experiments() -> dict:
+    table_path = PROJECT_ROOT / "experiments" / "phase3" / "comparison_table.json"
+    rows = json.loads(table_path.read_text(encoding="utf-8")) if table_path.is_file() else []
+    p4_dir = PROJECT_ROOT / "experiments" / "phase4" / "metrics"
+    p4_rows = []
+    for jid in ("IDD-P4-S25", "IDD-P4-S50", "IDD-P4-S100", "IDD-P4-KD50", "IDD-P4-KD100"):
+        p = p4_dir / f"{jid}.json"
+        if not p.is_file():
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        fe = d["fixed_eval"]
+        p4_rows.append({
+            "job_id": jid, "domain": d["domain"], "model": d["model"], "description": d["description"],
+            "clean_p": round(fe["clean"]["precision"], 4), "clean_r": round(fe["clean"]["recall"], 4),
+            "clean_f1": round(fe["clean"]["f1"], 4),
+            "stressed_p": round(fe["stressed"]["precision"], 4), "stressed_r": round(fe["stressed"]["recall"], 4),
+            "stressed_f1": round(fe["stressed"]["f1"], 4),
+            "recovered": d["recovery"]["recovered"], "newly_broken": d["recovery"]["newly_broken"],
+            "kd_weight": d["train_telemetry"].get("kd_weight", 0.0),
+            "gate_status": d["gate"]["status"], "reasons": d["gate"]["reasons"],
+        })
+    confirm_path = p4_dir / "IDD-P4-CONFIRM.json"
+    confirm = json.loads(confirm_path.read_text(encoding="utf-8")) if confirm_path.is_file() else None
+    parity_dir = PROJECT_ROOT / "experiments" / "phase4" / "parity_audit"
+    parity_runs = []
+    for fname, label in (
+        ("repro_result.json", "controlled_reproduction"),
+        ("autonomous_result.json", "autonomous_orchestrated_scratch"),
+        ("multigen_result.json", "multigen_orchestrated_scratch"),
+    ):
+        fp = parity_dir / fname
+        if fp.is_file():
+            d = json.loads(fp.read_text(encoding="utf-8"))
+            parity_runs.append({"source": label, **d})
+    return {"phase2_3": rows, "phase4": p4_rows, "phase4_confirmation": confirm, "parity_audit": parity_runs}
+
+
 def port_open(port: int) -> bool:
     with socket.socket() as s:
         s.settimeout(0.3)
@@ -181,7 +223,9 @@ def route(method: str, path: str, query: dict, body: dict) -> tuple[int, dict]:
         active = store.active_runs() + [r for r in store.list_runs() if r["status"] == "awaiting_approval"]
         return 200, {"domains": [domain_info(k) for k in DOMAINS], "stages": [
             {"id": s, "label": label, "description": d} for s, label, d in STAGES],
-            "active": [run_view(r) for r in active]}
+            "active": [run_view(r) for r in active],
+            "hardware": detect_hardware(),
+            "default_device": resolve_device(_default_device)["device"]}
     if method == "GET" and parts == ["graph"]:
         return 200, graph_structure(store)
     if method == "GET" and parts == ["images"]:
@@ -201,7 +245,9 @@ def route(method: str, path: str, query: dict, body: dict) -> tuple[int, dict]:
         if method == "GET" and len(parts) == 1:
             return 200, {"runs": [run_view(r) for r in store.list_runs(query.get("domain"))]}
         if method == "POST" and len(parts) == 1:
-            run_id = runner.create_run(store, body.get("domain"), body.get("image", ""), body.get("settings"))
+            settings = dict(body.get("settings") or {})
+            settings.setdefault("device", _default_device)
+            run_id = runner.create_run(store, body.get("domain"), body.get("image", ""), settings)
             runner.launch(store, run_id, "run")
             return 201, {"run_id": run_id}
         run = store.get_run(parts[1]) if len(parts) > 1 else None
@@ -225,6 +271,8 @@ def route(method: str, path: str, query: dict, body: dict) -> tuple[int, dict]:
             return 200, {"ok": True}
     if method == "GET" and parts == ["hard-cases"]:
         return 200, api_hard_cases(query)
+    if method == "GET" and parts == ["research-experiments"]:
+        return 200, api_research_experiments()
     if method == "GET" and parts == ["simulator"]:
         return 200, api_simulator()
     if method == "POST" and parts == ["simulator", "launch"]:
@@ -301,12 +349,15 @@ class Handler(BaseHTTPRequestHandler):
         self.handle_request("POST")
 
 
-def serve(host: str = "127.0.0.1", port: int = 8600) -> None:
+def serve(host: str = "127.0.0.1", port: int = 8600, device: str = "auto") -> None:
+    global _default_device
+    _default_device = resolve_device(device)["device"] if device != "auto" else "auto"
     for key in DOMAINS:
         if get_domain(key).available()[0]:
             store.ensure_base_model(key)
     server = ThreadingHTTPServer((host, port), Handler)
-    print(f"Perceptron is running at http://{host}:{port}  (Ctrl+C to stop)", flush=True)
+    print(f"Perceptron is running at http://{host}:{port}  (device={resolve_device(_default_device)['device']}, Ctrl+C to stop)",
+          flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

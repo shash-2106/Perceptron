@@ -1,0 +1,13 @@
+# DeepPCB Domain Configuration (matches data/processed/pcb labels and best_trained_pcb.pt)
+path: data/processed/pcb
+train: images/train
+val: images/val
+
+nc: 6
+names:
+  0: open
+  1: short
+  2: mousebite
+  3: spur
+  4: copper
+  5: pin-hole

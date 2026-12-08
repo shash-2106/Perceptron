@@ -1,0 +1,5189 @@
+{
+  "manifest_version": "1.0",
+  "domain": "idd",
+  "run_id": "phase2-idd-cal-v1",
+  "benchmark_id": "phase2-idd-cal-v1",
+  "pool": "calibration",
+  "conditions": [
+    "fog",
+    "rain",
+    "low_light"
+  ],
+  "severity_band": [
+    0.35,
+    0.85
+  ],
+  "created_at": "2026-12-01T15:24:49+00:00",
+  "items": [
+    {
+      "item_id": "LOWLIGHT_115_00000000|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000000.png",
+      "source_sha256": "8545f5af9eace7bfe79317087c059b4918f9b386cdb94c92d70b2c8609dfbb4c",
+      "source_group": "LOWLIGHT_115",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000000.png",
+      "sha256": "8545f5af9eace7bfe79317087c059b4918f9b386cdb94c92d70b2c8609dfbb4c"
+    },
+    {
+      "item_id": "LOWLIGHT_115_00000000|fog",
+      "source_sha256": "8545f5af9eace7bfe79317087c059b4918f9b386cdb94c92d70b2c8609dfbb4c",
+      "source_group": "LOWLIGHT_115",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_115_00000000_fog.png",
+      "condition": "fog",
+      "severity": 0.821971971971972,
+      "seed": 2743176943,
+      "sha256": "066b59f01d797eb393691c9ca789de90905d7143e29b29c0b3ba5165f7104a30",
+      "params": {
+        "beta": 2.6083383383383385
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.264779,
+            0.79558,
+            0.009116,
+            0.00663
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.266436,
+            0.792265,
+            0.004144,
+            0.01105
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 0,
+          "bbox": [
+            0.241575,
+            0.802762,
+            0.043923,
+            0.051934
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 0,
+          "bbox": [
+            0.31326,
+            0.80442,
+            0.039779,
+            0.048619
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.601657,
+            0.832044,
+            0.024862,
+            0.117127
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.619475,
+            0.835912,
+            0.012431,
+            0.109392
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 0,
+          "bbox": [
+            0.197652,
+            0.79779,
+            0.027348,
+            0.044199
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_115_00000000|rain",
+      "source_sha256": "8545f5af9eace7bfe79317087c059b4918f9b386cdb94c92d70b2c8609dfbb4c",
+      "source_group": "LOWLIGHT_115",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_115_00000000_rain.png",
+      "condition": "rain",
+      "severity": 0.4901401401401401,
+      "seed": 3363380280,
+      "sha256": "3ee003f82a640e28a1d3f42d19ce8bba0fbb213a7bc6e0504cf3feb59f537260",
+      "params": {
+        "streak_density": 220,
+        "contrast_alpha": 0.901971971971972,
+        "brightness_beta": 4.901401401401401
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_115_00000000|low_light",
+      "source_sha256": "8545f5af9eace7bfe79317087c059b4918f9b386cdb94c92d70b2c8609dfbb4c",
+      "source_group": "LOWLIGHT_115",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_115_00000000_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5712212212212212,
+      "seed": 2431160442,
+      "sha256": "e0e519f7121d0c6397ea49783aa34fd4aefcfb78b972534e435516d2ca9ba2d8",
+      "params": {
+        "gamma": 2.6424424424424426,
+        "noise_sigma": 4.56976976976977
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_115_00000001|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000001.png",
+      "source_sha256": "f653d0e0a581140a7eeebeafbaa974c0ed18a0d870b254b3cbc4621f32c3850d",
+      "source_group": "LOWLIGHT_115",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000001.png",
+      "sha256": "f653d0e0a581140a7eeebeafbaa974c0ed18a0d870b254b3cbc4621f32c3850d"
+    },
+    {
+      "item_id": "LOWLIGHT_115_00000001|fog",
+      "source_sha256": "f653d0e0a581140a7eeebeafbaa974c0ed18a0d870b254b3cbc4621f32c3850d",
+      "source_group": "LOWLIGHT_115",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_115_00000001_fog.png",
+      "condition": "fog",
+      "severity": 0.6402902902902903,
+      "seed": 2420245580,
+      "sha256": "259e9be091e57f3f5243611dfedb28919a3f074e66260a60a5be14a6cc866158",
+      "params": {
+        "beta": 2.2086386386386385
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_115_00000001|rain",
+      "source_sha256": "f653d0e0a581140a7eeebeafbaa974c0ed18a0d870b254b3cbc4621f32c3850d",
+      "source_group": "LOWLIGHT_115",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_115_00000001_rain.png",
+      "condition": "rain",
+      "severity": 0.7263763763763764,
+      "seed": 1253215752,
+      "sha256": "77521b728a3f19a3cd4dcec65d8ea6529c39fa72636c17fc523491dfe66aa967",
+      "params": {
+        "streak_density": 326,
+        "contrast_alpha": 0.8547247247247247,
+        "brightness_beta": 7.263763763763764
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_115_00000001|low_light",
+      "source_sha256": "f653d0e0a581140a7eeebeafbaa974c0ed18a0d870b254b3cbc4621f32c3850d",
+      "source_group": "LOWLIGHT_115",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_115_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_115_00000001_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5201701701701702,
+      "seed": 1314202340,
+      "sha256": "a42496a1022f03e75dbf8a5b5b1ae9a34a2c72757edb836b162cd621ca5f4c68",
+      "params": {
+        "gamma": 2.5403403403403404,
+        "noise_sigma": 4.161361361361362
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000000|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000000.png",
+      "source_sha256": "902ed84d0bc497e6f9bedd03f597b89aed438e1e938a914cf616c3c1e9d47051",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000000.png",
+      "sha256": "902ed84d0bc497e6f9bedd03f597b89aed438e1e938a914cf616c3c1e9d47051"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000000|fog",
+      "source_sha256": "902ed84d0bc497e6f9bedd03f597b89aed438e1e938a914cf616c3c1e9d47051",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000000_fog.png",
+      "condition": "fog",
+      "severity": 0.6613113113113113,
+      "seed": 409983622,
+      "sha256": "12064f58f52f5a407916cfe87c6414d5feba9c2440f3df2cca468b9664396aff",
+      "params": {
+        "beta": 2.254884884884885
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000000|rain",
+      "source_sha256": "902ed84d0bc497e6f9bedd03f597b89aed438e1e938a914cf616c3c1e9d47051",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000000_rain.png",
+      "condition": "rain",
+      "severity": 0.42207207207207204,
+      "seed": 3810075144,
+      "sha256": "b4febf1d55da7198b42849c829912f56a899e89c8691375fbbf5604dbc2b3f51",
+      "params": {
+        "streak_density": 189,
+        "contrast_alpha": 0.9155855855855856,
+        "brightness_beta": 4.2207207207207205
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000000|low_light",
+      "source_sha256": "902ed84d0bc497e6f9bedd03f597b89aed438e1e938a914cf616c3c1e9d47051",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000000_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6007507507507508,
+      "seed": 1383825501,
+      "sha256": "48e222739bf3d8a25889f7325d463ae1816efa1064461ee95a41c91c59fc21b8",
+      "params": {
+        "gamma": 2.7015015015015016,
+        "noise_sigma": 4.806006006006006
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000001|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000001.png",
+      "source_sha256": "1d92f02f8f01332faa0304669b6b720d2c868c3bf0ead51fce868a50d4eddf36",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000001.png",
+      "sha256": "1d92f02f8f01332faa0304669b6b720d2c868c3bf0ead51fce868a50d4eddf36"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000001|fog",
+      "source_sha256": "1d92f02f8f01332faa0304669b6b720d2c868c3bf0ead51fce868a50d4eddf36",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000001_fog.png",
+      "condition": "fog",
+      "severity": 0.8484984984984985,
+      "seed": 3530682996,
+      "sha256": "6905dd5f7e87b3fcb9e2bf58e1e7706feda6cf4155bb855099ecc78df2f331d6",
+      "params": {
+        "beta": 2.6666966966966967
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 3,
+          "bbox": [
+            0.370442,
+            0.782873,
+            0.016575,
+            0.109392
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.36174,
+            0.80442,
+            0.022376,
+            0.125967
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.435497,
+            0.78011,
+            0.009116,
+            0.033149
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.426381,
+            0.78011,
+            0.007459,
+            0.030939
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 2,
+          "bbox": [
+            0.575552,
+            0.793923,
+            0.007459,
+            0.025414
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 1,
+          "bbox": [
+            0.571823,
+            0.798895,
+            0.009945,
+            0.01547
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 5,
+          "bbox": [
+            0.482735,
+            0.776243,
+            0.033978,
+            0.058564
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 1,
+          "bbox": [
+            0.447928,
+            0.816575,
+            0.030663,
+            0.072928
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 2,
+          "bbox": [
+            0.448343,
+            0.793923,
+            0.029834,
+            0.065193
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 12,
+          "class_id": 2,
+          "bbox": [
+            0.508425,
+            0.782873,
+            0.012431,
+            0.023204
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 13,
+          "class_id": 1,
+          "bbox": [
+            0.50884,
+            0.798343,
+            0.018232,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000001|rain",
+      "source_sha256": "1d92f02f8f01332faa0304669b6b720d2c868c3bf0ead51fce868a50d4eddf36",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000001_rain.png",
+      "condition": "rain",
+      "severity": 0.5086586586586587,
+      "seed": 13427317,
+      "sha256": "69b4de3e1d306209fbd95d6c8426626c86df63be7ab829b8a6b9f6db9dab70e0",
+      "params": {
+        "streak_density": 228,
+        "contrast_alpha": 0.8982682682682682,
+        "brightness_beta": 5.086586586586587
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000001|low_light",
+      "source_sha256": "1d92f02f8f01332faa0304669b6b720d2c868c3bf0ead51fce868a50d4eddf36",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000001_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5637137137137137,
+      "seed": 1454720427,
+      "sha256": "bb9bab699f4a01f72fecdeabfba53fdb29a64ae9c0dd8b3dd63df29b47712875",
+      "params": {
+        "gamma": 2.6274274274274276,
+        "noise_sigma": 4.50970970970971
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000002|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000002.png",
+      "source_sha256": "b9a66f31ab5b2e55f43ee024ee8549897b15ba0c81e19b13d41b96c85fbc7b3b",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000002.png",
+      "sha256": "b9a66f31ab5b2e55f43ee024ee8549897b15ba0c81e19b13d41b96c85fbc7b3b"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000002|fog",
+      "source_sha256": "b9a66f31ab5b2e55f43ee024ee8549897b15ba0c81e19b13d41b96c85fbc7b3b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000002_fog.png",
+      "condition": "fog",
+      "severity": 0.5877377377377377,
+      "seed": 1541749475,
+      "sha256": "52687a85576cda0cdfe96ab6b9f58fedf136e2837632945c369d178fdc402f77",
+      "params": {
+        "beta": 2.093023023023023
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000002|rain",
+      "source_sha256": "b9a66f31ab5b2e55f43ee024ee8549897b15ba0c81e19b13d41b96c85fbc7b3b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000002_rain.png",
+      "condition": "rain",
+      "severity": 0.7579079079079079,
+      "seed": 1907908815,
+      "sha256": "16bf56db4f817c11e10300773155ceb269add042f02e288998dde9837f258620",
+      "params": {
+        "streak_density": 341,
+        "contrast_alpha": 0.8484184184184185,
+        "brightness_beta": 7.5790790790790785
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000002|low_light",
+      "source_sha256": "b9a66f31ab5b2e55f43ee024ee8549897b15ba0c81e19b13d41b96c85fbc7b3b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000002_low_light.png",
+      "condition": "low_light",
+      "severity": 0.385035035035035,
+      "seed": 2223340070,
+      "sha256": "dbb282090d76be80e314993635525fe576837d711aeef3c0809e1bc148cd40f4",
+      "params": {
+        "gamma": 2.2700700700700702,
+        "noise_sigma": 3.08028028028028
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000003|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000003.png",
+      "source_sha256": "59b008253badec7021d939242cca0f21be96886f209846af512c230101f13d58",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000003.png",
+      "sha256": "59b008253badec7021d939242cca0f21be96886f209846af512c230101f13d58"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000003|fog",
+      "source_sha256": "59b008253badec7021d939242cca0f21be96886f209846af512c230101f13d58",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000003_fog.png",
+      "condition": "fog",
+      "severity": 0.6863363363363364,
+      "seed": 3887850672,
+      "sha256": "3e61821ffd62ca20b5f3f1bd8b6318be073eaa814599d9322930a41d8c836108",
+      "params": {
+        "beta": 2.30993993993994
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000003|rain",
+      "source_sha256": "59b008253badec7021d939242cca0f21be96886f209846af512c230101f13d58",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000003_rain.png",
+      "condition": "rain",
+      "severity": 0.43208208208208204,
+      "seed": 1554132164,
+      "sha256": "ed59acd1cc1b3cb1338f33c34b377454c983a51906257f60ac2ae65f0090bb94",
+      "params": {
+        "streak_density": 194,
+        "contrast_alpha": 0.9135835835835836,
+        "brightness_beta": 4.3208208208208205
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000003|low_light",
+      "source_sha256": "59b008253badec7021d939242cca0f21be96886f209846af512c230101f13d58",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000003_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7163663663663664,
+      "seed": 2466561732,
+      "sha256": "8988c91668418e76525e63d2792db77b063a3475b95519cde2590165d647a73f",
+      "params": {
+        "gamma": 2.932732732732733,
+        "noise_sigma": 5.730930930930931
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.925691,
+            0.832597,
+            0.008287,
+            0.018785
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.91989,
+            0.845304,
+            0.016575,
+            0.039779
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 1,
+          "bbox": [
+            0.917403,
+            0.867403,
+            0.014917,
+            0.033149
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 3,
+          "bbox": [
+            0.933564,
+            0.849724,
+            0.027348,
+            0.066298
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 3,
+          "bbox": [
+            0.865193,
+            0.861326,
+            0.011602,
+            0.056354
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 3,
+          "bbox": [
+            0.883011,
+            0.862983,
+            0.012431,
+            0.053039
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 3,
+          "bbox": [
+            0.874724,
+            0.865193,
+            0.012431,
+            0.048619
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 13,
+          "class_id": 1,
+          "bbox": [
+            0.748757,
+            0.862983,
+            0.024033,
+            0.037569
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 14,
+          "class_id": 2,
+          "bbox": [
+            0.739227,
+            0.853039,
+            0.014917,
+            0.064088
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 15,
+          "class_id": 1,
+          "bbox": [
+            0.728867,
+            0.858011,
+            0.017403,
+            0.043094
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 16,
+          "class_id": 1,
+          "bbox": [
+            0.716022,
+            0.856354,
+            0.021547,
+            0.048619
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 17,
+          "class_id": 3,
+          "bbox": [
+            0.759116,
+            0.846409,
+            0.018232,
+            0.066298
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 18,
+          "class_id": 3,
+          "bbox": [
+            0.775276,
+            0.835359,
+            0.015746,
+            0.030939
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 26,
+          "class_id": 1,
+          "bbox": [
+            0.433425,
+            0.825414,
+            0.026519,
+            0.066298
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000004|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000004.png",
+      "source_sha256": "1df7b3ee20ea6b8f8bdcc65cddce1cd835ecf226720d72ac8dd583d6227f4848",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000004.png",
+      "sha256": "1df7b3ee20ea6b8f8bdcc65cddce1cd835ecf226720d72ac8dd583d6227f4848"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000004|fog",
+      "source_sha256": "1df7b3ee20ea6b8f8bdcc65cddce1cd835ecf226720d72ac8dd583d6227f4848",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000004_fog.png",
+      "condition": "fog",
+      "severity": 0.7108608608608609,
+      "seed": 927112721,
+      "sha256": "abd5cccee292c6836461899ef3dc5787f46dcd088809fa6aba1c54886bc1bfd4",
+      "params": {
+        "beta": 2.363893893893894
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 3,
+          "bbox": [
+            0.321961,
+            0.792818,
+            0.022376,
+            0.078453
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.310773,
+            0.778453,
+            0.01326,
+            0.029834
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 3,
+          "bbox": [
+            0.338122,
+            0.804972,
+            0.011602,
+            0.096133
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.350138,
+            0.807735,
+            0.027348,
+            0.106077
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 3,
+          "bbox": [
+            0.355939,
+            0.759669,
+            0.009116,
+            0.018785
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 2,
+          "bbox": [
+            0.72058,
+            0.783978,
+            0.009116,
+            0.014365
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 12,
+          "class_id": 3,
+          "bbox": [
+            0.543646,
+            0.822099,
+            0.026519,
+            0.097238
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 14,
+          "class_id": 3,
+          "bbox": [
+            0.503867,
+            0.825967,
+            0.01989,
+            0.107182
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 15,
+          "class_id": 1,
+          "bbox": [
+            0.517956,
+            0.842541,
+            0.021547,
+            0.054144
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 16,
+          "class_id": 1,
+          "bbox": [
+            0.528729,
+            0.834254,
+            0.028177,
+            0.095028
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 24,
+          "class_id": 3,
+          "bbox": [
+            0.129696,
+            0.775138,
+            0.033978,
+            0.071823
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000004|rain",
+      "source_sha256": "1df7b3ee20ea6b8f8bdcc65cddce1cd835ecf226720d72ac8dd583d6227f4848",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000004_rain.png",
+      "condition": "rain",
+      "severity": 0.5471971971971972,
+      "seed": 2226635394,
+      "sha256": "0c36b91d2657436dedee7a938d38e36f2c40cff666c165a4071437206a274c79",
+      "params": {
+        "streak_density": 246,
+        "contrast_alpha": 0.8905605605605605,
+        "brightness_beta": 5.471971971971971
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000004|low_light",
+      "source_sha256": "1df7b3ee20ea6b8f8bdcc65cddce1cd835ecf226720d72ac8dd583d6227f4848",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000004_low_light.png",
+      "condition": "low_light",
+      "severity": 0.40805805805805806,
+      "seed": 2897467116,
+      "sha256": "37749f34af84d8027ddcad165473d148d078d59f15da10a53f80444feceae9a6",
+      "params": {
+        "gamma": 2.316116116116116,
+        "noise_sigma": 3.2644644644644645
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000005|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000005.png",
+      "source_sha256": "4893d72fdf023cf5d2857370f1fb80163839c8068b7728732bd766c9d627b6ce",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000005.png",
+      "sha256": "4893d72fdf023cf5d2857370f1fb80163839c8068b7728732bd766c9d627b6ce"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000005|fog",
+      "source_sha256": "4893d72fdf023cf5d2857370f1fb80163839c8068b7728732bd766c9d627b6ce",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000005_fog.png",
+      "condition": "fog",
+      "severity": 0.3545045045045045,
+      "seed": 1476950009,
+      "sha256": "946e6f0cafd8cbce03fbd4dc24531ecf3b101cc8be4788019ef90ac3fd387ee9",
+      "params": {
+        "beta": 1.5799099099099099
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000005|rain",
+      "source_sha256": "4893d72fdf023cf5d2857370f1fb80163839c8068b7728732bd766c9d627b6ce",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000005_rain.png",
+      "condition": "rain",
+      "severity": 0.813963963963964,
+      "seed": 3011010927,
+      "sha256": "a70c3915e4ec222b007e761610269608cb0c33f7d2994f05bfd277d1460ba4dd",
+      "params": {
+        "streak_density": 366,
+        "contrast_alpha": 0.8372072072072072,
+        "brightness_beta": 8.13963963963964
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000005|low_light",
+      "source_sha256": "4893d72fdf023cf5d2857370f1fb80163839c8068b7728732bd766c9d627b6ce",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000005_low_light.png",
+      "condition": "low_light",
+      "severity": 0.49464464464464464,
+      "seed": 2918547289,
+      "sha256": "044f730edb141fa56f5c90d592f637e30f2f1d794d7346fd9b6bc839c08797fc",
+      "params": {
+        "gamma": 2.4892892892892893,
+        "noise_sigma": 3.957157157157157
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000006|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000006.png",
+      "source_sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000006.png",
+      "sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000006|fog",
+      "source_sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000006_fog.png",
+      "condition": "fog",
+      "severity": 0.7048548548548548,
+      "seed": 3620448709,
+      "sha256": "8a309a19f715bcccdfd211adb4fff9ebf172da854a26c4f00b105f39a28005b2",
+      "params": {
+        "beta": 2.3506806806806804
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.338536,
+            0.805525,
+            0.029006,
+            0.046409
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.345166,
+            0.750276,
+            0.029006,
+            0.050829
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.336878,
+            0.781768,
+            0.030663,
+            0.087293
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.356768,
+            0.737569,
+            0.009116,
+            0.025414
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000006|rain",
+      "source_sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000006_rain.png",
+      "condition": "rain",
+      "severity": 0.5832332332332332,
+      "seed": 4230087466,
+      "sha256": "7eaeea8a6d26e93b24a20dc8b23744f43d60de47d63862c073e348ee817f0075",
+      "params": {
+        "streak_density": 262,
+        "contrast_alpha": 0.8833533533533533,
+        "brightness_beta": 5.8323323323323315
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000006|low_light",
+      "source_sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000006_low_light.png",
+      "condition": "low_light",
+      "severity": 0.3595095095095095,
+      "seed": 671714019,
+      "sha256": "194a2ecbfddabfbfb7ef9bb3fadabe0740554e2b28842bd2f7214eb117ad91e4",
+      "params": {
+        "gamma": 2.219019019019019,
+        "noise_sigma": 2.876076076076076
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000007|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000007.png",
+      "source_sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000007.png",
+      "sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000007|fog",
+      "source_sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000007_fog.png",
+      "condition": "fog",
+      "severity": 0.5491991991991991,
+      "seed": 140053398,
+      "sha256": "e409f8f3769e3fa00c865c3b1292a388067ca25c3b3cf2f8be583a090dd3f73d",
+      "params": {
+        "beta": 2.0082382382382384
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000007|rain",
+      "source_sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000007_rain.png",
+      "condition": "rain",
+      "severity": 0.6728228228228228,
+      "seed": 2747442645,
+      "sha256": "a7f02201b5624711ff34d661bd0a29a82ec20992effd44409c09851f4052d6a7",
+      "params": {
+        "streak_density": 302,
+        "contrast_alpha": 0.8654354354354354,
+        "brightness_beta": 6.728228228228228
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000007|low_light",
+      "source_sha256": "9f98418a60198c5a47ee5c97050601f63b87fae723b7716a1650eb8aff75237a",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000007_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7859359359359359,
+      "seed": 2518687871,
+      "sha256": "9aba651202b7d8b4d18f2dc17be836bc691508d7f6b7f6c9d1c78eded8398a14",
+      "params": {
+        "gamma": 3.071871871871872,
+        "noise_sigma": 6.287487487487487
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.338536,
+            0.805525,
+            0.029006,
+            0.046409
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.345166,
+            0.750276,
+            0.029006,
+            0.050829
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.336878,
+            0.781768,
+            0.030663,
+            0.087293
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.356768,
+            0.737569,
+            0.009116,
+            0.025414
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000008|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000008.png",
+      "source_sha256": "1bc90d6121c735307e23ac336c091c88d6b9d84cc899db2b2ed618a79afa18fc",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000008.png",
+      "sha256": "1bc90d6121c735307e23ac336c091c88d6b9d84cc899db2b2ed618a79afa18fc"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000008|fog",
+      "source_sha256": "1bc90d6121c735307e23ac336c091c88d6b9d84cc899db2b2ed618a79afa18fc",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000008_fog.png",
+      "condition": "fog",
+      "severity": 0.5106606606606606,
+      "seed": 2380367321,
+      "sha256": "b36b1fcb056c5a33177f2639b7ee1e00704d0192c945de562a7ce7f709740750",
+      "params": {
+        "beta": 1.9234534534534535
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000008|rain",
+      "source_sha256": "1bc90d6121c735307e23ac336c091c88d6b9d84cc899db2b2ed618a79afa18fc",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000008_rain.png",
+      "condition": "rain",
+      "severity": 0.7193693693693693,
+      "seed": 3560312738,
+      "sha256": "26f627469cf437fef41394dfa277e08e17effe3e8cb1ed1f36e5b06c814cf245",
+      "params": {
+        "streak_density": 323,
+        "contrast_alpha": 0.8561261261261262,
+        "brightness_beta": 7.193693693693693
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000008|low_light",
+      "source_sha256": "1bc90d6121c735307e23ac336c091c88d6b9d84cc899db2b2ed618a79afa18fc",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000008_low_light.png",
+      "condition": "low_light",
+      "severity": 0.45160160160160157,
+      "seed": 4130560203,
+      "sha256": "5fcc19c0b32855e1de8a1c24b573f41a1edd524ff1f054478673106635e79aaa",
+      "params": {
+        "gamma": 2.403203203203203,
+        "noise_sigma": 3.6128128128128125
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000009|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000009.png",
+      "source_sha256": "cea96f1337fe25147e8fb8d2c85a0049f3c94d492668ca1b00abfae033d929db",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000009.png",
+      "sha256": "cea96f1337fe25147e8fb8d2c85a0049f3c94d492668ca1b00abfae033d929db"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000009|fog",
+      "source_sha256": "cea96f1337fe25147e8fb8d2c85a0049f3c94d492668ca1b00abfae033d929db",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000009_fog.png",
+      "condition": "fog",
+      "severity": 0.7333833833833834,
+      "seed": 148424766,
+      "sha256": "1ca9c782fe834c48c91ef727138552c9de1bd1cf1d7840c02502a72ac1344b69",
+      "params": {
+        "beta": 2.4134434434434437
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.380387,
+            0.771823,
+            0.01326,
+            0.036464
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.371271,
+            0.796133,
+            0.026519,
+            0.109392
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.553177,
+            0.802762,
+            0.005801,
+            0.012155
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 3,
+          "bbox": [
+            0.549033,
+            0.805525,
+            0.007459,
+            0.01768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 1,
+          "bbox": [
+            0.536602,
+            0.814917,
+            0.014088,
+            0.034254
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 1,
+          "bbox": [
+            0.562707,
+            0.822652,
+            0.021547,
+            0.038674
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 12,
+          "class_id": 3,
+          "bbox": [
+            0.427624,
+            0.78232,
+            0.00663,
+            0.01989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 13,
+          "class_id": 1,
+          "bbox": [
+            0.554834,
+            0.823757,
+            0.022376,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 14,
+          "class_id": 0,
+          "bbox": [
+            0.512569,
+            0.807735,
+            0.029006,
+            0.039779
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 15,
+          "class_id": 3,
+          "bbox": [
+            0.432597,
+            0.795028,
+            0.01326,
+            0.049724
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 19,
+          "class_id": 3,
+          "bbox": [
+            0.408978,
+            0.770718,
+            0.007459,
+            0.012155
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 20,
+          "class_id": 3,
+          "bbox": [
+            0.411878,
+            0.796133,
+            0.01326,
+            0.054144
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 21,
+          "class_id": 3,
+          "bbox": [
+            0.420994,
+            0.798343,
+            0.014917,
+            0.058564
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 22,
+          "class_id": 3,
+          "bbox": [
+            0.407735,
+            0.799448,
+            0.016575,
+            0.062983
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 23,
+          "class_id": 3,
+          "bbox": [
+            0.395304,
+            0.798343,
+            0.023204,
+            0.096133
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000009|rain",
+      "source_sha256": "cea96f1337fe25147e8fb8d2c85a0049f3c94d492668ca1b00abfae033d929db",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000009_rain.png",
+      "condition": "rain",
+      "severity": 0.6778278278278278,
+      "seed": 126939655,
+      "sha256": "5b1bc841eba72c604f679f7f67485b3fc60bc9f814d80955465eeb07e7754dfa",
+      "params": {
+        "streak_density": 305,
+        "contrast_alpha": 0.8644344344344345,
+        "brightness_beta": 6.778278278278278
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000009|low_light",
+      "source_sha256": "cea96f1337fe25147e8fb8d2c85a0049f3c94d492668ca1b00abfae033d929db",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000009_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7098598598598598,
+      "seed": 517451719,
+      "sha256": "b0a25d8570ed67a68b0bc39d3357013669e019f601293fcc2d3a91a6d5572a04",
+      "params": {
+        "gamma": 2.9197197197197196,
+        "noise_sigma": 5.678878878878878
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.380387,
+            0.771823,
+            0.01326,
+            0.036464
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.371271,
+            0.796133,
+            0.026519,
+            0.109392
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.553177,
+            0.802762,
+            0.005801,
+            0.012155
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 3,
+          "bbox": [
+            0.549033,
+            0.805525,
+            0.007459,
+            0.01768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 1,
+          "bbox": [
+            0.536602,
+            0.814917,
+            0.014088,
+            0.034254
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 1,
+          "bbox": [
+            0.562707,
+            0.822652,
+            0.021547,
+            0.038674
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 12,
+          "class_id": 3,
+          "bbox": [
+            0.427624,
+            0.78232,
+            0.00663,
+            0.01989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 13,
+          "class_id": 1,
+          "bbox": [
+            0.554834,
+            0.823757,
+            0.022376,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 14,
+          "class_id": 0,
+          "bbox": [
+            0.512569,
+            0.807735,
+            0.029006,
+            0.039779
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 15,
+          "class_id": 3,
+          "bbox": [
+            0.432597,
+            0.795028,
+            0.01326,
+            0.049724
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 19,
+          "class_id": 3,
+          "bbox": [
+            0.408978,
+            0.770718,
+            0.007459,
+            0.012155
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 20,
+          "class_id": 3,
+          "bbox": [
+            0.411878,
+            0.796133,
+            0.01326,
+            0.054144
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 21,
+          "class_id": 3,
+          "bbox": [
+            0.420994,
+            0.798343,
+            0.014917,
+            0.058564
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 22,
+          "class_id": 3,
+          "bbox": [
+            0.407735,
+            0.799448,
+            0.016575,
+            0.062983
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 23,
+          "class_id": 3,
+          "bbox": [
+            0.395304,
+            0.798343,
+            0.023204,
+            0.096133
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000010|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000010.png",
+      "source_sha256": "d3395e7d4a0f0261b37763fa8b3a5833e96ef0d8d57d5c238d234a2b2e4d4149",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000010.png",
+      "sha256": "d3395e7d4a0f0261b37763fa8b3a5833e96ef0d8d57d5c238d234a2b2e4d4149"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000010|fog",
+      "source_sha256": "d3395e7d4a0f0261b37763fa8b3a5833e96ef0d8d57d5c238d234a2b2e4d4149",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000010_fog.png",
+      "condition": "fog",
+      "severity": 0.6337837837837837,
+      "seed": 961648567,
+      "sha256": "8b2e87afe910988646afa2fd5d55d7cb122845555334a0f825bad58e488ec1d6",
+      "params": {
+        "beta": 2.1943243243243247
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000010|rain",
+      "source_sha256": "d3395e7d4a0f0261b37763fa8b3a5833e96ef0d8d57d5c238d234a2b2e4d4149",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000010_rain.png",
+      "condition": "rain",
+      "severity": 0.4721221221221221,
+      "seed": 45156244,
+      "sha256": "a90afd6bf1cb4fb56a240aa9d77a76031c9437b03c59032cb05f5db49feb93a8",
+      "params": {
+        "streak_density": 212,
+        "contrast_alpha": 0.9055755755755756,
+        "brightness_beta": 4.721221221221221
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000010|low_light",
+      "source_sha256": "d3395e7d4a0f0261b37763fa8b3a5833e96ef0d8d57d5c238d234a2b2e4d4149",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000010_low_light.png",
+      "condition": "low_light",
+      "severity": 0.41006006006006,
+      "seed": 395850120,
+      "sha256": "03a8ec957acc159f018971025ad84c836ab85cbf992b11900b3f90741a2ef3e7",
+      "params": {
+        "gamma": 2.3201201201201203,
+        "noise_sigma": 3.28048048048048
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000011|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000011.png",
+      "source_sha256": "a1055f3a6e20a63740f228e8b11f56e04f78792e448024a93e721a0293adbc3f",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000011.png",
+      "sha256": "a1055f3a6e20a63740f228e8b11f56e04f78792e448024a93e721a0293adbc3f"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000011|fog",
+      "source_sha256": "a1055f3a6e20a63740f228e8b11f56e04f78792e448024a93e721a0293adbc3f",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000011_fog.png",
+      "condition": "fog",
+      "severity": 0.7213713713713714,
+      "seed": 2251809742,
+      "sha256": "5e679ce0db0f87d60361ab7df8162ab1ed45cd55b74ebef2353dc3426883390b",
+      "params": {
+        "beta": 2.3870170170170173
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.564365,
+            0.805525,
+            0.036464,
+            0.041989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.527486,
+            0.80663,
+            0.015746,
+            0.028729
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.527072,
+            0.798343,
+            0.014917,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000011|rain",
+      "source_sha256": "a1055f3a6e20a63740f228e8b11f56e04f78792e448024a93e721a0293adbc3f",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000011_rain.png",
+      "condition": "rain",
+      "severity": 0.6923423423423423,
+      "seed": 2312883684,
+      "sha256": "3ba8211e9a08495735dbd913e57f9cbf85d8f7cdef69ba7a4612b8fcde5dcd80",
+      "params": {
+        "streak_density": 311,
+        "contrast_alpha": 0.8615315315315315,
+        "brightness_beta": 6.923423423423422
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000011|low_light",
+      "source_sha256": "a1055f3a6e20a63740f228e8b11f56e04f78792e448024a93e721a0293adbc3f",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000011_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5186686686686687,
+      "seed": 478983337,
+      "sha256": "8c2f33c802a50eed4e697979095b3fcb23a8406551af49bd629de96c8cbb670f",
+      "params": {
+        "gamma": 2.5373373373373376,
+        "noise_sigma": 4.149349349349349
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000012|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000012.png",
+      "source_sha256": "21201e8a4acc1e8fb72778e1a99b0e1fffde55ab754e6d60f1f234cdb0d0fad8",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000012.png",
+      "sha256": "21201e8a4acc1e8fb72778e1a99b0e1fffde55ab754e6d60f1f234cdb0d0fad8"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000012|fog",
+      "source_sha256": "21201e8a4acc1e8fb72778e1a99b0e1fffde55ab754e6d60f1f234cdb0d0fad8",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000012_fog.png",
+      "condition": "fog",
+      "severity": 0.5326826826826827,
+      "seed": 2616926365,
+      "sha256": "2af2ba5f8d524557cb3ed3d9cc64c9f6d74ce76c2abb9f1f02752e107a1d8067",
+      "params": {
+        "beta": 1.9719019019019022
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000012|rain",
+      "source_sha256": "21201e8a4acc1e8fb72778e1a99b0e1fffde55ab754e6d60f1f234cdb0d0fad8",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000012_rain.png",
+      "condition": "rain",
+      "severity": 0.42207207207207204,
+      "seed": 3425023144,
+      "sha256": "777ec12bfa9247d74c1654acd1fa48314a25e2f094ebd0459b2e78ea0211e3fc",
+      "params": {
+        "streak_density": 189,
+        "contrast_alpha": 0.9155855855855856,
+        "brightness_beta": 4.2207207207207205
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000012|low_light",
+      "source_sha256": "21201e8a4acc1e8fb72778e1a99b0e1fffde55ab754e6d60f1f234cdb0d0fad8",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000012_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6412912912912913,
+      "seed": 1547718582,
+      "sha256": "1c7014536a8714541839c361438b64c836088920947f5f422aa15a03f10d3631",
+      "params": {
+        "gamma": 2.7825825825825827,
+        "noise_sigma": 5.13033033033033
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000013|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000013.png",
+      "source_sha256": "fbd30d22e7b59dee1a162b8e4df5a222f1159d26f3f445c44b33a34b82d9eb06",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000013.png",
+      "sha256": "fbd30d22e7b59dee1a162b8e4df5a222f1159d26f3f445c44b33a34b82d9eb06"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000013|fog",
+      "source_sha256": "fbd30d22e7b59dee1a162b8e4df5a222f1159d26f3f445c44b33a34b82d9eb06",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000013_fog.png",
+      "condition": "fog",
+      "severity": 0.3615115115115115,
+      "seed": 3628075023,
+      "sha256": "bd586fa9076f774a3a891062fc0be039202a3b77061f8a28178934cddac0099b",
+      "params": {
+        "beta": 1.5953253253253254
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000013|rain",
+      "source_sha256": "fbd30d22e7b59dee1a162b8e4df5a222f1159d26f3f445c44b33a34b82d9eb06",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000013_rain.png",
+      "condition": "rain",
+      "severity": 0.7704204204204204,
+      "seed": 796307840,
+      "sha256": "a73a67d09bb0c4fe41d92c544b8b107e499d60611a453c3c6a7e4dab7b67d750",
+      "params": {
+        "streak_density": 346,
+        "contrast_alpha": 0.845915915915916,
+        "brightness_beta": 7.704204204204204
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000013|low_light",
+      "source_sha256": "fbd30d22e7b59dee1a162b8e4df5a222f1159d26f3f445c44b33a34b82d9eb06",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000013_low_light.png",
+      "condition": "low_light",
+      "severity": 0.3715215215215215,
+      "seed": 2130015043,
+      "sha256": "c5f45bbb130dcaee04ca8e7a2bba54db99906914a302e2f276448b3c4fcc6426",
+      "params": {
+        "gamma": 2.243043043043043,
+        "noise_sigma": 2.972172172172172
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000014|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000014.png",
+      "source_sha256": "ee1a75c8e235956919b88ff34db158979fe7b41d8a823ef0c357eb19cc22281b",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000014.png",
+      "sha256": "ee1a75c8e235956919b88ff34db158979fe7b41d8a823ef0c357eb19cc22281b"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000014|fog",
+      "source_sha256": "ee1a75c8e235956919b88ff34db158979fe7b41d8a823ef0c357eb19cc22281b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000014_fog.png",
+      "condition": "fog",
+      "severity": 0.5286786786786787,
+      "seed": 940901357,
+      "sha256": "270914cab34cb8cf8a8bf3606abeaa1feb7f0a4f9ad31f4fb774255545f85cf3",
+      "params": {
+        "beta": 1.9630930930930932
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000014|rain",
+      "source_sha256": "ee1a75c8e235956919b88ff34db158979fe7b41d8a823ef0c357eb19cc22281b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000014_rain.png",
+      "condition": "rain",
+      "severity": 0.3545045045045045,
+      "seed": 3882747009,
+      "sha256": "f8f26901d0e052bff4ad8c42a2e950c65a96c9af937ce561da997199d0de0811",
+      "params": {
+        "streak_density": 159,
+        "contrast_alpha": 0.929099099099099,
+        "brightness_beta": 3.545045045045045
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000014|low_light",
+      "source_sha256": "ee1a75c8e235956919b88ff34db158979fe7b41d8a823ef0c357eb19cc22281b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000014_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4771271271271271,
+      "seed": 3459683254,
+      "sha256": "802d09ca8ac17927f3a8844598f8a5d4c62ceaf1f000cfa7a85af2be1b57c329",
+      "params": {
+        "gamma": 2.4542542542542543,
+        "noise_sigma": 3.817017017017017
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000015|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000015.png",
+      "source_sha256": "a08581d9abe7c857cb2d568642c4b7deae7122e8812af789af7fd16ac03fa407",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000015.png",
+      "sha256": "a08581d9abe7c857cb2d568642c4b7deae7122e8812af789af7fd16ac03fa407"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000015|fog",
+      "source_sha256": "a08581d9abe7c857cb2d568642c4b7deae7122e8812af789af7fd16ac03fa407",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000015_fog.png",
+      "condition": "fog",
+      "severity": 0.5647147147147147,
+      "seed": 3897854429,
+      "sha256": "45f31b2b43a5a504d6db6ab53084f8311887b4c5ff589aaf63fc5885c71d8fdd",
+      "params": {
+        "beta": 2.0423723723723723
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000015|rain",
+      "source_sha256": "a08581d9abe7c857cb2d568642c4b7deae7122e8812af789af7fd16ac03fa407",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000015_rain.png",
+      "condition": "rain",
+      "severity": 0.8104604604604604,
+      "seed": 4207680920,
+      "sha256": "4700d8ad8e06977824967469a36671e5feca0baac2d75407f3fd517cae91e2c4",
+      "params": {
+        "streak_density": 364,
+        "contrast_alpha": 0.8379079079079079,
+        "brightness_beta": 8.104604604604603
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000015|low_light",
+      "source_sha256": "a08581d9abe7c857cb2d568642c4b7deae7122e8812af789af7fd16ac03fa407",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000015_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7829329329329329,
+      "seed": 3212803865,
+      "sha256": "942ed4db2cc15c0bc94e3072ad95529a03966ebdfff63ac191b803b840a8c804",
+      "params": {
+        "gamma": 3.0658658658658657,
+        "noise_sigma": 6.263463463463463
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 2,
+          "bbox": [
+            0.409807,
+            0.777901,
+            0.020718,
+            0.053039
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.410221,
+            0.79116,
+            0.024862,
+            0.044199
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000016|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000016.png",
+      "source_sha256": "bdae536aeb43655d7cfca30ba77a1d81395cf067c4350a30e64cdb8772f5e058",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000016.png",
+      "sha256": "bdae536aeb43655d7cfca30ba77a1d81395cf067c4350a30e64cdb8772f5e058"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000016|fog",
+      "source_sha256": "bdae536aeb43655d7cfca30ba77a1d81395cf067c4350a30e64cdb8772f5e058",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000016_fog.png",
+      "condition": "fog",
+      "severity": 0.6688188188188188,
+      "seed": 2411313637,
+      "sha256": "50ce9a4ef900506a9ff4c0a5819555b4d407c469713fbc0b81f005e0421f7ca7",
+      "params": {
+        "beta": 2.2714014014014015
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000016|rain",
+      "source_sha256": "bdae536aeb43655d7cfca30ba77a1d81395cf067c4350a30e64cdb8772f5e058",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000016_rain.png",
+      "condition": "rain",
+      "severity": 0.5321821821821822,
+      "seed": 2380852364,
+      "sha256": "7651c99d2e67cab944ccd756986f63c5357382a03e5adab68439659bd41175fd",
+      "params": {
+        "streak_density": 239,
+        "contrast_alpha": 0.8935635635635636,
+        "brightness_beta": 5.321821821821821
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000016|low_light",
+      "source_sha256": "bdae536aeb43655d7cfca30ba77a1d81395cf067c4350a30e64cdb8772f5e058",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000016_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5496996996996997,
+      "seed": 2731138399,
+      "sha256": "e62ff4a8478c52296af370a1ed43fcae9832b8d32fc88ff5de445bd48fcf389a",
+      "params": {
+        "gamma": 2.5993993993993993,
+        "noise_sigma": 4.397597597597597
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000017|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000017.png",
+      "source_sha256": "97469cc1315c3dc4d7f059ff312c7859c10f90c01876805d68aacb86ea53cd5b",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000017.png",
+      "sha256": "97469cc1315c3dc4d7f059ff312c7859c10f90c01876805d68aacb86ea53cd5b"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000017|fog",
+      "source_sha256": "97469cc1315c3dc4d7f059ff312c7859c10f90c01876805d68aacb86ea53cd5b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000017.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000017_fog.png",
+      "condition": "fog",
+      "severity": 0.6007507507507508,
+      "seed": 2855527501,
+      "sha256": "dd49233665df9a8dbb50e1e2287d9f1b99c721fdbdb6b23d455cbd50f235f1a6",
+      "params": {
+        "beta": 2.1216516516516517
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000017|rain",
+      "source_sha256": "97469cc1315c3dc4d7f059ff312c7859c10f90c01876805d68aacb86ea53cd5b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000017.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000017_rain.png",
+      "condition": "rain",
+      "severity": 0.5877377377377377,
+      "seed": 1045935475,
+      "sha256": "654610d381d49d9c79622a385af7b88e04ea1c0aa9389c765b21eb3169b7f934",
+      "params": {
+        "streak_density": 264,
+        "contrast_alpha": 0.8824524524524524,
+        "brightness_beta": 5.877377377377377
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000017|low_light",
+      "source_sha256": "97469cc1315c3dc4d7f059ff312c7859c10f90c01876805d68aacb86ea53cd5b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000017.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000017_low_light.png",
+      "condition": "low_light",
+      "severity": 0.39604604604604604,
+      "seed": 488021092,
+      "sha256": "7b2261c352ba45b9e1fd7edec5084f8201e27e4f94f8d32d095c7aadcd8bfba1",
+      "params": {
+        "gamma": 2.292092092092092,
+        "noise_sigma": 3.1683683683683683
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000018|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000018.png",
+      "source_sha256": "879837bd1189b123d3f8622560f512dce06f328eba79c218c5bec516fe339a96",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000018.png",
+      "sha256": "879837bd1189b123d3f8622560f512dce06f328eba79c218c5bec516fe339a96"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000018|fog",
+      "source_sha256": "879837bd1189b123d3f8622560f512dce06f328eba79c218c5bec516fe339a96",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000018.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000018_fog.png",
+      "condition": "fog",
+      "severity": 0.41806806806806807,
+      "seed": 3481719136,
+      "sha256": "b304912256e93ac081c8e946841b2eea46b19880de46aa095630222534327813",
+      "params": {
+        "beta": 1.7197497497497498
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000018|rain",
+      "source_sha256": "879837bd1189b123d3f8622560f512dce06f328eba79c218c5bec516fe339a96",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000018.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000018_rain.png",
+      "condition": "rain",
+      "severity": 0.833983983983984,
+      "seed": 2476349967,
+      "sha256": "e13b877efaeca0abec6e6b35c5a163e833247c2f7e1b65a9050f7f6f3911cab8",
+      "params": {
+        "streak_density": 375,
+        "contrast_alpha": 0.8332032032032032,
+        "brightness_beta": 8.33983983983984
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000018|low_light",
+      "source_sha256": "879837bd1189b123d3f8622560f512dce06f328eba79c218c5bec516fe339a96",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000018.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000018_low_light.png",
+      "condition": "low_light",
+      "severity": 0.8054554554554554,
+      "seed": 677437910,
+      "sha256": "dc9e65e340e193d3fb132b6c3dc9bbdbcab917e9cfeac71704d5b442c6d9c33c",
+      "params": {
+        "gamma": 3.1109109109109108,
+        "noise_sigma": 6.443643643643643
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 3,
+          "bbox": [
+            0.398204,
+            0.800552,
+            0.022376,
+            0.078453
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.485221,
+            0.804972,
+            0.042265,
+            0.040884
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.526657,
+            0.802762,
+            0.027348,
+            0.062983
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 1,
+          "bbox": [
+            0.529558,
+            0.825967,
+            0.036464,
+            0.069613
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.58674,
+            0.829282,
+            0.023204,
+            0.089503
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.568508,
+            0.824309,
+            0.023204,
+            0.090608
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000019|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000019.png",
+      "source_sha256": "b8e25a8867355a315c992441ee4f7d7de2ef7b3dc27c93281ab5b016327e30df",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000019.png",
+      "sha256": "b8e25a8867355a315c992441ee4f7d7de2ef7b3dc27c93281ab5b016327e30df"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000019|fog",
+      "source_sha256": "b8e25a8867355a315c992441ee4f7d7de2ef7b3dc27c93281ab5b016327e30df",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000019.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000019_fog.png",
+      "condition": "fog",
+      "severity": 0.4676176176176176,
+      "seed": 933238235,
+      "sha256": "d612c46e21ea43ddda031ad0e92a6497a2619b54609b91bec7087f44f4f38a57",
+      "params": {
+        "beta": 1.8287587587587588
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000019|rain",
+      "source_sha256": "b8e25a8867355a315c992441ee4f7d7de2ef7b3dc27c93281ab5b016327e30df",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000019.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000019_rain.png",
+      "condition": "rain",
+      "severity": 0.8054554554554554,
+      "seed": 3410396910,
+      "sha256": "2d6f7effc01f019afd82030a8a62fed4ea4fabd887373e7c32d71ce76d1cb086",
+      "params": {
+        "streak_density": 362,
+        "contrast_alpha": 0.8389089089089089,
+        "brightness_beta": 8.054554554554553
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000019|low_light",
+      "source_sha256": "b8e25a8867355a315c992441ee4f7d7de2ef7b3dc27c93281ab5b016327e30df",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000019.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000019_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7644144144144144,
+      "seed": 2693871828,
+      "sha256": "e282306abfabd8749f443e99df25e58b3a939bf232665c8e7e3d5413687e357f",
+      "params": {
+        "gamma": 3.0288288288288285,
+        "noise_sigma": 6.115315315315315
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.287569,
+            0.80663,
+            0.018232,
+            0.072928
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 0,
+          "bbox": [
+            0.33232,
+            0.78895,
+            0.034807,
+            0.050829
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.357597,
+            0.797238,
+            0.017403,
+            0.043094
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 1,
+          "bbox": [
+            0.35511,
+            0.803315,
+            0.012431,
+            0.028729
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000020|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000020.png",
+      "source_sha256": "596d56418970cd63bd4673fbe95af76735465259017058e229846205ae2c648b",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000020.png",
+      "sha256": "596d56418970cd63bd4673fbe95af76735465259017058e229846205ae2c648b"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000020|fog",
+      "source_sha256": "596d56418970cd63bd4673fbe95af76735465259017058e229846205ae2c648b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000020.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000020_fog.png",
+      "condition": "fog",
+      "severity": 0.5902402402402402,
+      "seed": 2871894480,
+      "sha256": "a7d72503d21944a900a0d62bf0fd6b4c726c3bc430447aebad9a34eb11a07bc5",
+      "params": {
+        "beta": 2.0985285285285284
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000020|rain",
+      "source_sha256": "596d56418970cd63bd4673fbe95af76735465259017058e229846205ae2c648b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000020.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000020_rain.png",
+      "condition": "rain",
+      "severity": 0.7073573573573573,
+      "seed": 198513714,
+      "sha256": "c8788418acf384a9f731fbc3b683361d167baed932546f2a9db1e20a66175e5b",
+      "params": {
+        "streak_density": 318,
+        "contrast_alpha": 0.8585285285285286,
+        "brightness_beta": 7.073573573573572
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000020|low_light",
+      "source_sha256": "596d56418970cd63bd4673fbe95af76735465259017058e229846205ae2c648b",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000020.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000020_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5902402402402402,
+      "seed": 2246508480,
+      "sha256": "1ae9775601d26e535ca8096e21a493021aab9a7a695d9dc87d31c7a133bb67c7",
+      "params": {
+        "gamma": 2.6804804804804805,
+        "noise_sigma": 4.721921921921922
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000021|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000021.png",
+      "source_sha256": "7ed86d3a88b640de36ac140ac96f05f96afb6631a00bc06fcac43a5bd590c80d",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000021.png",
+      "sha256": "7ed86d3a88b640de36ac140ac96f05f96afb6631a00bc06fcac43a5bd590c80d"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000021|fog",
+      "source_sha256": "7ed86d3a88b640de36ac140ac96f05f96afb6631a00bc06fcac43a5bd590c80d",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000021.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000021_fog.png",
+      "condition": "fog",
+      "severity": 0.5692192192192191,
+      "seed": 3310974438,
+      "sha256": "3dd4f16199948b7ceb5f7023ef56085ef0e3a867d55a5499b0e5176b14f44100",
+      "params": {
+        "beta": 2.052282282282282
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000021|rain",
+      "source_sha256": "7ed86d3a88b640de36ac140ac96f05f96afb6631a00bc06fcac43a5bd590c80d",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000021.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000021_rain.png",
+      "condition": "rain",
+      "severity": 0.42057057057057057,
+      "seed": 178240141,
+      "sha256": "f81163d6abf384c83853cfd6851dece0b22ca1361fd36ee8380677f8e0e23442",
+      "params": {
+        "streak_density": 189,
+        "contrast_alpha": 0.9158858858858858,
+        "brightness_beta": 4.2057057057057055
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000021|low_light",
+      "source_sha256": "7ed86d3a88b640de36ac140ac96f05f96afb6631a00bc06fcac43a5bd590c80d",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000021.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000021_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7373873873873873,
+      "seed": 47915774,
+      "sha256": "806887652c07fd1c568b428a284c36b8f56c23f039738ce4e44036fa23b7bc37",
+      "params": {
+        "gamma": 2.9747747747747746,
+        "noise_sigma": 5.899099099099098
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.452901,
+            0.804972,
+            0.03895,
+            0.058564
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.435083,
+            0.803867,
+            0.048066,
+            0.054144
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.398204,
+            0.796685,
+            0.040608,
+            0.061878
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 1,
+          "bbox": [
+            0.484807,
+            0.827072,
+            0.038122,
+            0.049724
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 1,
+          "bbox": [
+            0.24489,
+            0.771823,
+            0.03232,
+            0.091713
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 2,
+          "bbox": [
+            0.294199,
+            0.753591,
+            0.033149,
+            0.055249
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 1,
+          "bbox": [
+            0.294613,
+            0.790055,
+            0.040608,
+            0.068508
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 1,
+          "bbox": [
+            0.293785,
+            0.788398,
+            0.030663,
+            0.069613
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 1,
+          "bbox": [
+            0.335221,
+            0.798343,
+            0.03232,
+            0.069613
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 2,
+          "bbox": [
+            0.750414,
+            0.849724,
+            0.020718,
+            0.053039
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 2,
+          "bbox": [
+            0.752072,
+            0.850829,
+            0.022376,
+            0.055249
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 12,
+          "class_id": 1,
+          "bbox": [
+            0.750414,
+            0.861878,
+            0.033978,
+            0.046409
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 13,
+          "class_id": 2,
+          "bbox": [
+            0.709807,
+            0.848619,
+            0.020718,
+            0.059669
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 14,
+          "class_id": 2,
+          "bbox": [
+            0.679144,
+            0.834254,
+            0.024033,
+            0.068508
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 15,
+          "class_id": 1,
+          "bbox": [
+            0.70732,
+            0.863536,
+            0.030663,
+            0.038674
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 16,
+          "class_id": 1,
+          "bbox": [
+            0.677901,
+            0.851381,
+            0.033149,
+            0.056354
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000022|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000022.png",
+      "source_sha256": "8f34bff551d9c4741c055c11107c83efcd6b4695272bdb3bc9c5630c0c3bdf89",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000022.png",
+      "sha256": "8f34bff551d9c4741c055c11107c83efcd6b4695272bdb3bc9c5630c0c3bdf89"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000022|fog",
+      "source_sha256": "8f34bff551d9c4741c055c11107c83efcd6b4695272bdb3bc9c5630c0c3bdf89",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000022.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000022_fog.png",
+      "condition": "fog",
+      "severity": 0.7408908908908909,
+      "seed": 2124446781,
+      "sha256": "b92e3fcfdef270f3bc887748ab5b9252f51c6605b96ef7e838079b44fe0ab104",
+      "params": {
+        "beta": 2.42995995995996
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 3,
+          "bbox": [
+            0.737983,
+            0.832044,
+            0.012431,
+            0.041989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.727624,
+            0.832597,
+            0.01326,
+            0.043094
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.989088,
+            0.864641,
+            0.017403,
+            0.047514
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.991607,
+            0.879006,
+            0.01581,
+            0.102762
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.566022,
+            0.851934,
+            0.016575,
+            0.041989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000022|rain",
+      "source_sha256": "8f34bff551d9c4741c055c11107c83efcd6b4695272bdb3bc9c5630c0c3bdf89",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000022.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000022_rain.png",
+      "condition": "rain",
+      "severity": 0.5326826826826827,
+      "seed": 982961365,
+      "sha256": "58eb2e45f4e6513e3457d01bc850f9150f1c8d4a18a349b7f4728632d93a9163",
+      "params": {
+        "streak_density": 239,
+        "contrast_alpha": 0.8934634634634635,
+        "brightness_beta": 5.326826826826827
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000022|low_light",
+      "source_sha256": "8f34bff551d9c4741c055c11107c83efcd6b4695272bdb3bc9c5630c0c3bdf89",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000022.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000022_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7744244244244244,
+      "seed": 873131848,
+      "sha256": "b298f537ccf5e7ecac5ea72bdb08bcc253fd32960a107c8044c9954f900e7c73",
+      "params": {
+        "gamma": 3.0488488488488485,
+        "noise_sigma": 6.195395395395395
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 3,
+          "bbox": [
+            0.737983,
+            0.832044,
+            0.012431,
+            0.041989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.727624,
+            0.832597,
+            0.01326,
+            0.043094
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.989088,
+            0.864641,
+            0.017403,
+            0.047514
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 3,
+          "bbox": [
+            0.991607,
+            0.879006,
+            0.01581,
+            0.102762
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.566022,
+            0.851934,
+            0.016575,
+            0.041989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000023|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000023.png",
+      "source_sha256": "8a169a3061121c3b34ae88ede06b9b105ae315f3eaab0e4993dfa5fe11716ee8",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000023.png",
+      "sha256": "8a169a3061121c3b34ae88ede06b9b105ae315f3eaab0e4993dfa5fe11716ee8"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000023|fog",
+      "source_sha256": "8a169a3061121c3b34ae88ede06b9b105ae315f3eaab0e4993dfa5fe11716ee8",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000023.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000023_fog.png",
+      "condition": "fog",
+      "severity": 0.6277777777777778,
+      "seed": 2558700555,
+      "sha256": "addc7c4f88626fc92c2467ed7c613827a83bb5460f125c7f7e7c3d7dd766ff87",
+      "params": {
+        "beta": 2.181111111111111
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000023|rain",
+      "source_sha256": "8a169a3061121c3b34ae88ede06b9b105ae315f3eaab0e4993dfa5fe11716ee8",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000023.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000023_rain.png",
+      "condition": "rain",
+      "severity": 0.8234734734734734,
+      "seed": 4234098946,
+      "sha256": "c5fe7d4576fabb40da77e47a73423a74ede3360f4a4aec3e6f68341873338c97",
+      "params": {
+        "streak_density": 370,
+        "contrast_alpha": 0.8353053053053053,
+        "brightness_beta": 8.234734734734735
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000023|low_light",
+      "source_sha256": "8a169a3061121c3b34ae88ede06b9b105ae315f3eaab0e4993dfa5fe11716ee8",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000023.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000023_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7418918918918919,
+      "seed": 941745783,
+      "sha256": "f2e0cf801a9411115f0e4c588834ecc121584305695ebc53a0d873d6606f980b",
+      "params": {
+        "gamma": 2.9837837837837835,
+        "noise_sigma": 5.935135135135135
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.853177,
+            0.725414,
+            0.029006,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.821685,
+            0.737017,
+            0.012431,
+            0.026519
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.821271,
+            0.728177,
+            0.011602,
+            0.024309
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 0,
+          "bbox": [
+            0.789779,
+            0.741436,
+            0.039779,
+            0.053039
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.602072,
+            0.71989,
+            0.020718,
+            0.060773
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.595442,
+            0.722099,
+            0.019061,
+            0.060773
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 3,
+          "bbox": [
+            0.582597,
+            0.732597,
+            0.018232,
+            0.075138
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 3,
+          "bbox": [
+            0.604144,
+            0.736464,
+            0.024862,
+            0.071823
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.402762,
+            0.738674,
+            0.01326,
+            0.056354
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 3,
+          "bbox": [
+            0.41105,
+            0.739227,
+            0.018232,
+            0.057459
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 3,
+          "bbox": [
+            0.390746,
+            0.735359,
+            0.017403,
+            0.058564
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 3,
+          "bbox": [
+            0.371271,
+            0.732044,
+            0.014917,
+            0.060773
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 12,
+          "class_id": 3,
+          "bbox": [
+            0.347652,
+            0.729834,
+            0.025691,
+            0.071823
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 13,
+          "class_id": 3,
+          "bbox": [
+            0.341851,
+            0.71989,
+            0.025691,
+            0.096133
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 18,
+          "class_id": 1,
+          "bbox": [
+            0.44337,
+            0.749171,
+            0.031492,
+            0.086188
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 22,
+          "class_id": 3,
+          "bbox": [
+            0.94558,
+            0.79558,
+            0.024862,
+            0.117127
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 25,
+          "class_id": 3,
+          "bbox": [
+            0.683702,
+            0.708287,
+            0.008287,
+            0.01326
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 26,
+          "class_id": 0,
+          "bbox": [
+            0.689088,
+            0.732044,
+            0.057182,
+            0.051934
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 27,
+          "class_id": 3,
+          "bbox": [
+            0.482735,
+            0.757459,
+            0.015746,
+            0.025414
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000024|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000024.png",
+      "source_sha256": "168997fb7832c2da53a15816bbf2a5796cbaec129461c952928a9dc9273123c4",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000024.png",
+      "sha256": "168997fb7832c2da53a15816bbf2a5796cbaec129461c952928a9dc9273123c4"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000024|fog",
+      "source_sha256": "168997fb7832c2da53a15816bbf2a5796cbaec129461c952928a9dc9273123c4",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000024.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000024_fog.png",
+      "condition": "fog",
+      "severity": 0.8379879879879879,
+      "seed": 2934746975,
+      "sha256": "53426e49327c662ce536c71a9a62c93092be0de31c3c1aeb8c8e1da6083ab62e",
+      "params": {
+        "beta": 2.6435735735735735
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 2,
+          "bbox": [
+            0.64558,
+            0.758564,
+            0.008287,
+            0.012155
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.660083,
+            0.767956,
+            0.009116,
+            0.01989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.659669,
+            0.760221,
+            0.008287,
+            0.01547
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 0,
+          "bbox": [
+            0.659669,
+            0.799448,
+            0.041436,
+            0.051934
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 3,
+          "bbox": [
+            0.473204,
+            0.759669,
+            0.009945,
+            0.016575
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.197652,
+            0.835359,
+            0.020718,
+            0.030939
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 3,
+          "bbox": [
+            0.158702,
+            0.820994,
+            0.024033,
+            0.077348
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 10,
+          "class_id": 3,
+          "bbox": [
+            0.008287,
+            0.810497,
+            0.016575,
+            0.089503
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 11,
+          "class_id": 3,
+          "bbox": [
+            0.066713,
+            0.812155,
+            0.022376,
+            0.081768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 12,
+          "class_id": 3,
+          "bbox": [
+            0.038536,
+            0.81547,
+            0.024033,
+            0.081768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 13,
+          "class_id": 1,
+          "bbox": [
+            0.079144,
+            0.845304,
+            0.037293,
+            0.070718
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 14,
+          "class_id": 2,
+          "bbox": [
+            0.084945,
+            0.820442,
+            0.03232,
+            0.091713
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 16,
+          "class_id": 3,
+          "bbox": [
+            0.362983,
+            0.785635,
+            0.021547,
+            0.097238
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 17,
+          "class_id": 3,
+          "bbox": [
+            0.35221,
+            0.785083,
+            0.029834,
+            0.093923
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 18,
+          "class_id": 3,
+          "bbox": [
+            0.685359,
+            0.816575,
+            0.024862,
+            0.081768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000024|rain",
+      "source_sha256": "168997fb7832c2da53a15816bbf2a5796cbaec129461c952928a9dc9273123c4",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000024.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000024_rain.png",
+      "condition": "rain",
+      "severity": 0.6362862862862863,
+      "seed": 4006561572,
+      "sha256": "f881a6759e656c7d4d7f0169d8473449c03424d31c9cc6e447453ebe5ce65d6b",
+      "params": {
+        "streak_density": 286,
+        "contrast_alpha": 0.8727427427427428,
+        "brightness_beta": 6.362862862862863
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000024|low_light",
+      "source_sha256": "168997fb7832c2da53a15816bbf2a5796cbaec129461c952928a9dc9273123c4",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000024.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000024_low_light.png",
+      "condition": "low_light",
+      "severity": 0.39854854854854854,
+      "seed": 3809549097,
+      "sha256": "2f41189ff57030fe644c171c7cbae6c82b809679e9bbbc497a5c2547ada3d283",
+      "params": {
+        "gamma": 2.297097097097097,
+        "noise_sigma": 3.1883883883883883
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000025|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000025.png",
+      "source_sha256": "13bd0fbfded4949373f3b4904c8d51634820b29b4491b00ff12ea2a7bb006db6",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000025.png",
+      "sha256": "13bd0fbfded4949373f3b4904c8d51634820b29b4491b00ff12ea2a7bb006db6"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000025|fog",
+      "source_sha256": "13bd0fbfded4949373f3b4904c8d51634820b29b4491b00ff12ea2a7bb006db6",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000025.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000025_fog.png",
+      "condition": "fog",
+      "severity": 0.4916416416416416,
+      "seed": 1631709283,
+      "sha256": "57b6340b5acbd97a7ad3c104adce361a3de5fc5d1fcb27a1b2fb84eb4e491118",
+      "params": {
+        "beta": 1.8816116116116117
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000025|rain",
+      "source_sha256": "13bd0fbfded4949373f3b4904c8d51634820b29b4491b00ff12ea2a7bb006db6",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000025.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000025_rain.png",
+      "condition": "rain",
+      "severity": 0.5662162162162162,
+      "seed": 1039412432,
+      "sha256": "807e7e2334b7446f9b788a5b937e9cee72db13b9f2f0e1e9b7f04f824d2f6eef",
+      "params": {
+        "streak_density": 254,
+        "contrast_alpha": 0.8867567567567567,
+        "brightness_beta": 5.662162162162162
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000025|low_light",
+      "source_sha256": "13bd0fbfded4949373f3b4904c8d51634820b29b4491b00ff12ea2a7bb006db6",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000025.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000025_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5101601601601602,
+      "seed": 218495320,
+      "sha256": "e6d81ea2830d8defab2e29a17c4cbc66488fc3a2baf1b44383a40cd162dcab75",
+      "params": {
+        "gamma": 2.5203203203203204,
+        "noise_sigma": 4.0812812812812815
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000026|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000026.png",
+      "source_sha256": "737e86dfdff7f03b6d5852a82a31b363cca9286a091819c176b4ea2282730984",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000026.png",
+      "sha256": "737e86dfdff7f03b6d5852a82a31b363cca9286a091819c176b4ea2282730984"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000026|fog",
+      "source_sha256": "737e86dfdff7f03b6d5852a82a31b363cca9286a091819c176b4ea2282730984",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000026.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000026_fog.png",
+      "condition": "fog",
+      "severity": 0.7654154154154154,
+      "seed": 3269349830,
+      "sha256": "95b7dfa4f818cd9a7c82ddaa8350cefa2a80ca34eca9473afc62ddee632563e0",
+      "params": {
+        "beta": 2.4839139139139137
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.487293,
+            0.748066,
+            0.024862,
+            0.026519
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.51837,
+            0.764641,
+            0.009116,
+            0.01989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.519613,
+            0.759116,
+            0.008287,
+            0.01768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.520442,
+            0.751934,
+            0.00663,
+            0.014365
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.372514,
+            0.761326,
+            0.017403,
+            0.048619
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.389503,
+            0.759669,
+            0.01989,
+            0.051934
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.520028,
+            0.759669,
+            0.009116,
+            0.029834
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000026|rain",
+      "source_sha256": "737e86dfdff7f03b6d5852a82a31b363cca9286a091819c176b4ea2282730984",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000026.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000026_rain.png",
+      "condition": "rain",
+      "severity": 0.5426926926926927,
+      "seed": 2344853385,
+      "sha256": "06a642cdbc324d5b3a78f04067459c0e8177543692151b9e4f4af993b538a4a1",
+      "params": {
+        "streak_density": 244,
+        "contrast_alpha": 0.8914614614614614,
+        "brightness_beta": 5.426926926926927
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000026|low_light",
+      "source_sha256": "737e86dfdff7f03b6d5852a82a31b363cca9286a091819c176b4ea2282730984",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000026.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000026_low_light.png",
+      "condition": "low_light",
+      "severity": 0.793943943943944,
+      "seed": 1360829887,
+      "sha256": "623d5fca6a661a667cbbf97cb49a80dcc98ce0a97ca4221c7ef21a6f117ab450",
+      "params": {
+        "gamma": 3.087887887887888,
+        "noise_sigma": 6.351551551551552
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.487293,
+            0.748066,
+            0.024862,
+            0.026519
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.51837,
+            0.764641,
+            0.009116,
+            0.01989
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.519613,
+            0.759116,
+            0.008287,
+            0.01768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.520442,
+            0.751934,
+            0.00663,
+            0.014365
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.372514,
+            0.761326,
+            0.017403,
+            0.048619
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.389503,
+            0.759669,
+            0.01989,
+            0.051934
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.520028,
+            0.759669,
+            0.009116,
+            0.029834
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000027|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000027.png",
+      "source_sha256": "cd99a9fc829837ce4a74ae63aa23d6673e948bf63d2ac482fd05c06e65716b40",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000027.png",
+      "sha256": "cd99a9fc829837ce4a74ae63aa23d6673e948bf63d2ac482fd05c06e65716b40"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000027|fog",
+      "source_sha256": "cd99a9fc829837ce4a74ae63aa23d6673e948bf63d2ac482fd05c06e65716b40",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000027.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000027_fog.png",
+      "condition": "fog",
+      "severity": 0.8129629629629629,
+      "seed": 3069331925,
+      "sha256": "0d3edbab0d5331f9ded67a6f4702b6be85568964a0b2487601e9e124c9afe6ee",
+      "params": {
+        "beta": 2.5885185185185184
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.54489,
+            0.793923,
+            0.009116,
+            0.020994
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.54489,
+            0.78232,
+            0.007459,
+            0.01326
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.51837,
+            0.8,
+            0.019061,
+            0.053039
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000027|rain",
+      "source_sha256": "cd99a9fc829837ce4a74ae63aa23d6673e948bf63d2ac482fd05c06e65716b40",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000027.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000027_rain.png",
+      "condition": "rain",
+      "severity": 0.6608108108108108,
+      "seed": 1676909621,
+      "sha256": "af4363c07f0b8eedf0c91b0f8748d437ec7df038b8a523f54b20dd6ba4ecdf22",
+      "params": {
+        "streak_density": 297,
+        "contrast_alpha": 0.8678378378378379,
+        "brightness_beta": 6.608108108108109
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000027|low_light",
+      "source_sha256": "cd99a9fc829837ce4a74ae63aa23d6673e948bf63d2ac482fd05c06e65716b40",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000027.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000027_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5361861861861862,
+      "seed": 3652714372,
+      "sha256": "ef40d84f38a9fb63c57351d92b2ed85d6ce805a5c93423c44aaf82a1f847dc7e",
+      "params": {
+        "gamma": 2.5723723723723726,
+        "noise_sigma": 4.2894894894894895
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000028|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000028.png",
+      "source_sha256": "0ec4ead413f3f4cd69e9b8fa08cf25fad8d239ccfb00f51d7adcabebf21609fd",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000028.png",
+      "sha256": "0ec4ead413f3f4cd69e9b8fa08cf25fad8d239ccfb00f51d7adcabebf21609fd"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000028|fog",
+      "source_sha256": "0ec4ead413f3f4cd69e9b8fa08cf25fad8d239ccfb00f51d7adcabebf21609fd",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000028.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000028_fog.png",
+      "condition": "fog",
+      "severity": 0.3705205205205205,
+      "seed": 3576344041,
+      "sha256": "05675b4c420b6134ca08504f81bb309f6e5ea6e6783d3a284c0b28d61bc6b384",
+      "params": {
+        "beta": 1.6151451451451453
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000028|rain",
+      "source_sha256": "0ec4ead413f3f4cd69e9b8fa08cf25fad8d239ccfb00f51d7adcabebf21609fd",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000028.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000028_rain.png",
+      "condition": "rain",
+      "severity": 0.6322822822822822,
+      "seed": 2198067564,
+      "sha256": "cabe0876de8d5e8792a10ceadfabc27c11dff2b50628b52733bcab3aed9dc6f3",
+      "params": {
+        "streak_density": 284,
+        "contrast_alpha": 0.8735435435435436,
+        "brightness_beta": 6.322822822822822
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000028|low_light",
+      "source_sha256": "0ec4ead413f3f4cd69e9b8fa08cf25fad8d239ccfb00f51d7adcabebf21609fd",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000028.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000028_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4676176176176176,
+      "seed": 255488235,
+      "sha256": "eeeaf1a59be453e8718736ac1b05f1601f8f55eeb089e70d65bfd94971bb08bc",
+      "params": {
+        "gamma": 2.4352352352352353,
+        "noise_sigma": 3.740940940940941
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000029|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000029.png",
+      "source_sha256": "4d027f3817ce44cd100b8bd8a6ed216980a4e79d364854aa4c589335ff4c5d26",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000029.png",
+      "sha256": "4d027f3817ce44cd100b8bd8a6ed216980a4e79d364854aa4c589335ff4c5d26"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000029|fog",
+      "source_sha256": "4d027f3817ce44cd100b8bd8a6ed216980a4e79d364854aa4c589335ff4c5d26",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000029.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000029_fog.png",
+      "condition": "fog",
+      "severity": 0.4901401401401401,
+      "seed": 4103646280,
+      "sha256": "f52ad333dc4ba0e04c2abc86dd0c7a644103fe3a00327bce6c7a657dbe2b9469",
+      "params": {
+        "beta": 1.8783083083083083
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000029|rain",
+      "source_sha256": "4d027f3817ce44cd100b8bd8a6ed216980a4e79d364854aa4c589335ff4c5d26",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000029.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000029_rain.png",
+      "condition": "rain",
+      "severity": 0.7318818818818819,
+      "seed": 371533763,
+      "sha256": "6172229ab92d7518ab8b463741f365f55b5fd9f4c17a9ce2d2266b75fa4bc478",
+      "params": {
+        "streak_density": 329,
+        "contrast_alpha": 0.8536236236236237,
+        "brightness_beta": 7.318818818818818
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000029|low_light",
+      "source_sha256": "4d027f3817ce44cd100b8bd8a6ed216980a4e79d364854aa4c589335ff4c5d26",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000029.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000029_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5827327327327327,
+      "seed": 3840830465,
+      "sha256": "569076a4694f280c1962e1a83cbf6a0dbf2467fe4ea47dd8742fb1eecbf8f446",
+      "params": {
+        "gamma": 2.6654654654654655,
+        "noise_sigma": 4.661861861861862
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000030|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000030.png",
+      "source_sha256": "0480bf4d2dce0e3819806bc7c9a47fe5e2e13d352e245b28f646d3fb71b72b41",
+      "source_group": "LOWLIGHT_131",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000030.png",
+      "sha256": "0480bf4d2dce0e3819806bc7c9a47fe5e2e13d352e245b28f646d3fb71b72b41"
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000030|fog",
+      "source_sha256": "0480bf4d2dce0e3819806bc7c9a47fe5e2e13d352e245b28f646d3fb71b72b41",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000030.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000030_fog.png",
+      "condition": "fog",
+      "severity": 0.8209709709709709,
+      "seed": 3542386941,
+      "sha256": "6a5c165ccc103e3206d152871e383376c14563bb91abd24abd2c27b70e1dab51",
+      "params": {
+        "beta": 2.6061361361361364
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000030|rain",
+      "source_sha256": "0480bf4d2dce0e3819806bc7c9a47fe5e2e13d352e245b28f646d3fb71b72b41",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000030.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000030_rain.png",
+      "condition": "rain",
+      "severity": 0.5652152152152152,
+      "seed": 1497848430,
+      "sha256": "478f4b37d581c971a76a7144bbee56e35fa0095858a0b0090b92e9cf22a94712",
+      "params": {
+        "streak_density": 254,
+        "contrast_alpha": 0.886956956956957,
+        "brightness_beta": 5.652152152152152
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_131_00000030|low_light",
+      "source_sha256": "0480bf4d2dce0e3819806bc7c9a47fe5e2e13d352e245b28f646d3fb71b72b41",
+      "source_group": "LOWLIGHT_131",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_131_00000030.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_131_00000030_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7448948948948948,
+      "seed": 2766508789,
+      "sha256": "bba8fd1656346bdaab3688613642a53e891ff723412787a464f548f6bc6abfa4",
+      "params": {
+        "gamma": 2.9897897897897896,
+        "noise_sigma": 5.959159159159158
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000000|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000000.png",
+      "source_sha256": "7b30f3f84d3b0152c9c83d4b93302fc3d710487afa37e77bb61d46e7f4d915eb",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000000.png",
+      "sha256": "7b30f3f84d3b0152c9c83d4b93302fc3d710487afa37e77bb61d46e7f4d915eb"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000000|fog",
+      "source_sha256": "7b30f3f84d3b0152c9c83d4b93302fc3d710487afa37e77bb61d46e7f4d915eb",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000000_fog.png",
+      "condition": "fog",
+      "severity": 0.7443943943943944,
+      "seed": 4028587788,
+      "sha256": "fefaddc11852b8868e568361cdf8e995056fd57a1a5bda70a380b8cf7eeea935",
+      "params": {
+        "beta": 2.437667667667668
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.391575,
+            0.722652,
+            0.004144,
+            0.00663
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.391575,
+            0.719337,
+            0.004144,
+            0.00663
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 0,
+          "bbox": [
+            0.363398,
+            0.725414,
+            0.04558,
+            0.051934
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000000|rain",
+      "source_sha256": "7b30f3f84d3b0152c9c83d4b93302fc3d710487afa37e77bb61d46e7f4d915eb",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000000_rain.png",
+      "condition": "rain",
+      "severity": 0.7418918918918919,
+      "seed": 1860022783,
+      "sha256": "1a393c5414c5a46f69c7178a666db4b0c0a5f41aa47dc29b51fdf3a5a74c47aa",
+      "params": {
+        "streak_density": 333,
+        "contrast_alpha": 0.8516216216216216,
+        "brightness_beta": 7.418918918918918
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000000|low_light",
+      "source_sha256": "7b30f3f84d3b0152c9c83d4b93302fc3d710487afa37e77bb61d46e7f4d915eb",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000000_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4686186186186186,
+      "seed": 4066186237,
+      "sha256": "4158c36ade7423f9b4bfef71c31d7397fc27a405a028d8f74b05a064a29141a3",
+      "params": {
+        "gamma": 2.437237237237237,
+        "noise_sigma": 3.7489489489489487
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000001|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000001.png",
+      "source_sha256": "0cfc620ce1dba810408ea1fb0ecee84822185c1740713d48ea90d7cc62ca9ab9",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000001.png",
+      "sha256": "0cfc620ce1dba810408ea1fb0ecee84822185c1740713d48ea90d7cc62ca9ab9"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000001|fog",
+      "source_sha256": "0cfc620ce1dba810408ea1fb0ecee84822185c1740713d48ea90d7cc62ca9ab9",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000001_fog.png",
+      "condition": "fog",
+      "severity": 0.6172672672672672,
+      "seed": 1901750534,
+      "sha256": "19e3d5f1bd0f0515b9b7099cdedf89b90c157ef843da027caa2423be74a9cb87",
+      "params": {
+        "beta": 2.1579879879879877
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000001|rain",
+      "source_sha256": "0cfc620ce1dba810408ea1fb0ecee84822185c1740713d48ea90d7cc62ca9ab9",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000001_rain.png",
+      "condition": "rain",
+      "severity": 0.6728228228228228,
+      "seed": 313365645,
+      "sha256": "f7a552446939fd1246b4cb821341c936a76a5ad64e208293dbecf233954024f1",
+      "params": {
+        "streak_density": 302,
+        "contrast_alpha": 0.8654354354354354,
+        "brightness_beta": 6.728228228228228
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000001|low_light",
+      "source_sha256": "0cfc620ce1dba810408ea1fb0ecee84822185c1740713d48ea90d7cc62ca9ab9",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000001_low_light.png",
+      "condition": "low_light",
+      "severity": 0.43658658658658656,
+      "seed": 3759159173,
+      "sha256": "0b9973e94649cd64780edfd8cf50d9c411c91dd899d1c95eda44cc4d005395cd",
+      "params": {
+        "gamma": 2.373173173173173,
+        "noise_sigma": 3.4926926926926924
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000002|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000002.png",
+      "source_sha256": "9d5546bcdf276f2f82cbdddffb562a35aeef9d3d18892468f998129f6f61ee99",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000002.png",
+      "sha256": "9d5546bcdf276f2f82cbdddffb562a35aeef9d3d18892468f998129f6f61ee99"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000002|fog",
+      "source_sha256": "9d5546bcdf276f2f82cbdddffb562a35aeef9d3d18892468f998129f6f61ee99",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000002_fog.png",
+      "condition": "fog",
+      "severity": 0.4721221221221221,
+      "seed": 1292808244,
+      "sha256": "204d58541a59ec88f0a3f2f51ef9a362467dfc4bf20f4302a23efb84f7eb5f4c",
+      "params": {
+        "beta": 1.8386686686686688
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000002|rain",
+      "source_sha256": "9d5546bcdf276f2f82cbdddffb562a35aeef9d3d18892468f998129f6f61ee99",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000002_rain.png",
+      "condition": "rain",
+      "severity": 0.35800800800800797,
+      "seed": 3038157016,
+      "sha256": "9da688caaab25d8efbbe4b79bcf5a0f77cab208ec8f64c52a3dc7189908f088d",
+      "params": {
+        "streak_density": 161,
+        "contrast_alpha": 0.9283983983983984,
+        "brightness_beta": 3.5800800800800796
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000002|low_light",
+      "source_sha256": "9d5546bcdf276f2f82cbdddffb562a35aeef9d3d18892468f998129f6f61ee99",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000002_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6798298298298298,
+      "seed": 322476659,
+      "sha256": "a018430e659a56d0db671c0f16542252241c2e412644eb4da3934f520ad5b897",
+      "params": {
+        "gamma": 2.8596596596596595,
+        "noise_sigma": 5.438638638638638
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000003|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000003.png",
+      "source_sha256": "a3aa20ae5d5c1e54b15587560735575544680f57b0eb9694918f31a1a8e10c1a",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000003.png",
+      "sha256": "a3aa20ae5d5c1e54b15587560735575544680f57b0eb9694918f31a1a8e10c1a"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000003|fog",
+      "source_sha256": "a3aa20ae5d5c1e54b15587560735575544680f57b0eb9694918f31a1a8e10c1a",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000003_fog.png",
+      "condition": "fog",
+      "severity": 0.365015015015015,
+      "seed": 89141030,
+      "sha256": "9eb5b261e5de31f6f017600b6e44d218fa8b6c5499a311939904206a754d9b2c",
+      "params": {
+        "beta": 1.6030330330330331
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000003|rain",
+      "source_sha256": "a3aa20ae5d5c1e54b15587560735575544680f57b0eb9694918f31a1a8e10c1a",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000003_rain.png",
+      "condition": "rain",
+      "severity": 0.372022022022022,
+      "seed": 3733919044,
+      "sha256": "d26d8a11e5ed27c88056375ae1081c8f0a8b94398cf4f12996c339b26793b698",
+      "params": {
+        "streak_density": 167,
+        "contrast_alpha": 0.9255955955955956,
+        "brightness_beta": 3.72022022022022
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000003|low_light",
+      "source_sha256": "a3aa20ae5d5c1e54b15587560735575544680f57b0eb9694918f31a1a8e10c1a",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000003_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5276776776776777,
+      "seed": 505216355,
+      "sha256": "307954df303dfde9df9c25914acc3c271717cd58a943ffc745c290ae2363f03d",
+      "params": {
+        "gamma": 2.5553553553553554,
+        "noise_sigma": 4.221421421421422
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000004|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000004.png",
+      "source_sha256": "95b304e22b50a07647dbbeeb925556a8dc90fcc2d77388d4b431f84e67b2c319",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000004.png",
+      "sha256": "95b304e22b50a07647dbbeeb925556a8dc90fcc2d77388d4b431f84e67b2c319"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000004|fog",
+      "source_sha256": "95b304e22b50a07647dbbeeb925556a8dc90fcc2d77388d4b431f84e67b2c319",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000004_fog.png",
+      "condition": "fog",
+      "severity": 0.7478978978978978,
+      "seed": 1346898795,
+      "sha256": "827139bc58c074168c027ca516c009a1f3c2c414296a4231e65f17b602fc2bad",
+      "params": {
+        "beta": 2.4453753753753755
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.379972,
+            0.722652,
+            0.012431,
+            0.024309
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.380387,
+            0.71547,
+            0.009945,
+            0.016575
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 0,
+          "bbox": [
+            0.404834,
+            0.726519,
+            0.040608,
+            0.045304
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000004|rain",
+      "source_sha256": "95b304e22b50a07647dbbeeb925556a8dc90fcc2d77388d4b431f84e67b2c319",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000004_rain.png",
+      "condition": "rain",
+      "severity": 0.4280780780780781,
+      "seed": 3450191156,
+      "sha256": "98cbd84d84428819f7c49f59119b976fc5063433176f0e4139c775e521f30708",
+      "params": {
+        "streak_density": 192,
+        "contrast_alpha": 0.9143843843843844,
+        "brightness_beta": 4.2807807807807805
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000004|low_light",
+      "source_sha256": "95b304e22b50a07647dbbeeb925556a8dc90fcc2d77388d4b431f84e67b2c319",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000004_low_light.png",
+      "condition": "low_light",
+      "severity": 0.8444944944944945,
+      "seed": 2680628988,
+      "sha256": "4432960c2ddb3775ce9e6017c0fa1ec1ec2824d5f10e8e6a145420dafe513dde",
+      "params": {
+        "gamma": 3.188988988988989,
+        "noise_sigma": 6.755955955955956
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.379972,
+            0.722652,
+            0.012431,
+            0.024309
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.380387,
+            0.71547,
+            0.009945,
+            0.016575
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 0,
+          "bbox": [
+            0.404834,
+            0.726519,
+            0.040608,
+            0.045304
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000005|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000005.png",
+      "source_sha256": "3a5f6aaacabc5b05f63eda0cbd52885e967b4fbbfb6fc489845670df9e26bebb",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000005.png",
+      "sha256": "3a5f6aaacabc5b05f63eda0cbd52885e967b4fbbfb6fc489845670df9e26bebb"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000005|fog",
+      "source_sha256": "3a5f6aaacabc5b05f63eda0cbd52885e967b4fbbfb6fc489845670df9e26bebb",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000005_fog.png",
+      "condition": "fog",
+      "severity": 0.6237737737737737,
+      "seed": 2106304547,
+      "sha256": "b21e99960cf04c952c5de9497a2f20110c0ab112fadd4e49c1cd6f414e84215d",
+      "params": {
+        "beta": 2.1723023023023025
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000005|rain",
+      "source_sha256": "3a5f6aaacabc5b05f63eda0cbd52885e967b4fbbfb6fc489845670df9e26bebb",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000005_rain.png",
+      "condition": "rain",
+      "severity": 0.4766266266266266,
+      "seed": 3721409253,
+      "sha256": "8682e32552e312d66e296d3436e8dc13e8cda0d3a57da17c34f28d747303f500",
+      "params": {
+        "streak_density": 214,
+        "contrast_alpha": 0.9046746746746747,
+        "brightness_beta": 4.766266266266266
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000005|low_light",
+      "source_sha256": "3a5f6aaacabc5b05f63eda0cbd52885e967b4fbbfb6fc489845670df9e26bebb",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000005_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6678178178178178,
+      "seed": 2479447635,
+      "sha256": "d776bb929e8a10e416fbf6e2b0bdd5fdcdbcd46a10bc2af8dad22f8b81b0ec76",
+      "params": {
+        "gamma": 2.8356356356356356,
+        "noise_sigma": 5.342542542542542
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000006|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000006.png",
+      "source_sha256": "ce6883b8901ed786ce599d933e21108a3e5c31d443318a003a23f8a08570f314",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000006.png",
+      "sha256": "ce6883b8901ed786ce599d933e21108a3e5c31d443318a003a23f8a08570f314"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000006|fog",
+      "source_sha256": "ce6883b8901ed786ce599d933e21108a3e5c31d443318a003a23f8a08570f314",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000006_fog.png",
+      "condition": "fog",
+      "severity": 0.7298798798798798,
+      "seed": 3122127759,
+      "sha256": "372bfbbbe3c8a969e13daeb819f1de8223156dd98af9e834aa637fb3d067c170",
+      "params": {
+        "beta": 2.4057357357357354
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.111464,
+            0.735912,
+            0.053867,
+            0.050829
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.379972,
+            0.723757,
+            0.029006,
+            0.033149
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.323204,
+            0.729834,
+            0.011602,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.323619,
+            0.719337,
+            0.009116,
+            0.024309
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 0,
+          "bbox": [
+            0.412707,
+            0.729834,
+            0.049724,
+            0.056354
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000006|rain",
+      "source_sha256": "ce6883b8901ed786ce599d933e21108a3e5c31d443318a003a23f8a08570f314",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000006_rain.png",
+      "condition": "rain",
+      "severity": 0.5962462462462462,
+      "seed": 4196659492,
+      "sha256": "030f3032c3caed53947a1b166df390b25500b365ce8acc93e5e873baea8c2067",
+      "params": {
+        "streak_density": 268,
+        "contrast_alpha": 0.8807507507507507,
+        "brightness_beta": 5.9624624624624625
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000006|low_light",
+      "source_sha256": "ce6883b8901ed786ce599d933e21108a3e5c31d443318a003a23f8a08570f314",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000006_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4701201201201201,
+      "seed": 2018379240,
+      "sha256": "59105b544bd51a20a7fd901da75f22b37f158f443bf417ca61aea8951128a9e4",
+      "params": {
+        "gamma": 2.4402402402402403,
+        "noise_sigma": 3.760960960960961
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000007|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000007.png",
+      "source_sha256": "932cffd57336bcf673d8d28143ccad5c31e60e1a35c7cfdcbcd5cdf3192649be",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000007.png",
+      "sha256": "932cffd57336bcf673d8d28143ccad5c31e60e1a35c7cfdcbcd5cdf3192649be"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000007|fog",
+      "source_sha256": "932cffd57336bcf673d8d28143ccad5c31e60e1a35c7cfdcbcd5cdf3192649be",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000007_fog.png",
+      "condition": "fog",
+      "severity": 0.7834334334334334,
+      "seed": 688613866,
+      "sha256": "b34067b914157196f9466a76e79f867d194ecdc1a6608e6339facf93684e7d0f",
+      "params": {
+        "beta": 2.523553553553554
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.597514,
+            0.732044,
+            0.021547,
+            0.036464
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000007|rain",
+      "source_sha256": "932cffd57336bcf673d8d28143ccad5c31e60e1a35c7cfdcbcd5cdf3192649be",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000007_rain.png",
+      "condition": "rain",
+      "severity": 0.3735235235235235,
+      "seed": 1781208047,
+      "sha256": "c8ab63e4abf24cbef1057777cc718901d741f0e7a29c67c1aec8192c375393b2",
+      "params": {
+        "streak_density": 168,
+        "contrast_alpha": 0.9252952952952953,
+        "brightness_beta": 3.735235235235235
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000007|low_light",
+      "source_sha256": "932cffd57336bcf673d8d28143ccad5c31e60e1a35c7cfdcbcd5cdf3192649be",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000007_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5997497497497497,
+      "seed": 3612417499,
+      "sha256": "e634eccc9164076d4f6f11c064ac8374637a3ca6d9a93c0cf4cc5cb3f8e4f356",
+      "params": {
+        "gamma": 2.6994994994994994,
+        "noise_sigma": 4.797997997997998
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000008|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000008.png",
+      "source_sha256": "53aefb105bd88e5a1ab6c9c4c3aa1a98d51febd8cb3b04b6b1e6ff49b3682b2a",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000008.png",
+      "sha256": "53aefb105bd88e5a1ab6c9c4c3aa1a98d51febd8cb3b04b6b1e6ff49b3682b2a"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000008|fog",
+      "source_sha256": "53aefb105bd88e5a1ab6c9c4c3aa1a98d51febd8cb3b04b6b1e6ff49b3682b2a",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000008_fog.png",
+      "condition": "fog",
+      "severity": 0.36851851851851847,
+      "seed": 869340037,
+      "sha256": "446c496f5dd3afaf5d3f32f3dab814d4003545fccd180b6d94b37a7e30fb81bc",
+      "params": {
+        "beta": 1.6107407407407406
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000008|rain",
+      "source_sha256": "53aefb105bd88e5a1ab6c9c4c3aa1a98d51febd8cb3b04b6b1e6ff49b3682b2a",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000008_rain.png",
+      "condition": "rain",
+      "severity": 0.7679179179179179,
+      "seed": 3189872835,
+      "sha256": "81f2deb04bbc95e0fa30af23eb8b83ccf03a8d320dbbf7853eb120fb9049ef6b",
+      "params": {
+        "streak_density": 345,
+        "contrast_alpha": 0.8464164164164164,
+        "brightness_beta": 7.679179179179179
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000008|low_light",
+      "source_sha256": "53aefb105bd88e5a1ab6c9c4c3aa1a98d51febd8cb3b04b6b1e6ff49b3682b2a",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000008_low_light.png",
+      "condition": "low_light",
+      "severity": 0.49964964964964964,
+      "seed": 337918299,
+      "sha256": "e2d4fd1bb2d3cfc756f9f391bc93ebfdbf265b2205762ba9faa4154a4307f336",
+      "params": {
+        "gamma": 2.4992992992992993,
+        "noise_sigma": 3.997197197197197
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000009|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000009.png",
+      "source_sha256": "1961d11493e581bfd2d33d0a7a36d593396955b5b4d620b7497c0bc9f8a0adcf",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000009.png",
+      "sha256": "1961d11493e581bfd2d33d0a7a36d593396955b5b4d620b7497c0bc9f8a0adcf"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000009|fog",
+      "source_sha256": "1961d11493e581bfd2d33d0a7a36d593396955b5b4d620b7497c0bc9f8a0adcf",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000009_fog.png",
+      "condition": "fog",
+      "severity": 0.4661161161161161,
+      "seed": 1330023232,
+      "sha256": "7e0f0e663e48f730163d657a5a35b98b84118e090f6462d4c17bfc390e36521d",
+      "params": {
+        "beta": 1.8254554554554556
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000009|rain",
+      "source_sha256": "1961d11493e581bfd2d33d0a7a36d593396955b5b4d620b7497c0bc9f8a0adcf",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000009_rain.png",
+      "condition": "rain",
+      "severity": 0.5126626626626627,
+      "seed": 3045539325,
+      "sha256": "8859b5c85da48c35657bdee7ab512196d7345f03ea11371007286fc24e345811",
+      "params": {
+        "streak_density": 230,
+        "contrast_alpha": 0.8974674674674674,
+        "brightness_beta": 5.126626626626627
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000009|low_light",
+      "source_sha256": "1961d11493e581bfd2d33d0a7a36d593396955b5b4d620b7497c0bc9f8a0adcf",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000009_low_light.png",
+      "condition": "low_light",
+      "severity": 0.35600600600600596,
+      "seed": 3941157012,
+      "sha256": "64808806d6a1ab27fa4ba0ba98e4761c711786b6e5acb6583a193ee4d044b7e4",
+      "params": {
+        "gamma": 2.212012012012012,
+        "noise_sigma": 2.8480480480480477
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000010|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000010.png",
+      "source_sha256": "5b9df64a042a24679c9d6e0a2ac74b95ab1498267e75fe06141748fe5295b219",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000010.png",
+      "sha256": "5b9df64a042a24679c9d6e0a2ac74b95ab1498267e75fe06141748fe5295b219"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000010|fog",
+      "source_sha256": "5b9df64a042a24679c9d6e0a2ac74b95ab1498267e75fe06141748fe5295b219",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000010_fog.png",
+      "condition": "fog",
+      "severity": 0.3655155155155155,
+      "seed": 3797792031,
+      "sha256": "c78e9ba848c8c95d95359a04c54ccb42389a274c1c0181ca13e9db4740a70339",
+      "params": {
+        "beta": 1.6041341341341342
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000010|rain",
+      "source_sha256": "5b9df64a042a24679c9d6e0a2ac74b95ab1498267e75fe06141748fe5295b219",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000010_rain.png",
+      "condition": "rain",
+      "severity": 0.40805805805805806,
+      "seed": 1905364116,
+      "sha256": "4ce02a5eb357807001c6a99d2e87d05087bf09b4aaaafca46aaf6bce9eac99cd",
+      "params": {
+        "streak_density": 183,
+        "contrast_alpha": 0.9183883883883883,
+        "brightness_beta": 4.08058058058058
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000010|low_light",
+      "source_sha256": "5b9df64a042a24679c9d6e0a2ac74b95ab1498267e75fe06141748fe5295b219",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000010_low_light.png",
+      "condition": "low_light",
+      "severity": 0.8104604604604604,
+      "seed": 3045142920,
+      "sha256": "14d7d7e0154e5cb3065031f813719e2bfad97ee6035438a680308bb6cf797fd6",
+      "params": {
+        "gamma": 3.1209209209209208,
+        "noise_sigma": 6.483683683683683
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.357182,
+            0.725414,
+            0.038122,
+            0.043094
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000011|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000011.png",
+      "source_sha256": "00c114da5d9fcf29867b443a59c22d5d8140607348f2b6c0339954dc17d8678d",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000011.png",
+      "sha256": "00c114da5d9fcf29867b443a59c22d5d8140607348f2b6c0339954dc17d8678d"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000011|fog",
+      "source_sha256": "00c114da5d9fcf29867b443a59c22d5d8140607348f2b6c0339954dc17d8678d",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000011_fog.png",
+      "condition": "fog",
+      "severity": 0.3775275275275275,
+      "seed": 4159956055,
+      "sha256": "bca50fd3e093fef650e2141596414ff9d756f560a50cc4f7272aeb407eb46496",
+      "params": {
+        "beta": 1.6305605605605606
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000011|rain",
+      "source_sha256": "00c114da5d9fcf29867b443a59c22d5d8140607348f2b6c0339954dc17d8678d",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000011_rain.png",
+      "condition": "rain",
+      "severity": 0.6247747747747747,
+      "seed": 2146320549,
+      "sha256": "085a6f5b1b45512c680111e229a27eacefdc069db0fb59e878cca15095eb0596",
+      "params": {
+        "streak_density": 281,
+        "contrast_alpha": 0.8750450450450451,
+        "brightness_beta": 6.247747747747747
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000011|low_light",
+      "source_sha256": "00c114da5d9fcf29867b443a59c22d5d8140607348f2b6c0339954dc17d8678d",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000011_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5241741741741741,
+      "seed": 2294608348,
+      "sha256": "278d4c9d6b965011408557617910c4689c8bf74bc12a6986a2366e95cf9f699c",
+      "params": {
+        "gamma": 2.5483483483483482,
+        "noise_sigma": 4.193393393393393
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000012|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000012.png",
+      "source_sha256": "7005dc360017f5b8d060dd5b8c539280bc92f2c2973a0f9ca442e6d2cd6f091d",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000012.png",
+      "sha256": "7005dc360017f5b8d060dd5b8c539280bc92f2c2973a0f9ca442e6d2cd6f091d"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000012|fog",
+      "source_sha256": "7005dc360017f5b8d060dd5b8c539280bc92f2c2973a0f9ca442e6d2cd6f091d",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000012_fog.png",
+      "condition": "fog",
+      "severity": 0.6778278278278278,
+      "seed": 2940450655,
+      "sha256": "da6b20e9b58ff286fcfc22a4a71fa6641098df7246ab6399d18787c47ed8d072",
+      "params": {
+        "beta": 2.291221221221221
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000012|rain",
+      "source_sha256": "7005dc360017f5b8d060dd5b8c539280bc92f2c2973a0f9ca442e6d2cd6f091d",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000012_rain.png",
+      "condition": "rain",
+      "severity": 0.6863363363363364,
+      "seed": 3610506672,
+      "sha256": "65ecbf22843a0157db1af0ddc84a63514432859adebd6006071a1de8d80b9275",
+      "params": {
+        "streak_density": 308,
+        "contrast_alpha": 0.8627327327327328,
+        "brightness_beta": 6.863363363363364
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000012|low_light",
+      "source_sha256": "7005dc360017f5b8d060dd5b8c539280bc92f2c2973a0f9ca442e6d2cd6f091d",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000012_low_light.png",
+      "condition": "low_light",
+      "severity": 0.354004004004004,
+      "seed": 1929191008,
+      "sha256": "c1899d0cf9cbae5fbf3833568c8f4b0118b41360518ead39ed30e24f104dd3b1",
+      "params": {
+        "gamma": 2.208008008008008,
+        "noise_sigma": 2.832032032032032
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000013|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000013.png",
+      "source_sha256": "b33928bd9a71e8ab3c860012d5f4ae420907a8ef8a12f02c4dbc6fc3b3896d0f",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000013.png",
+      "sha256": "b33928bd9a71e8ab3c860012d5f4ae420907a8ef8a12f02c4dbc6fc3b3896d0f"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000013|fog",
+      "source_sha256": "b33928bd9a71e8ab3c860012d5f4ae420907a8ef8a12f02c4dbc6fc3b3896d0f",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000013_fog.png",
+      "condition": "fog",
+      "severity": 0.4931431431431431,
+      "seed": 3428805286,
+      "sha256": "9ce9097143569645ef2f54ce32a89af0739e08b894681e19008501c1bc54d2b8",
+      "params": {
+        "beta": 1.884914914914915
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000013|rain",
+      "source_sha256": "b33928bd9a71e8ab3c860012d5f4ae420907a8ef8a12f02c4dbc6fc3b3896d0f",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000013_rain.png",
+      "condition": "rain",
+      "severity": 0.79994994994995,
+      "seed": 3284500899,
+      "sha256": "3d09c7ededeac41f93c1af0bdba1c8b15c35500b0f92cadd493b668ac8b6a8a9",
+      "params": {
+        "streak_density": 359,
+        "contrast_alpha": 0.84001001001001,
+        "brightness_beta": 7.9994994994995
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000013|low_light",
+      "source_sha256": "b33928bd9a71e8ab3c860012d5f4ae420907a8ef8a12f02c4dbc6fc3b3896d0f",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000013_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7559059059059059,
+      "seed": 1682668811,
+      "sha256": "5cfadf61998703fcbffa1ec1a3d176357658c5b1156a3d38ca906e8e3327804a",
+      "params": {
+        "gamma": 3.011811811811812,
+        "noise_sigma": 6.047247247247247
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 5,
+          "bbox": [
+            0.382044,
+            0.7,
+            0.018232,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.261878,
+            0.721547,
+            0.016575,
+            0.01768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.286326,
+            0.71547,
+            0.007459,
+            0.016575
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 1,
+          "bbox": [
+            0.345166,
+            0.723757,
+            0.009116,
+            0.022099
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.344751,
+            0.716022,
+            0.009945,
+            0.026519
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 1,
+          "bbox": [
+            0.275967,
+            0.738122,
+            0.021547,
+            0.050829
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 2,
+          "bbox": [
+            0.273481,
+            0.723204,
+            0.024862,
+            0.056354
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 0,
+          "bbox": [
+            0.334807,
+            0.832597,
+            0.024862,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000014|clean",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000014.png",
+      "source_sha256": "403dab203e01c891fcd11da2665362742787f21cbcd406f9c0d1c44d1217a327",
+      "source_group": "LOWLIGHT_149",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000014.png",
+      "sha256": "403dab203e01c891fcd11da2665362742787f21cbcd406f9c0d1c44d1217a327"
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000014|fog",
+      "source_sha256": "403dab203e01c891fcd11da2665362742787f21cbcd406f9c0d1c44d1217a327",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000014_fog.png",
+      "condition": "fog",
+      "severity": 0.6072572572572572,
+      "seed": 262212514,
+      "sha256": "d6ed2daff0248f7bee9a83d76ae984972d5fdf64cd99c371d0048da810e6bfb2",
+      "params": {
+        "beta": 2.135965965965966
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000014|rain",
+      "source_sha256": "403dab203e01c891fcd11da2665362742787f21cbcd406f9c0d1c44d1217a327",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000014_rain.png",
+      "condition": "rain",
+      "severity": 0.7614114114114114,
+      "seed": 901067822,
+      "sha256": "72131340849fc9b85cccfcf937b420c0c5f6e8f38be26745a7072a281a563422",
+      "params": {
+        "streak_density": 342,
+        "contrast_alpha": 0.8477177177177178,
+        "brightness_beta": 7.614114114114114
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "LOWLIGHT_149_00000014|low_light",
+      "source_sha256": "403dab203e01c891fcd11da2665362742787f21cbcd406f9c0d1c44d1217a327",
+      "source_group": "LOWLIGHT_149",
+      "source_image": "data/processed/idd_aw/images/val/LOWLIGHT_149_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd_calibration/heldout/LOWLIGHT_149_00000014_low_light.png",
+      "condition": "low_light",
+      "severity": 0.44009009009009004,
+      "seed": 1414805180,
+      "sha256": "89a8b5df7303c4f133ee8b3157da1323dc9f4c0ef9b8a3c4c0192f9890b0f9c4",
+      "params": {
+        "gamma": 2.3801801801801803,
+        "noise_sigma": 3.5207207207207203
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    }
+  ]
+}

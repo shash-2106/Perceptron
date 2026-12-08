@@ -1,0 +1,12 @@
+{
+  "job_id": "IDD-R4",
+  "replay_ratio": 2.0,
+  "neg_fraction": 0.15,
+  "epochs": 10,
+  "batch": 8,
+  "lr0": 0.0005,
+  "freeze": 12,
+  "desc": "Conservative lr0=0.0005, freeze=12",
+  "n_cases": 24,
+  "device": "mps"
+}

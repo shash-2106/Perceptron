@@ -1,0 +1,3817 @@
+{
+  "manifest_version": "1.0",
+  "domain": "idd",
+  "run_id": "phase2-idd-v1",
+  "benchmark_id": "phase2-idd-v1",
+  "pool": "heldout",
+  "conditions": [
+    "fog",
+    "rain",
+    "low_light"
+  ],
+  "severity_band": [
+    0.35,
+    0.85
+  ],
+  "created_at": "2026-12-01T15:21:39+00:00",
+  "items": [
+    {
+      "item_id": "FOG_105_00000000|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000000.png",
+      "source_sha256": "5f8820ebff02c26369b8ddd8ea84385c9018f5bf163e3ff1965edd053ea2e26f",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000000.png",
+      "sha256": "5f8820ebff02c26369b8ddd8ea84385c9018f5bf163e3ff1965edd053ea2e26f"
+    },
+    {
+      "item_id": "FOG_105_00000000|fog",
+      "source_sha256": "5f8820ebff02c26369b8ddd8ea84385c9018f5bf163e3ff1965edd053ea2e26f",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000000_fog.png",
+      "condition": "fog",
+      "severity": 0.840990990990991,
+      "seed": 4242633981,
+      "sha256": "05ce4ca2795e0c752bca9e95bd965984ef2bac1165b52aba7342ea99a59dbd73",
+      "params": {
+        "beta": 2.6501801801801803
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.679378,
+            0.789097,
+            0.050385,
+            0.045154
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 0,
+          "bbox": [
+            0.641382,
+            0.787996,
+            0.056993,
+            0.051762
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 1,
+          "bbox": [
+            0.400193,
+            0.787445,
+            0.030562,
+            0.0837
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 3,
+          "bbox": [
+            0.360132,
+            0.780286,
+            0.02478,
+            0.102423
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.377478,
+            0.781388,
+            0.026432,
+            0.111233
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 9,
+          "class_id": 1,
+          "bbox": [
+            0.283728,
+            0.807269,
+            0.043778,
+            0.068282
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 12,
+          "class_id": 3,
+          "bbox": [
+            0.246971,
+            0.776982,
+            0.02478,
+            0.117841
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 13,
+          "class_id": 1,
+          "bbox": [
+            0.2288,
+            0.806718,
+            0.036344,
+            0.075991
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 18,
+          "class_id": 2,
+          "bbox": [
+            0.96228,
+            0.781938,
+            0.011564,
+            0.019824
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000000|rain",
+      "source_sha256": "5f8820ebff02c26369b8ddd8ea84385c9018f5bf163e3ff1965edd053ea2e26f",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000000_rain.png",
+      "condition": "rain",
+      "severity": 0.7343843843843844,
+      "seed": 1468476768,
+      "sha256": "4e9dfb4aedcb6db92a64653a3f94d070aac2299efc0eda49debd761e6fa8938a",
+      "params": {
+        "streak_density": 330,
+        "contrast_alpha": 0.8531231231231231,
+        "brightness_beta": 7.343843843843843
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000000|low_light",
+      "source_sha256": "5f8820ebff02c26369b8ddd8ea84385c9018f5bf163e3ff1965edd053ea2e26f",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000000_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5892392392392392,
+      "seed": 3364273478,
+      "sha256": "ebbc304d315cc446e6260a37747f04a23bf91a53b5cf62c296cca06ed177a8f3",
+      "params": {
+        "gamma": 2.6784784784784783,
+        "noise_sigma": 4.713913913913913
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000001|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000001.png",
+      "source_sha256": "a933bfc0ec2781dcafce51c7c641dc57aeb6bb26b20500cf758662e4842e8836",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000001.png",
+      "sha256": "a933bfc0ec2781dcafce51c7c641dc57aeb6bb26b20500cf758662e4842e8836"
+    },
+    {
+      "item_id": "FOG_105_00000001|fog",
+      "source_sha256": "a933bfc0ec2781dcafce51c7c641dc57aeb6bb26b20500cf758662e4842e8836",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000001_fog.png",
+      "condition": "fog",
+      "severity": 0.4511011011011011,
+      "seed": 3409506202,
+      "sha256": "dbdf205f96b2b3a5d1d4bd6a9edd462e5fe45910a2d35e4e9f3bf25ad3016559",
+      "params": {
+        "beta": 1.7924224224224226
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000001|rain",
+      "source_sha256": "a933bfc0ec2781dcafce51c7c641dc57aeb6bb26b20500cf758662e4842e8836",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000001_rain.png",
+      "condition": "rain",
+      "severity": 0.5757257257257257,
+      "seed": 3300888451,
+      "sha256": "dfce43c3edcf27e3b80da3b36c2f376b04b0fc985eba6af89179af19bf5df20f",
+      "params": {
+        "streak_density": 259,
+        "contrast_alpha": 0.8848548548548548,
+        "brightness_beta": 5.7572572572572565
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000001|low_light",
+      "source_sha256": "a933bfc0ec2781dcafce51c7c641dc57aeb6bb26b20500cf758662e4842e8836",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000001_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4951451451451451,
+      "seed": 3167966290,
+      "sha256": "218830dfb0a3e4766623503a37fb60ef12b6d1582788b3ee9a3a8d6928239b12",
+      "params": {
+        "gamma": 2.4902902902902904,
+        "noise_sigma": 3.961161161161161
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000002|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000002.png",
+      "source_sha256": "30657c22faebafd1ebd4d3b653ac9f2dd745a14c7120d2cab2c338ab217200b4",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000002.png",
+      "sha256": "30657c22faebafd1ebd4d3b653ac9f2dd745a14c7120d2cab2c338ab217200b4"
+    },
+    {
+      "item_id": "FOG_105_00000002|fog",
+      "source_sha256": "30657c22faebafd1ebd4d3b653ac9f2dd745a14c7120d2cab2c338ab217200b4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000002_fog.png",
+      "condition": "fog",
+      "severity": 0.43158158158158155,
+      "seed": 1371672163,
+      "sha256": "cf1c11db854bd581eedf7c0eac68a8e51221f256fd915b0077037c109f5c6b7a",
+      "params": {
+        "beta": 1.7494794794794797
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000002|rain",
+      "source_sha256": "30657c22faebafd1ebd4d3b653ac9f2dd745a14c7120d2cab2c338ab217200b4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000002_rain.png",
+      "condition": "rain",
+      "severity": 0.798948948948949,
+      "seed": 3956050897,
+      "sha256": "2db46ea898a21c5805597b90c22597b74f5a8592de867bd6bf11475c14139e91",
+      "params": {
+        "streak_density": 359,
+        "contrast_alpha": 0.8402102102102103,
+        "brightness_beta": 7.98948948948949
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000002|low_light",
+      "source_sha256": "30657c22faebafd1ebd4d3b653ac9f2dd745a14c7120d2cab2c338ab217200b4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000002_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6262762762762762,
+      "seed": 235483552,
+      "sha256": "0f1d200f90f3e3b7d057af43aa634141e140c3aa008659729615fcac7a7e7ccc",
+      "params": {
+        "gamma": 2.7525525525525527,
+        "noise_sigma": 5.01021021021021
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000003|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000003.png",
+      "source_sha256": "ef977b0c28144e08e3b8dabc377617bb017f029f232ba110af71bc3fb0092039",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000003.png",
+      "sha256": "ef977b0c28144e08e3b8dabc377617bb017f029f232ba110af71bc3fb0092039"
+    },
+    {
+      "item_id": "FOG_105_00000003|fog",
+      "source_sha256": "ef977b0c28144e08e3b8dabc377617bb017f029f232ba110af71bc3fb0092039",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000003_fog.png",
+      "condition": "fog",
+      "severity": 0.362012012012012,
+      "seed": 3214233024,
+      "sha256": "382495831ddc191b448d828fd019e1fb2bf89625b2b0cc83e38a31410e3319fc",
+      "params": {
+        "beta": 1.5964264264264265
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000003|rain",
+      "source_sha256": "ef977b0c28144e08e3b8dabc377617bb017f029f232ba110af71bc3fb0092039",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000003_rain.png",
+      "condition": "rain",
+      "severity": 0.6187687687687687,
+      "seed": 88255537,
+      "sha256": "368dfc8a66dec6251b51f0b928a2e79777a9c06286c886217068001fd3d1db98",
+      "params": {
+        "streak_density": 278,
+        "contrast_alpha": 0.8762462462462463,
+        "brightness_beta": 6.187687687687688
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000003|low_light",
+      "source_sha256": "ef977b0c28144e08e3b8dabc377617bb017f029f232ba110af71bc3fb0092039",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000003_low_light.png",
+      "condition": "low_light",
+      "severity": 0.8184684684684684,
+      "seed": 2520677936,
+      "sha256": "7aa99d6ec5e152fdbf4756a7cc1cf5ea4279b7a918a3de98106296075bc3d9de",
+      "params": {
+        "gamma": 3.136936936936937,
+        "noise_sigma": 6.5477477477477475
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.253606,
+            0.752137,
+            0.02484,
+            0.021368
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 5,
+          "bbox": [
+            0.284856,
+            0.75641,
+            0.040865,
+            0.029915
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000004|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000004.png",
+      "source_sha256": "78aa013990d924eeb746a4e05d977d5ad600530b25cd8d6434a7c0cfbeb8c558",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000004.png",
+      "sha256": "78aa013990d924eeb746a4e05d977d5ad600530b25cd8d6434a7c0cfbeb8c558"
+    },
+    {
+      "item_id": "FOG_105_00000004|fog",
+      "source_sha256": "78aa013990d924eeb746a4e05d977d5ad600530b25cd8d6434a7c0cfbeb8c558",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000004_fog.png",
+      "condition": "fog",
+      "severity": 0.7969469469469469,
+      "seed": 2200703893,
+      "sha256": "1728ca68e3c11c2b19dd1adf8fb7127562b01f0e0e042439b01906ddf2f674a8",
+      "params": {
+        "beta": 2.5532832832832835
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.217956,
+            0.714365,
+            0.028177,
+            0.047514
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.443785,
+            0.71989,
+            0.017403,
+            0.020994
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.449171,
+            0.716022,
+            0.009945,
+            0.026519
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.480663,
+            0.712155,
+            0.009945,
+            0.012155
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.488122,
+            0.719337,
+            0.00663,
+            0.026519
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 0,
+          "bbox": [
+            0.467403,
+            0.727072,
+            0.041436,
+            0.044199
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 0,
+          "bbox": [
+            0.522928,
+            0.728177,
+            0.043094,
+            0.057459
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000004|rain",
+      "source_sha256": "78aa013990d924eeb746a4e05d977d5ad600530b25cd8d6434a7c0cfbeb8c558",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000004_rain.png",
+      "condition": "rain",
+      "severity": 0.5426926926926927,
+      "seed": 2818376385,
+      "sha256": "4a9b4306a5c7f5fac8971b73f443992055ffa7aebab6d58c4d28a556c781af52",
+      "params": {
+        "streak_density": 244,
+        "contrast_alpha": 0.8914614614614614,
+        "brightness_beta": 5.426926926926927
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000004|low_light",
+      "source_sha256": "78aa013990d924eeb746a4e05d977d5ad600530b25cd8d6434a7c0cfbeb8c558",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000004_low_light.png",
+      "condition": "low_light",
+      "severity": 0.3525025025025025,
+      "seed": 2196733005,
+      "sha256": "1ca8e9ee38e2052588f6f563539f98a04cca2e797938864c730ef8f6e14089dc",
+      "params": {
+        "gamma": 2.205005005005005,
+        "noise_sigma": 2.82002002002002
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000005|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000005.png",
+      "source_sha256": "97e6dc2cb90a0e3446beaf00890c3bce7cb4b96b834dd26372ab94a6be1e2275",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000005.png",
+      "sha256": "97e6dc2cb90a0e3446beaf00890c3bce7cb4b96b834dd26372ab94a6be1e2275"
+    },
+    {
+      "item_id": "FOG_105_00000005|fog",
+      "source_sha256": "97e6dc2cb90a0e3446beaf00890c3bce7cb4b96b834dd26372ab94a6be1e2275",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000005_fog.png",
+      "condition": "fog",
+      "severity": 0.6508008008008008,
+      "seed": 3155085601,
+      "sha256": "7eb4a1dd00a90d38cf091b6219a3bac999f3c46588cc907586861b9cb8aeb3ab",
+      "params": {
+        "beta": 2.2317617617617618
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000005|rain",
+      "source_sha256": "97e6dc2cb90a0e3446beaf00890c3bce7cb4b96b834dd26372ab94a6be1e2275",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000005_rain.png",
+      "condition": "rain",
+      "severity": 0.8059559559559559,
+      "seed": 2454605911,
+      "sha256": "53072e5ec5d27a7ce5fab9428c363a651c9f7352220b9c56ebda5860534823a1",
+      "params": {
+        "streak_density": 362,
+        "contrast_alpha": 0.8388088088088088,
+        "brightness_beta": 8.05955955955956
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000005|low_light",
+      "source_sha256": "97e6dc2cb90a0e3446beaf00890c3bce7cb4b96b834dd26372ab94a6be1e2275",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000005_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5612112112112112,
+      "seed": 1752061422,
+      "sha256": "03abe1a5c4beb61d9254e65098fde37d5d306ce8838754bad2e00358ea7b0125",
+      "params": {
+        "gamma": 2.6224224224224226,
+        "noise_sigma": 4.48968968968969
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000006|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000006.png",
+      "source_sha256": "1d5c68490e03e6ebfb07c1bf44b94cbdc32b4007047d356ab46f979e3d232749",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000006.png",
+      "sha256": "1d5c68490e03e6ebfb07c1bf44b94cbdc32b4007047d356ab46f979e3d232749"
+    },
+    {
+      "item_id": "FOG_105_00000006|fog",
+      "source_sha256": "1d5c68490e03e6ebfb07c1bf44b94cbdc32b4007047d356ab46f979e3d232749",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000006_fog.png",
+      "condition": "fog",
+      "severity": 0.5557057057057057,
+      "seed": 1505603411,
+      "sha256": "dd4cd2d9f347a4aa4efa3272b3312ef65906edf704ab2dee5383900ad989304d",
+      "params": {
+        "beta": 2.0225525525525523
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000006|rain",
+      "source_sha256": "1d5c68490e03e6ebfb07c1bf44b94cbdc32b4007047d356ab46f979e3d232749",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000006_rain.png",
+      "condition": "rain",
+      "severity": 0.798948948948949,
+      "seed": 941776897,
+      "sha256": "5d2ac98e6ec7e50b727282f9b4426dd52b5500ea6bb918ed4a508b64717784d9",
+      "params": {
+        "streak_density": 359,
+        "contrast_alpha": 0.8402102102102103,
+        "brightness_beta": 7.98948948948949
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000006|low_light",
+      "source_sha256": "1d5c68490e03e6ebfb07c1bf44b94cbdc32b4007047d356ab46f979e3d232749",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000006_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4626126126126126,
+      "seed": 3730829225,
+      "sha256": "98c389e92971df266ab2d3ea1d373f52b5a5f0d65c11a8b0b55b8590ed4fd21a",
+      "params": {
+        "gamma": 2.4252252252252253,
+        "noise_sigma": 3.700900900900901
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000007|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000007.png",
+      "source_sha256": "a57b9bb6317ce5e9f0cda66c41a99e9e525030b9c7c85ab7c49c342388a1a945",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000007.png",
+      "sha256": "a57b9bb6317ce5e9f0cda66c41a99e9e525030b9c7c85ab7c49c342388a1a945"
+    },
+    {
+      "item_id": "FOG_105_00000007|fog",
+      "source_sha256": "a57b9bb6317ce5e9f0cda66c41a99e9e525030b9c7c85ab7c49c342388a1a945",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000007_fog.png",
+      "condition": "fog",
+      "severity": 0.7529029029029028,
+      "seed": 3698757805,
+      "sha256": "d38ed40e202c73b2e94c70e6732d25305ce2fa3a5259b314bb547a00475f9f32",
+      "params": {
+        "beta": 2.456386386386386
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 5,
+          "bbox": [
+            0.658253,
+            0.653846,
+            0.028045,
+            0.038462
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.721554,
+            0.6875,
+            0.016827,
+            0.048077
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.720353,
+            0.699252,
+            0.019231,
+            0.03953
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000007|rain",
+      "source_sha256": "a57b9bb6317ce5e9f0cda66c41a99e9e525030b9c7c85ab7c49c342388a1a945",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000007_rain.png",
+      "condition": "rain",
+      "severity": 0.8329829829829829,
+      "seed": 1817886965,
+      "sha256": "947b2c3b352141bad01d5424a11feea682e876819358f33ad4c12e3baa3fe425",
+      "params": {
+        "streak_density": 374,
+        "contrast_alpha": 0.8334034034034035,
+        "brightness_beta": 8.32982982982983
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000007|low_light",
+      "source_sha256": "a57b9bb6317ce5e9f0cda66c41a99e9e525030b9c7c85ab7c49c342388a1a945",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000007_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6568068068068068,
+      "seed": 657780613,
+      "sha256": "3eed8f47ed849ca6ebc1b7a0733cfc0e6f4e160b1afe8df9b7949c75e1ebdd3b",
+      "params": {
+        "gamma": 2.8136136136136134,
+        "noise_sigma": 5.2544544544544545
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000008|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000008.png",
+      "source_sha256": "c8642e3ee587452e3798fa03369677faefbaf298e34cfa471579f26cc6fb0583",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000008.png",
+      "sha256": "c8642e3ee587452e3798fa03369677faefbaf298e34cfa471579f26cc6fb0583"
+    },
+    {
+      "item_id": "FOG_105_00000008|fog",
+      "source_sha256": "c8642e3ee587452e3798fa03369677faefbaf298e34cfa471579f26cc6fb0583",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000008_fog.png",
+      "condition": "fog",
+      "severity": 0.4621121121121121,
+      "seed": 3538839224,
+      "sha256": "b38bced5b5fe67cf2c0c256c2862a207c93be6f94aae653e949ebd08f1576a82",
+      "params": {
+        "beta": 1.8166466466466469
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000008|rain",
+      "source_sha256": "c8642e3ee587452e3798fa03369677faefbaf298e34cfa471579f26cc6fb0583",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000008_rain.png",
+      "condition": "rain",
+      "severity": 0.4455955955955956,
+      "seed": 585377191,
+      "sha256": "21a272743d140675a2677cc445d9ab325c9edf64df809dc88d74c32bd60b3322",
+      "params": {
+        "streak_density": 200,
+        "contrast_alpha": 0.9108808808808808,
+        "brightness_beta": 4.455955955955956
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000008|low_light",
+      "source_sha256": "c8642e3ee587452e3798fa03369677faefbaf298e34cfa471579f26cc6fb0583",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000008_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6017517517517517,
+      "seed": 4281075503,
+      "sha256": "ced18f6e4e1a8d9a600fff134c8681175a95d8af5d2be593a303cb723c38502c",
+      "params": {
+        "gamma": 2.7035035035035033,
+        "noise_sigma": 4.814014014014013
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000009|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000009.png",
+      "source_sha256": "979c3a852e3c508db6e642f6d599b612abd875ded2bbfd4f7b672a8843a87dc9",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000009.png",
+      "sha256": "979c3a852e3c508db6e642f6d599b612abd875ded2bbfd4f7b672a8843a87dc9"
+    },
+    {
+      "item_id": "FOG_105_00000009|fog",
+      "source_sha256": "979c3a852e3c508db6e642f6d599b612abd875ded2bbfd4f7b672a8843a87dc9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000009_fog.png",
+      "condition": "fog",
+      "severity": 0.7178678678678678,
+      "seed": 4216596735,
+      "sha256": "ddce0df1fc84e77fd6a4b2fc5419ae1e95ac0513dddfcde374def8de69df3c84",
+      "params": {
+        "beta": 2.3793093093093094
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 3,
+          "class_id": 0,
+          "bbox": [
+            0.496421,
+            0.764868,
+            0.029736,
+            0.029736
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.534416,
+            0.760463,
+            0.006608,
+            0.01652
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 1,
+          "bbox": [
+            0.532764,
+            0.773128,
+            0.00826,
+            0.019824
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000009|rain",
+      "source_sha256": "979c3a852e3c508db6e642f6d599b612abd875ded2bbfd4f7b672a8843a87dc9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000009_rain.png",
+      "condition": "rain",
+      "severity": 0.4455955955955956,
+      "seed": 2217265191,
+      "sha256": "e505b9cd8d78505c2b1f0661cdd005bdf8a313ae4306a0cd300c6674c646ed6f",
+      "params": {
+        "streak_density": 200,
+        "contrast_alpha": 0.9108808808808808,
+        "brightness_beta": 4.455955955955956
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000009|low_light",
+      "source_sha256": "979c3a852e3c508db6e642f6d599b612abd875ded2bbfd4f7b672a8843a87dc9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000009_low_light.png",
+      "condition": "low_light",
+      "severity": 0.838988988988989,
+      "seed": 3438382977,
+      "sha256": "176271fac12cc77d427cfe6be1e6b46125e450b48e22a4bd29584542bb0ca6be",
+      "params": {
+        "gamma": 3.177977977977978,
+        "noise_sigma": 6.711911911911912
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 3,
+          "class_id": 0,
+          "bbox": [
+            0.496421,
+            0.764868,
+            0.029736,
+            0.029736
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.534416,
+            0.760463,
+            0.006608,
+            0.01652
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 1,
+          "bbox": [
+            0.532764,
+            0.773128,
+            0.00826,
+            0.019824
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000010|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000010.png",
+      "source_sha256": "a339218e631dd5cea51df89de68229a606f93f6807602794aa286ef3bed94c99",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000010.png",
+      "sha256": "a339218e631dd5cea51df89de68229a606f93f6807602794aa286ef3bed94c99"
+    },
+    {
+      "item_id": "FOG_105_00000010|fog",
+      "source_sha256": "a339218e631dd5cea51df89de68229a606f93f6807602794aa286ef3bed94c99",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000010_fog.png",
+      "condition": "fog",
+      "severity": 0.7398898898898898,
+      "seed": 532941779,
+      "sha256": "59ec4f139f42e8893f1921201f9af14f373072963af418aa12147e79f727e0cb",
+      "params": {
+        "beta": 2.4277577577577576
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.524917,
+            0.849119,
+            0.017346,
+            0.04185
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.522439,
+            0.861784,
+            0.017346,
+            0.036344
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000010|rain",
+      "source_sha256": "a339218e631dd5cea51df89de68229a606f93f6807602794aa286ef3bed94c99",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000010_rain.png",
+      "condition": "rain",
+      "severity": 0.7754254254254254,
+      "seed": 2911304850,
+      "sha256": "2422ca5e19a73e923d5d26d24ad7f182078bfb9e94adff2d99da0cbb3f138c34",
+      "params": {
+        "streak_density": 348,
+        "contrast_alpha": 0.8449149149149149,
+        "brightness_beta": 7.754254254254254
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000010|low_light",
+      "source_sha256": "a339218e631dd5cea51df89de68229a606f93f6807602794aa286ef3bed94c99",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000010_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7709209209209209,
+      "seed": 282280841,
+      "sha256": "32343baa3e81bd26a150527c54614b5c88688bba3f3fbbc8f3fdc39adec2b2f1",
+      "params": {
+        "gamma": 3.041841841841842,
+        "noise_sigma": 6.167367367367367
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 1,
+          "class_id": 2,
+          "bbox": [
+            0.524917,
+            0.849119,
+            0.017346,
+            0.04185
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 1,
+          "bbox": [
+            0.522439,
+            0.861784,
+            0.017346,
+            0.036344
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000011|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000011.png",
+      "source_sha256": "d400b4f0d357ddf5ea9c1d25054893e6d9f8a06a8be431654f04b3c27ecbfb32",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000011.png",
+      "sha256": "d400b4f0d357ddf5ea9c1d25054893e6d9f8a06a8be431654f04b3c27ecbfb32"
+    },
+    {
+      "item_id": "FOG_105_00000011|fog",
+      "source_sha256": "d400b4f0d357ddf5ea9c1d25054893e6d9f8a06a8be431654f04b3c27ecbfb32",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000011_fog.png",
+      "condition": "fog",
+      "severity": 0.8494994994994995,
+      "seed": 3616871998,
+      "sha256": "897fa89fa8c84388eb762f79f66e7bf06e56dd570b10cd7ebfce245f8fe8f2ea",
+      "params": {
+        "beta": 2.668898898898899
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.43674,
+            0.669061,
+            0.028177,
+            0.020994
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.065055,
+            0.626519,
+            0.012431,
+            0.030939
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.084945,
+            0.638674,
+            0.015746,
+            0.035359
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 6,
+          "bbox": [
+            0.51174,
+            0.775138,
+            0.024033,
+            0.036464
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 1,
+          "bbox": [
+            0.085359,
+            0.70663,
+            0.01989,
+            0.051934
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000011|rain",
+      "source_sha256": "d400b4f0d357ddf5ea9c1d25054893e6d9f8a06a8be431654f04b3c27ecbfb32",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000011_rain.png",
+      "condition": "rain",
+      "severity": 0.7288788788788789,
+      "seed": 1573316757,
+      "sha256": "b8eaa229626fdace218d23d4272b105149fb08bdc271104b3c2f7637168f3bd4",
+      "params": {
+        "streak_density": 327,
+        "contrast_alpha": 0.8542242242242242,
+        "brightness_beta": 7.288788788788789
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000011|low_light",
+      "source_sha256": "d400b4f0d357ddf5ea9c1d25054893e6d9f8a06a8be431654f04b3c27ecbfb32",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000011_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7909409409409409,
+      "seed": 1557316881,
+      "sha256": "55cb3c337f14bca69bf86eb001c1fe0b3c9b9eaa775068bf55cb2f7ad3bbd88c",
+      "params": {
+        "gamma": 3.081881881881882,
+        "noise_sigma": 6.327527527527527
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.43674,
+            0.669061,
+            0.028177,
+            0.020994
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 3,
+          "bbox": [
+            0.065055,
+            0.626519,
+            0.012431,
+            0.030939
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.084945,
+            0.638674,
+            0.015746,
+            0.035359
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 6,
+          "bbox": [
+            0.51174,
+            0.775138,
+            0.024033,
+            0.036464
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 1,
+          "bbox": [
+            0.085359,
+            0.70663,
+            0.01989,
+            0.051934
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000012|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000012.png",
+      "source_sha256": "97606f46009254ab0536a91abe41ab6b9ea5061530bc9cc06c0501706f7eec5e",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000012.png",
+      "sha256": "97606f46009254ab0536a91abe41ab6b9ea5061530bc9cc06c0501706f7eec5e"
+    },
+    {
+      "item_id": "FOG_105_00000012|fog",
+      "source_sha256": "97606f46009254ab0536a91abe41ab6b9ea5061530bc9cc06c0501706f7eec5e",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000012_fog.png",
+      "condition": "fog",
+      "severity": 0.4546046046046046,
+      "seed": 2866793209,
+      "sha256": "ec37be10cf3a2e60e70ad0d6ca866be4f6c0907ec745f4dabb0cee968f703e06",
+      "params": {
+        "beta": 1.8001301301301302
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000012|rain",
+      "source_sha256": "97606f46009254ab0536a91abe41ab6b9ea5061530bc9cc06c0501706f7eec5e",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000012_rain.png",
+      "condition": "rain",
+      "severity": 0.8214714714714715,
+      "seed": 2250301942,
+      "sha256": "32f1af45292cd75926b269537d40f2364b61a3082ed62869c9390c85924e37ca",
+      "params": {
+        "streak_density": 369,
+        "contrast_alpha": 0.8357057057057057,
+        "brightness_beta": 8.214714714714715
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000012|low_light",
+      "source_sha256": "97606f46009254ab0536a91abe41ab6b9ea5061530bc9cc06c0501706f7eec5e",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000012_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7994494494494494,
+      "seed": 3657589898,
+      "sha256": "328f4aa358481bc65fd5b347bb7baebf34228a058e5fab3d71f71001577d2e07",
+      "params": {
+        "gamma": 3.0988988988988986,
+        "noise_sigma": 6.395595595595595
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.02279,
+            0.729834,
+            0.030663,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.077072,
+            0.737017,
+            0.024862,
+            0.030939
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000013|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000013.png",
+      "source_sha256": "fa9a6dcf5a1827391c97b90f899a2013157a2bdbd4acc45dbd0a04ca95e3e772",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000013.png",
+      "sha256": "fa9a6dcf5a1827391c97b90f899a2013157a2bdbd4acc45dbd0a04ca95e3e772"
+    },
+    {
+      "item_id": "FOG_105_00000013|fog",
+      "source_sha256": "fa9a6dcf5a1827391c97b90f899a2013157a2bdbd4acc45dbd0a04ca95e3e772",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000013_fog.png",
+      "condition": "fog",
+      "severity": 0.6868368368368368,
+      "seed": 3993890673,
+      "sha256": "f649b067399c5b3a12713e72d2272954318a6badadb3df9195e1d41791898f23",
+      "params": {
+        "beta": 2.311041041041041
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000013|rain",
+      "source_sha256": "fa9a6dcf5a1827391c97b90f899a2013157a2bdbd4acc45dbd0a04ca95e3e772",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000013_rain.png",
+      "condition": "rain",
+      "severity": 0.8254754754754754,
+      "seed": 846010950,
+      "sha256": "5fa985dd9d2f32707fecf7d11786609f2ef0c51cdaa8713d3610a32244f1c80f",
+      "params": {
+        "streak_density": 371,
+        "contrast_alpha": 0.8349049049049049,
+        "brightness_beta": 8.254754754754753
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000013|low_light",
+      "source_sha256": "fa9a6dcf5a1827391c97b90f899a2013157a2bdbd4acc45dbd0a04ca95e3e772",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000013_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7794294294294294,
+      "seed": 926268858,
+      "sha256": "ff4bbf4b628cd8801edf064bb91b462f39bd93697d1418c4e4c018fa1c66a5fa",
+      "params": {
+        "gamma": 3.0588588588588586,
+        "noise_sigma": 6.235435435435435
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 1,
+          "bbox": [
+            0.621547,
+            0.88453,
+            0.021547,
+            0.027624
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.503039,
+            0.850829,
+            0.01326,
+            0.01768
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 3,
+          "bbox": [
+            0.515884,
+            0.841436,
+            0.024033,
+            0.047514
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 3,
+          "bbox": [
+            0.621133,
+            0.868508,
+            0.014088,
+            0.061878
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 1,
+          "bbox": [
+            0.989949,
+            0.89337,
+            0.019125,
+            0.080663
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 3,
+          "bbox": [
+            0.540746,
+            0.824309,
+            0.030663,
+            0.095028
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000014|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000014.png",
+      "source_sha256": "a9b0830da0875bba9c9190a03935c8a9fc77b14024ea569249d8984237f5df4c",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000014.png",
+      "sha256": "a9b0830da0875bba9c9190a03935c8a9fc77b14024ea569249d8984237f5df4c"
+    },
+    {
+      "item_id": "FOG_105_00000014|fog",
+      "source_sha256": "a9b0830da0875bba9c9190a03935c8a9fc77b14024ea569249d8984237f5df4c",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000014_fog.png",
+      "condition": "fog",
+      "severity": 0.4470970970970971,
+      "seed": 1863199194,
+      "sha256": "6bfbddc941456c9445fb2440984e46d12d95582f9ea88d1d54fe47a4cb352fc6",
+      "params": {
+        "beta": 1.7836136136136138
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000014|rain",
+      "source_sha256": "a9b0830da0875bba9c9190a03935c8a9fc77b14024ea569249d8984237f5df4c",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000014_rain.png",
+      "condition": "rain",
+      "severity": 0.7749249249249249,
+      "seed": 1138435849,
+      "sha256": "11dc31b3ed0039aa7df8863e02256f10b125cad50e30e247dd88c9c1475ff999",
+      "params": {
+        "streak_density": 348,
+        "contrast_alpha": 0.845015015015015,
+        "brightness_beta": 7.7492492492492495
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000014|low_light",
+      "source_sha256": "a9b0830da0875bba9c9190a03935c8a9fc77b14024ea569249d8984237f5df4c",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000014_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6673173173173172,
+      "seed": 3452035634,
+      "sha256": "24482dc2580f00a631889805515aeca408d7c9faaab3b0e22fac02f183521181",
+      "params": {
+        "gamma": 2.8346346346346345,
+        "noise_sigma": 5.338538538538538
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000015|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000015.png",
+      "source_sha256": "c2728a19de2454e49d59edef3c31413c4483df7e2ac6dd81f1e7e5b1523bfbe6",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000015.png",
+      "sha256": "c2728a19de2454e49d59edef3c31413c4483df7e2ac6dd81f1e7e5b1523bfbe6"
+    },
+    {
+      "item_id": "FOG_105_00000015|fog",
+      "source_sha256": "c2728a19de2454e49d59edef3c31413c4483df7e2ac6dd81f1e7e5b1523bfbe6",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000015_fog.png",
+      "condition": "fog",
+      "severity": 0.6688188188188188,
+      "seed": 894639637,
+      "sha256": "7466b67f59f5c218a1ccaedde6db306212ff09f99aa83d313b9888175b69d6c8",
+      "params": {
+        "beta": 2.2714014014014015
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000015|rain",
+      "source_sha256": "c2728a19de2454e49d59edef3c31413c4483df7e2ac6dd81f1e7e5b1523bfbe6",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000015_rain.png",
+      "condition": "rain",
+      "severity": 0.4876376376376376,
+      "seed": 2116321275,
+      "sha256": "3a6a5acfca8acca23a856fcb6ff3f35cab6a0bd1ffa25c70521013b274f6462a",
+      "params": {
+        "streak_density": 219,
+        "contrast_alpha": 0.9024724724724724,
+        "brightness_beta": 4.876376376376376
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000015|low_light",
+      "source_sha256": "c2728a19de2454e49d59edef3c31413c4483df7e2ac6dd81f1e7e5b1523bfbe6",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000015_low_light.png",
+      "condition": "low_light",
+      "severity": 0.45160160160160157,
+      "seed": 3183566203,
+      "sha256": "9fcaa0020dc48040b3c54864de2633173b2b1a8a71bae8cb4782259c870f2cad",
+      "params": {
+        "gamma": 2.403203203203203,
+        "noise_sigma": 3.6128128128128125
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000016|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000016.png",
+      "source_sha256": "339f8d474ca85d28c7932a4769e941988ed0cae6d476561a3677da9bf9533ad2",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000016.png",
+      "sha256": "339f8d474ca85d28c7932a4769e941988ed0cae6d476561a3677da9bf9533ad2"
+    },
+    {
+      "item_id": "FOG_105_00000016|fog",
+      "source_sha256": "339f8d474ca85d28c7932a4769e941988ed0cae6d476561a3677da9bf9533ad2",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000016_fog.png",
+      "condition": "fog",
+      "severity": 0.7408908908908909,
+      "seed": 1316202781,
+      "sha256": "2ef469c99d199c0383b29ca032b7509f9d8ea60594fa826485849134c748d508",
+      "params": {
+        "beta": 2.42995995995996
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 2,
+          "bbox": [
+            0.393646,
+            0.772376,
+            0.029834,
+            0.068508
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 1,
+          "bbox": [
+            0.391989,
+            0.789503,
+            0.029834,
+            0.060773
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000016|rain",
+      "source_sha256": "339f8d474ca85d28c7932a4769e941988ed0cae6d476561a3677da9bf9533ad2",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000016_rain.png",
+      "condition": "rain",
+      "severity": 0.7819319319319319,
+      "seed": 1162784863,
+      "sha256": "4c41d522348f3298b66c5879531505b8c5bb32a5bc435971e81d2eaa5905ea89",
+      "params": {
+        "streak_density": 351,
+        "contrast_alpha": 0.8436136136136136,
+        "brightness_beta": 7.819319319319319
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000016|low_light",
+      "source_sha256": "339f8d474ca85d28c7932a4769e941988ed0cae6d476561a3677da9bf9533ad2",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000016_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5502002002002002,
+      "seed": 4193196400,
+      "sha256": "f12805401f3e1c45040b5c21b2f6b277c3ccf5b669d1cfbed5b4fa1c18ff47cc",
+      "params": {
+        "gamma": 2.6004004004004004,
+        "noise_sigma": 4.401601601601602
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000017|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000017.png",
+      "source_sha256": "257d75721d179558b1eacd21e54de3745386b0bdb73efa7b8b62af6f0c686f32",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000017.png",
+      "sha256": "257d75721d179558b1eacd21e54de3745386b0bdb73efa7b8b62af6f0c686f32"
+    },
+    {
+      "item_id": "FOG_105_00000017|fog",
+      "source_sha256": "257d75721d179558b1eacd21e54de3745386b0bdb73efa7b8b62af6f0c686f32",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000017.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000017_fog.png",
+      "condition": "fog",
+      "severity": 0.7428928928928928,
+      "seed": 1246840785,
+      "sha256": "97fca261b5f5f72c7637fc3fe62b11cc4040caa9fe7e8b4bc8704cd43b3f47b3",
+      "params": {
+        "beta": 2.4343643643643644
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000017|rain",
+      "source_sha256": "257d75721d179558b1eacd21e54de3745386b0bdb73efa7b8b62af6f0c686f32",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000017.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000017_rain.png",
+      "condition": "rain",
+      "severity": 0.5326826826826827,
+      "seed": 2505306365,
+      "sha256": "9275cdffdccf9dd1a813df612f6eebd5a56337600a572d5824affeecb4dd0065",
+      "params": {
+        "streak_density": 239,
+        "contrast_alpha": 0.8934634634634635,
+        "brightness_beta": 5.326826826826827
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000017|low_light",
+      "source_sha256": "257d75721d179558b1eacd21e54de3745386b0bdb73efa7b8b62af6f0c686f32",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000017.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000017_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4586086086086086,
+      "seed": 2028725217,
+      "sha256": "7074ea83c59a791f2e8c608642a6dcc334c6271b373246464d72ff7797f3cf65",
+      "params": {
+        "gamma": 2.417217217217217,
+        "noise_sigma": 3.6688688688688686
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000018|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000018.png",
+      "source_sha256": "8b8723cef5841858c22201f59006a69fe01741f06be5435f496b8a98b5dd16b9",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000018.png",
+      "sha256": "8b8723cef5841858c22201f59006a69fe01741f06be5435f496b8a98b5dd16b9"
+    },
+    {
+      "item_id": "FOG_105_00000018|fog",
+      "source_sha256": "8b8723cef5841858c22201f59006a69fe01741f06be5435f496b8a98b5dd16b9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000018.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000018_fog.png",
+      "condition": "fog",
+      "severity": 0.6998498498498498,
+      "seed": 2261215699,
+      "sha256": "a0c99d0a57d9f5cb2b7fa1b709409ccba1b96b53a6a73a1d2d6ec7cc9cae63fa",
+      "params": {
+        "beta": 2.3396696696696697
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000018|rain",
+      "source_sha256": "8b8723cef5841858c22201f59006a69fe01741f06be5435f496b8a98b5dd16b9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000018.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000018_rain.png",
+      "condition": "rain",
+      "severity": 0.392042042042042,
+      "seed": 585489084,
+      "sha256": "630053828d149908f2325c75d8960f8d312a5080744988c42f3d92a029701064",
+      "params": {
+        "streak_density": 176,
+        "contrast_alpha": 0.9215915915915915,
+        "brightness_beta": 3.9204204204204203
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000018|low_light",
+      "source_sha256": "8b8723cef5841858c22201f59006a69fe01741f06be5435f496b8a98b5dd16b9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000018.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000018_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5997497497497497,
+      "seed": 590089499,
+      "sha256": "c3a3a62163f53bfba08c6032594f3100c7bbf74ff1f72f17eb56617b486a873e",
+      "params": {
+        "gamma": 2.6994994994994994,
+        "noise_sigma": 4.797997997997998
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000019|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000019.png",
+      "source_sha256": "67c53db066bc04d8b6f3aec61a295bc0d8c5079b6362540f2ffd96ae5a51c8b7",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000019.png",
+      "sha256": "67c53db066bc04d8b6f3aec61a295bc0d8c5079b6362540f2ffd96ae5a51c8b7"
+    },
+    {
+      "item_id": "FOG_105_00000019|fog",
+      "source_sha256": "67c53db066bc04d8b6f3aec61a295bc0d8c5079b6362540f2ffd96ae5a51c8b7",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000019.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000019_fog.png",
+      "condition": "fog",
+      "severity": 0.6432932932932933,
+      "seed": 1435056586,
+      "sha256": "0900591ed195f5f6237256b0fbe6cf2f14e026ef6b5a051138b28baf70ad6f32",
+      "params": {
+        "beta": 2.215245245245246
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000019|rain",
+      "source_sha256": "67c53db066bc04d8b6f3aec61a295bc0d8c5079b6362540f2ffd96ae5a51c8b7",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000019.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000019_rain.png",
+      "condition": "rain",
+      "severity": 0.6958458458458459,
+      "seed": 4143937691,
+      "sha256": "70623dff47ceb11adf6d908b542416f35cf12297d0c3aca1a35f592656ccb50a",
+      "params": {
+        "streak_density": 313,
+        "contrast_alpha": 0.8608308308308308,
+        "brightness_beta": 6.958458458458459
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000019|low_light",
+      "source_sha256": "67c53db066bc04d8b6f3aec61a295bc0d8c5079b6362540f2ffd96ae5a51c8b7",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000019.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000019_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6287787787787787,
+      "seed": 2023207557,
+      "sha256": "2a99ee36e7e7d1bac0114d6950d283cf05b1da5dc8561f325db4c6a57152a726",
+      "params": {
+        "gamma": 2.7575575575575577,
+        "noise_sigma": 5.03023023023023
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000020|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000020.png",
+      "source_sha256": "f803af03004168430cc69d557bb0f347b352a1a51a20d51b582248da2e9d093b",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000020.png",
+      "sha256": "f803af03004168430cc69d557bb0f347b352a1a51a20d51b582248da2e9d093b"
+    },
+    {
+      "item_id": "FOG_105_00000020|fog",
+      "source_sha256": "f803af03004168430cc69d557bb0f347b352a1a51a20d51b582248da2e9d093b",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000020.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000020_fog.png",
+      "condition": "fog",
+      "severity": 0.8204704704704704,
+      "seed": 2794679940,
+      "sha256": "37da2902fd3a22ae0341b8659299b84075f10aaac96c5cdec650b45441045dd1",
+      "params": {
+        "beta": 2.6050350350350353
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000020|rain",
+      "source_sha256": "f803af03004168430cc69d557bb0f347b352a1a51a20d51b582248da2e9d093b",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000020.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000020_rain.png",
+      "condition": "rain",
+      "severity": 0.5567067067067066,
+      "seed": 930066413,
+      "sha256": "5b14987cf55cf2775aee8a8901680317e797f9719793a531a8e6b1c2e6ef69e6",
+      "params": {
+        "streak_density": 250,
+        "contrast_alpha": 0.8886586586586587,
+        "brightness_beta": 5.567067067067066
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000020|low_light",
+      "source_sha256": "f803af03004168430cc69d557bb0f347b352a1a51a20d51b582248da2e9d093b",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000020.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000020_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7128628628628628,
+      "seed": 1389879725,
+      "sha256": "0296ecce0f6ff4b3305b5d3318fc50ed4e4cdb68e446b5e0be36bad623fe4c9f",
+      "params": {
+        "gamma": 2.9257257257257256,
+        "noise_sigma": 5.702902902902903
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000021|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000021.png",
+      "source_sha256": "7188d73f2b944059005bc8a852c1ddfc8109192821d2ff96c334486f86748ec4",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000021.png",
+      "sha256": "7188d73f2b944059005bc8a852c1ddfc8109192821d2ff96c334486f86748ec4"
+    },
+    {
+      "item_id": "FOG_105_00000021|fog",
+      "source_sha256": "7188d73f2b944059005bc8a852c1ddfc8109192821d2ff96c334486f86748ec4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000021.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000021_fog.png",
+      "condition": "fog",
+      "severity": 0.4711211211211211,
+      "seed": 3307825242,
+      "sha256": "6b8914139fcfee961a567ca34db4a50721a49c3413be79f9f01fee9b3de4a18e",
+      "params": {
+        "beta": 1.8364664664664665
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000021|rain",
+      "source_sha256": "7188d73f2b944059005bc8a852c1ddfc8109192821d2ff96c334486f86748ec4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000021.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000021_rain.png",
+      "condition": "rain",
+      "severity": 0.8334834834834834,
+      "seed": 3156697966,
+      "sha256": "c498c1bda2369fc9ca82177801202788f48ec9b7b5b1994342acdec8fc4e0f52",
+      "params": {
+        "streak_density": 375,
+        "contrast_alpha": 0.8333033033033033,
+        "brightness_beta": 8.334834834834835
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000021|low_light",
+      "source_sha256": "7188d73f2b944059005bc8a852c1ddfc8109192821d2ff96c334486f86748ec4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000021.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000021_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4666166166166166,
+      "seed": 1038384233,
+      "sha256": "c0936c741db132cd827719d5e84cd842b4584a91c69999385d054d77686852be",
+      "params": {
+        "gamma": 2.433233233233233,
+        "noise_sigma": 3.7329329329329326
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000022|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000022.png",
+      "source_sha256": "0334b4bbcebfbad52ac9d11e92fac452bc08c6af566fdb1ecc5d24960ed14c37",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000022.png",
+      "sha256": "0334b4bbcebfbad52ac9d11e92fac452bc08c6af566fdb1ecc5d24960ed14c37"
+    },
+    {
+      "item_id": "FOG_105_00000022|fog",
+      "source_sha256": "0334b4bbcebfbad52ac9d11e92fac452bc08c6af566fdb1ecc5d24960ed14c37",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000022.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000022_fog.png",
+      "condition": "fog",
+      "severity": 0.5892392392392392,
+      "seed": 1731483478,
+      "sha256": "f555a2a687a4df12652dd43adc24d4f9a49013a1f1ac71682bfa5cc01b91726e",
+      "params": {
+        "beta": 2.0963263263263263
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000022|rain",
+      "source_sha256": "0334b4bbcebfbad52ac9d11e92fac452bc08c6af566fdb1ecc5d24960ed14c37",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000022.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000022_rain.png",
+      "condition": "rain",
+      "severity": 0.7574074074074073,
+      "seed": 2636727814,
+      "sha256": "4ff91528052957cbfa011261c84488b78533479e7fa34b837ad0c7451a235450",
+      "params": {
+        "streak_density": 340,
+        "contrast_alpha": 0.8485185185185186,
+        "brightness_beta": 7.574074074074073
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000022|low_light",
+      "source_sha256": "0334b4bbcebfbad52ac9d11e92fac452bc08c6af566fdb1ecc5d24960ed14c37",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000022.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000022_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7448948948948948,
+      "seed": 1778282789,
+      "sha256": "f41b2b5df4febc307963498299869e40000367098a786020d55c975021bb9dee",
+      "params": {
+        "gamma": 2.9897897897897896,
+        "noise_sigma": 5.959159159159158
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.181077,
+            0.735359,
+            0.055525,
+            0.045304
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 1,
+          "class_id": 0,
+          "bbox": [
+            0.026934,
+            0.703867,
+            0.03232,
+            0.030939
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 2,
+          "class_id": 0,
+          "bbox": [
+            0.070028,
+            0.70884,
+            0.033978,
+            0.040884
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 0,
+          "bbox": [
+            0.094061,
+            0.71768,
+            0.035635,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000023|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000023.png",
+      "source_sha256": "72b6507c284f777755fa7ecfdb01d9815132002e5ab4943cccf3d14832005c70",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000023.png",
+      "sha256": "72b6507c284f777755fa7ecfdb01d9815132002e5ab4943cccf3d14832005c70"
+    },
+    {
+      "item_id": "FOG_105_00000023|fog",
+      "source_sha256": "72b6507c284f777755fa7ecfdb01d9815132002e5ab4943cccf3d14832005c70",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000023.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000023_fog.png",
+      "condition": "fog",
+      "severity": 0.8109609609609609,
+      "seed": 3347030921,
+      "sha256": "7f67a4aaa3f56696f5f87437a840589162d613a5d5b51095f9a4a4ce70a8c2ef",
+      "params": {
+        "beta": 2.584114114114114
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.365884,
+            0.775138,
+            0.007459,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.370028,
+            0.775691,
+            0.010773,
+            0.033149
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 1,
+          "bbox": [
+            0.369199,
+            0.786188,
+            0.014088,
+            0.027624
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.257735,
+            0.769061,
+            0.00663,
+            0.024309
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 3,
+          "bbox": [
+            0.263122,
+            0.769613,
+            0.007459,
+            0.025414
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000023|rain",
+      "source_sha256": "72b6507c284f777755fa7ecfdb01d9815132002e5ab4943cccf3d14832005c70",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000023.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000023_rain.png",
+      "condition": "rain",
+      "severity": 0.6518018018018018,
+      "seed": 3829567603,
+      "sha256": "ee14afba106832d5fbc5124dcc0f2534b0e4a428763a576bcddf6375fdbb5b47",
+      "params": {
+        "streak_density": 293,
+        "contrast_alpha": 0.8696396396396396,
+        "brightness_beta": 6.518018018018018
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000023|low_light",
+      "source_sha256": "72b6507c284f777755fa7ecfdb01d9815132002e5ab4943cccf3d14832005c70",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000023.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000023_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7123623623623623,
+      "seed": 1790429724,
+      "sha256": "df14a057313d06fd4bb7dfcf3ff73da9692254c90af451a163318c7c770c49ab",
+      "params": {
+        "gamma": 2.9247247247247246,
+        "noise_sigma": 5.698898898898898
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 2,
+          "bbox": [
+            0.365884,
+            0.775138,
+            0.007459,
+            0.032044
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 2,
+          "bbox": [
+            0.370028,
+            0.775691,
+            0.010773,
+            0.033149
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 1,
+          "bbox": [
+            0.369199,
+            0.786188,
+            0.014088,
+            0.027624
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 5,
+          "class_id": 3,
+          "bbox": [
+            0.257735,
+            0.769061,
+            0.00663,
+            0.024309
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 3,
+          "bbox": [
+            0.263122,
+            0.769613,
+            0.007459,
+            0.025414
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000024|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000024.png",
+      "source_sha256": "1c8fa312a908ce4b213c3642d25eff2c9ec952fa2e0bdbf3556d55626b1ad8fb",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000024.png",
+      "sha256": "1c8fa312a908ce4b213c3642d25eff2c9ec952fa2e0bdbf3556d55626b1ad8fb"
+    },
+    {
+      "item_id": "FOG_105_00000024|fog",
+      "source_sha256": "1c8fa312a908ce4b213c3642d25eff2c9ec952fa2e0bdbf3556d55626b1ad8fb",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000024.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000024_fog.png",
+      "condition": "fog",
+      "severity": 0.7078578578578578,
+      "seed": 2329276715,
+      "sha256": "03a77b53009dc6a45c31dda4306e96cffa32eae9a03bd96c4917035d14e82ebc",
+      "params": {
+        "beta": 2.3572872872872876
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000024|rain",
+      "source_sha256": "1c8fa312a908ce4b213c3642d25eff2c9ec952fa2e0bdbf3556d55626b1ad8fb",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000024.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000024_rain.png",
+      "condition": "rain",
+      "severity": 0.7759259259259259,
+      "seed": 710792851,
+      "sha256": "412c692bc3c9fbd331608f5fbef4942f28d9e2ce47555b91c66f726514f601d6",
+      "params": {
+        "streak_density": 349,
+        "contrast_alpha": 0.8448148148148148,
+        "brightness_beta": 7.7592592592592595
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000024|low_light",
+      "source_sha256": "1c8fa312a908ce4b213c3642d25eff2c9ec952fa2e0bdbf3556d55626b1ad8fb",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000024.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000024_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5336836836836837,
+      "seed": 3815161367,
+      "sha256": "1b028f9c5d0a66d889b6cc5d858b8fcc2957aa660e0cb4c5bf02bf681d6b980a",
+      "params": {
+        "gamma": 2.5673673673673676,
+        "noise_sigma": 4.2694694694694695
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000025|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000025.png",
+      "source_sha256": "b65e1f576361fb9386f0861580bfc2e62c316f8d1c43b7386afecc1f9432eff8",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000025.png",
+      "sha256": "b65e1f576361fb9386f0861580bfc2e62c316f8d1c43b7386afecc1f9432eff8"
+    },
+    {
+      "item_id": "FOG_105_00000025|fog",
+      "source_sha256": "b65e1f576361fb9386f0861580bfc2e62c316f8d1c43b7386afecc1f9432eff8",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000025.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000025_fog.png",
+      "condition": "fog",
+      "severity": 0.41006006006006,
+      "seed": 4210743120,
+      "sha256": "6ab88b10b40d522dce83c121bdf0ca8e2d7c1b7bbafde908d74c279470d3389e",
+      "params": {
+        "beta": 1.702132132132132
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000025|rain",
+      "source_sha256": "b65e1f576361fb9386f0861580bfc2e62c316f8d1c43b7386afecc1f9432eff8",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000025.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000025_rain.png",
+      "condition": "rain",
+      "severity": 0.4706206206206206,
+      "seed": 3547382241,
+      "sha256": "a6987767f22124199d9b0c7c5b0d58b5745502e92cf5f4bd9d3c1321fe899858",
+      "params": {
+        "streak_density": 211,
+        "contrast_alpha": 0.9058758758758758,
+        "brightness_beta": 4.706206206206206
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000025|low_light",
+      "source_sha256": "b65e1f576361fb9386f0861580bfc2e62c316f8d1c43b7386afecc1f9432eff8",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000025.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000025_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7278778778778778,
+      "seed": 4254952755,
+      "sha256": "2f76dec0692984047bcbe648caf0a1b6342a20fee2ff6b437fcc20c94d402e42",
+      "params": {
+        "gamma": 2.9557557557557557,
+        "noise_sigma": 5.823023023023023
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 2,
+          "class_id": 0,
+          "bbox": [
+            0.489583,
+            0.822115,
+            0.040064,
+            0.037393
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 3,
+          "class_id": 1,
+          "bbox": [
+            0.566506,
+            0.824252,
+            0.022436,
+            0.018162
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 4,
+          "class_id": 1,
+          "bbox": [
+            0.586138,
+            0.824786,
+            0.021635,
+            0.019231
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 6,
+          "class_id": 6,
+          "bbox": [
+            0.532452,
+            0.821047,
+            0.034455,
+            0.056624
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 7,
+          "class_id": 6,
+          "bbox": [
+            0.615385,
+            0.825321,
+            0.043269,
+            0.067308
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000026|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000026.png",
+      "source_sha256": "7b299e0c7901493e6fd8b8ab21bc40d5310b3acaa4c5bff1185da7f2860021f9",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000026.png",
+      "sha256": "7b299e0c7901493e6fd8b8ab21bc40d5310b3acaa4c5bff1185da7f2860021f9"
+    },
+    {
+      "item_id": "FOG_105_00000026|fog",
+      "source_sha256": "7b299e0c7901493e6fd8b8ab21bc40d5310b3acaa4c5bff1185da7f2860021f9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000026.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000026_fog.png",
+      "condition": "fog",
+      "severity": 0.7488988988988989,
+      "seed": 3556167797,
+      "sha256": "4333fdd7cdf26e6d78c6c36e53d1d7d9392d6c6618d063a060d6065e7aa9e8ac",
+      "params": {
+        "beta": 2.4475775775775777
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 4,
+          "class_id": 2,
+          "bbox": [
+            0.401934,
+            0.80663,
+            0.029834,
+            0.097238
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        },
+        {
+          "annotation_index": 8,
+          "class_id": 3,
+          "bbox": [
+            0.014917,
+            0.705525,
+            0.029834,
+            0.067403
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_105_00000026|rain",
+      "source_sha256": "7b299e0c7901493e6fd8b8ab21bc40d5310b3acaa4c5bff1185da7f2860021f9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000026.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000026_rain.png",
+      "condition": "rain",
+      "severity": 0.3855355355355355,
+      "seed": 701759071,
+      "sha256": "377c583e1ad43cd019de5ffa8fb9ec1b37caece59142a70cf34c54e40536591c",
+      "params": {
+        "streak_density": 173,
+        "contrast_alpha": 0.9228928928928929,
+        "brightness_beta": 3.855355355355355
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000026|low_light",
+      "source_sha256": "7b299e0c7901493e6fd8b8ab21bc40d5310b3acaa4c5bff1185da7f2860021f9",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000026.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000026_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6653153153153153,
+      "seed": 3858752630,
+      "sha256": "92a0abdaa2e806e7cec61169f750844dcead0f50a2610adc30585a2c758bf218",
+      "params": {
+        "gamma": 2.8306306306306306,
+        "noise_sigma": 5.322522522522522
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000027|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000027.png",
+      "source_sha256": "9fdefa53ba0213222d2db9db2305abf262f005d8c72b1f7fe24ef9bfaf39d198",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000027.png",
+      "sha256": "9fdefa53ba0213222d2db9db2305abf262f005d8c72b1f7fe24ef9bfaf39d198"
+    },
+    {
+      "item_id": "FOG_105_00000027|fog",
+      "source_sha256": "9fdefa53ba0213222d2db9db2305abf262f005d8c72b1f7fe24ef9bfaf39d198",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000027.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000027_fog.png",
+      "condition": "fog",
+      "severity": 0.4175675675675675,
+      "seed": 2831655135,
+      "sha256": "afb800132cd665f45afc534dc699a49c1e49e36bc2ff621276ed1248e8471556",
+      "params": {
+        "beta": 1.7186486486486485
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000027|rain",
+      "source_sha256": "9fdefa53ba0213222d2db9db2305abf262f005d8c72b1f7fe24ef9bfaf39d198",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000027.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000027_rain.png",
+      "condition": "rain",
+      "severity": 0.6523023023023022,
+      "seed": 3730523604,
+      "sha256": "ebe59bcf96afbd249b787814f667f388d8f34188509e502ec561d38700dbd53f",
+      "params": {
+        "streak_density": 293,
+        "contrast_alpha": 0.8695395395395396,
+        "brightness_beta": 6.523023023023022
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000027|low_light",
+      "source_sha256": "9fdefa53ba0213222d2db9db2305abf262f005d8c72b1f7fe24ef9bfaf39d198",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000027.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000027_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5742242242242241,
+      "seed": 3139782448,
+      "sha256": "ac0324c417c6bd5b0345d0c119988cda3ddf01a3f2e6a4e0789a5c51b8804439",
+      "params": {
+        "gamma": 2.6484484484484483,
+        "noise_sigma": 4.593793793793793
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000028|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000028.png",
+      "source_sha256": "34e27c3841867c42486b4dde1c784ecb74d8f9b70d2a22a5a3cd67b466366df0",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000028.png",
+      "sha256": "34e27c3841867c42486b4dde1c784ecb74d8f9b70d2a22a5a3cd67b466366df0"
+    },
+    {
+      "item_id": "FOG_105_00000028|fog",
+      "source_sha256": "34e27c3841867c42486b4dde1c784ecb74d8f9b70d2a22a5a3cd67b466366df0",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000028.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000028_fog.png",
+      "condition": "fog",
+      "severity": 0.6973473473473473,
+      "seed": 3220765694,
+      "sha256": "b2be89e7b36ed0de24fb07f555891851a45960a4409ae478f05f5325750ed7b4",
+      "params": {
+        "beta": 2.3341641641641644
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000028|rain",
+      "source_sha256": "34e27c3841867c42486b4dde1c784ecb74d8f9b70d2a22a5a3cd67b466366df0",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000028.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000028_rain.png",
+      "condition": "rain",
+      "severity": 0.5241741741741741,
+      "seed": 2090082348,
+      "sha256": "d4c6ebe0e1f5b312092f0f3a78b6d5104d789bc18eb70edaa75ff42f8ffced9a",
+      "params": {
+        "streak_density": 235,
+        "contrast_alpha": 0.8951651651651652,
+        "brightness_beta": 5.241741741741741
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000028|low_light",
+      "source_sha256": "34e27c3841867c42486b4dde1c784ecb74d8f9b70d2a22a5a3cd67b466366df0",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000028.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000028_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4380880880880881,
+      "seed": 1508903176,
+      "sha256": "06dde71157d817b3e5042fed891e8e068e4fba183ee964189e4e5ada44bcb78a",
+      "params": {
+        "gamma": 2.376176176176176,
+        "noise_sigma": 3.5047047047047046
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000029|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000029.png",
+      "source_sha256": "d13cdeeafad7950b3a8cc2d2212a9d4e2b0d67ff029481dacca010e709408177",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000029.png",
+      "sha256": "d13cdeeafad7950b3a8cc2d2212a9d4e2b0d67ff029481dacca010e709408177"
+    },
+    {
+      "item_id": "FOG_105_00000029|fog",
+      "source_sha256": "d13cdeeafad7950b3a8cc2d2212a9d4e2b0d67ff029481dacca010e709408177",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000029.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000029_fog.png",
+      "condition": "fog",
+      "severity": 0.5677177177177177,
+      "seed": 3571708435,
+      "sha256": "214e5d6ca5ba26782fc95797e5044699e7ea73cabf283a340b8acf0dc4daf432",
+      "params": {
+        "beta": 2.048978978978979
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000029|rain",
+      "source_sha256": "d13cdeeafad7950b3a8cc2d2212a9d4e2b0d67ff029481dacca010e709408177",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000029.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000029_rain.png",
+      "condition": "rain",
+      "severity": 0.5366866866866866,
+      "seed": 2430484373,
+      "sha256": "bcaa75326f5afdd8d8e0de2d5f827496d5d407e1772ac966b6ec80b2d57e525f",
+      "params": {
+        "streak_density": 241,
+        "contrast_alpha": 0.8926626626626627,
+        "brightness_beta": 5.366866866866866
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000029|low_light",
+      "source_sha256": "d13cdeeafad7950b3a8cc2d2212a9d4e2b0d67ff029481dacca010e709408177",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000029.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000029_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4881381381381381,
+      "seed": 3000636276,
+      "sha256": "f33675e08c61c4d2bfec621ba9c29ccfbdc0ea2dbcca217a609a5d56329e1fff",
+      "params": {
+        "gamma": 2.476276276276276,
+        "noise_sigma": 3.905105105105105
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000030|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000030.png",
+      "source_sha256": "5fa4e02d6fa4dc7d24049bf19ce13c97e931279efb8da3f0188917ca3dabcdc4",
+      "source_group": "FOG_105",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_105_00000030.png",
+      "sha256": "5fa4e02d6fa4dc7d24049bf19ce13c97e931279efb8da3f0188917ca3dabcdc4"
+    },
+    {
+      "item_id": "FOG_105_00000030|fog",
+      "source_sha256": "5fa4e02d6fa4dc7d24049bf19ce13c97e931279efb8da3f0188917ca3dabcdc4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000030.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000030_fog.png",
+      "condition": "fog",
+      "severity": 0.4075575575575575,
+      "seed": 1101693115,
+      "sha256": "9a6754dbad6205545b666e51f431b925d1bbcdc8a067290792698cfb5c5c4341",
+      "params": {
+        "beta": 1.6966266266266268
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000030|rain",
+      "source_sha256": "5fa4e02d6fa4dc7d24049bf19ce13c97e931279efb8da3f0188917ca3dabcdc4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000030.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000030_rain.png",
+      "condition": "rain",
+      "severity": 0.5777277277277277,
+      "seed": 310604455,
+      "sha256": "94bfa079f25cffbe620d8880631cc6aa96c472846ff589cd6bac5804e769eb11",
+      "params": {
+        "streak_density": 259,
+        "contrast_alpha": 0.8844544544544545,
+        "brightness_beta": 5.777277277277277
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_105_00000030|low_light",
+      "source_sha256": "5fa4e02d6fa4dc7d24049bf19ce13c97e931279efb8da3f0188917ca3dabcdc4",
+      "source_group": "FOG_105",
+      "source_image": "data/processed/idd_aw/images/val/FOG_105_00000030.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_105_00000030_low_light.png",
+      "condition": "low_light",
+      "severity": 0.3815315315315315,
+      "seed": 1392043063,
+      "sha256": "c5c43e5c5089c1507da91621a35e2e57fab756fe5e808cc63eaae6237c6a7fc9",
+      "params": {
+        "gamma": 2.263063063063063,
+        "noise_sigma": 3.052252252252252
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000000|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000000.png",
+      "source_sha256": "960e9f5618c179d81533fb5aed598e42c8db670d40646196d2aff96169d1ea22",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000000.png",
+      "sha256": "960e9f5618c179d81533fb5aed598e42c8db670d40646196d2aff96169d1ea22"
+    },
+    {
+      "item_id": "FOG_56_00000000|fog",
+      "source_sha256": "960e9f5618c179d81533fb5aed598e42c8db670d40646196d2aff96169d1ea22",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000000_fog.png",
+      "condition": "fog",
+      "severity": 0.382032032032032,
+      "seed": 1260442064,
+      "sha256": "c496181be1a2940282a70b62644c5fca14f907e12de374b22bfa792ee848ffa8",
+      "params": {
+        "beta": 1.6404704704704707
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000000|rain",
+      "source_sha256": "960e9f5618c179d81533fb5aed598e42c8db670d40646196d2aff96169d1ea22",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000000_rain.png",
+      "condition": "rain",
+      "severity": 0.43408408408408405,
+      "seed": 826831168,
+      "sha256": "7add5eeb77457aa99d91c029d2b8d149661a06e877567bd251f323ad0d5c7bc4",
+      "params": {
+        "streak_density": 195,
+        "contrast_alpha": 0.9131831831831831,
+        "brightness_beta": 4.3408408408408405
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000000|low_light",
+      "source_sha256": "960e9f5618c179d81533fb5aed598e42c8db670d40646196d2aff96169d1ea22",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000000.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000000_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5346846846846847,
+      "seed": 2199238369,
+      "sha256": "12a2ea24f9d0e5407810b6977d6ca9fec8f5cda739e31b144e90d6a46219fad3",
+      "params": {
+        "gamma": 2.5693693693693693,
+        "noise_sigma": 4.277477477477477
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000001|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000001.png",
+      "source_sha256": "da5f63d61591f641008a16dbbd05580deb1c44347712c2f309bc077b636f5d54",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000001.png",
+      "sha256": "da5f63d61591f641008a16dbbd05580deb1c44347712c2f309bc077b636f5d54"
+    },
+    {
+      "item_id": "FOG_56_00000001|fog",
+      "source_sha256": "da5f63d61591f641008a16dbbd05580deb1c44347712c2f309bc077b636f5d54",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000001_fog.png",
+      "condition": "fog",
+      "severity": 0.5507007007007007,
+      "seed": 2612438401,
+      "sha256": "eb49832faed5338397e6912aaf9707ac2edf36b254e6203f079de1dd26774072",
+      "params": {
+        "beta": 2.0115415415415416
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000001|rain",
+      "source_sha256": "da5f63d61591f641008a16dbbd05580deb1c44347712c2f309bc077b636f5d54",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000001_rain.png",
+      "condition": "rain",
+      "severity": 0.8329829829829829,
+      "seed": 238416965,
+      "sha256": "b6486caf17e0b823b0649061b56e6e450381ef8e085f9a7881eeaeec47b99b69",
+      "params": {
+        "streak_density": 374,
+        "contrast_alpha": 0.8334034034034035,
+        "brightness_beta": 8.32982982982983
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000001|low_light",
+      "source_sha256": "da5f63d61591f641008a16dbbd05580deb1c44347712c2f309bc077b636f5d54",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000001.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000001_low_light.png",
+      "condition": "low_light",
+      "severity": 0.3725225225225225,
+      "seed": 3040912045,
+      "sha256": "c360230b723d96bd95797e7830a91defdac016c64d6aa123dd569ff4c7fd4d54",
+      "params": {
+        "gamma": 2.245045045045045,
+        "noise_sigma": 2.98018018018018
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000002|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000002.png",
+      "source_sha256": "92ab504628553ce365a1411ec34e6d649d33565adfc2195a82460c748ba2241e",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000002.png",
+      "sha256": "92ab504628553ce365a1411ec34e6d649d33565adfc2195a82460c748ba2241e"
+    },
+    {
+      "item_id": "FOG_56_00000002|fog",
+      "source_sha256": "92ab504628553ce365a1411ec34e6d649d33565adfc2195a82460c748ba2241e",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000002_fog.png",
+      "condition": "fog",
+      "severity": 0.7163663663663664,
+      "seed": 1206490732,
+      "sha256": "25aafbf478d06eacc6964d454df2701097d284d16988f67b2806755ba9a0a308",
+      "params": {
+        "beta": 2.376006006006006
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000002|rain",
+      "source_sha256": "92ab504628553ce365a1411ec34e6d649d33565adfc2195a82460c748ba2241e",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000002_rain.png",
+      "condition": "rain",
+      "severity": 0.831981981981982,
+      "seed": 529770963,
+      "sha256": "dd5afa4947f4b0fab7516ff8ae354f14d05f825f18a68ae5d8e353f01f5b4dba",
+      "params": {
+        "streak_density": 374,
+        "contrast_alpha": 0.8336036036036036,
+        "brightness_beta": 8.31981981981982
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000002|low_light",
+      "source_sha256": "92ab504628553ce365a1411ec34e6d649d33565adfc2195a82460c748ba2241e",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000002.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000002_low_light.png",
+      "condition": "low_light",
+      "severity": 0.42857857857857856,
+      "seed": 1052361157,
+      "sha256": "a8b1107f7eaabb022c17b43acd5acfd3bb62fba7bda4669208721cbd9ecaf617",
+      "params": {
+        "gamma": 2.357157157157157,
+        "noise_sigma": 3.4286286286286285
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000003|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000003.png",
+      "source_sha256": "eedfc1dca8e98d9c405c5496f6078c44221655724c73771a341571032950bf55",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000003.png",
+      "sha256": "eedfc1dca8e98d9c405c5496f6078c44221655724c73771a341571032950bf55"
+    },
+    {
+      "item_id": "FOG_56_00000003|fog",
+      "source_sha256": "eedfc1dca8e98d9c405c5496f6078c44221655724c73771a341571032950bf55",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000003_fog.png",
+      "condition": "fog",
+      "severity": 0.4596096096096096,
+      "seed": 3322914219,
+      "sha256": "f76b2843d72efbdf8380eb818a23db970670631bbcae465c98f1c810a393dbae",
+      "params": {
+        "beta": 1.8111411411411413
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000003|rain",
+      "source_sha256": "eedfc1dca8e98d9c405c5496f6078c44221655724c73771a341571032950bf55",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000003_rain.png",
+      "condition": "rain",
+      "severity": 0.806956956956957,
+      "seed": 1923178913,
+      "sha256": "4e1b269625c829880aba90442319e9b8944ebb9f1d5f6e56dc60d302f291d2ff",
+      "params": {
+        "streak_density": 363,
+        "contrast_alpha": 0.8386086086086086,
+        "brightness_beta": 8.06956956956957
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000003|low_light",
+      "source_sha256": "eedfc1dca8e98d9c405c5496f6078c44221655724c73771a341571032950bf55",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000003.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000003_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4611111111111111,
+      "seed": 712097222,
+      "sha256": "a09fdb03aecc1fdc7b73929dbb41ea09b43910493dca9b6bcffe14643f934abf",
+      "params": {
+        "gamma": 2.422222222222222,
+        "noise_sigma": 3.6888888888888887
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000004|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000004.png",
+      "source_sha256": "e0602bd9ee0903c7fa04cbc7106553c97cf285a0f74063fe0ea397e590ae85d0",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000004.png",
+      "sha256": "e0602bd9ee0903c7fa04cbc7106553c97cf285a0f74063fe0ea397e590ae85d0"
+    },
+    {
+      "item_id": "FOG_56_00000004|fog",
+      "source_sha256": "e0602bd9ee0903c7fa04cbc7106553c97cf285a0f74063fe0ea397e590ae85d0",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000004_fog.png",
+      "condition": "fog",
+      "severity": 0.7664164164164164,
+      "seed": 2622608832,
+      "sha256": "8a31502799fd805e57fc12a368b0acb245000b6402c8d97ea7cfc1a57f5e7628",
+      "params": {
+        "beta": 2.4861161161161163
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000004|rain",
+      "source_sha256": "e0602bd9ee0903c7fa04cbc7106553c97cf285a0f74063fe0ea397e590ae85d0",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000004_rain.png",
+      "condition": "rain",
+      "severity": 0.6938438438438439,
+      "seed": 1782719687,
+      "sha256": "930764e1ef09d56d063683731ec2175f3a4f587b35aa679d13abd9d55099420a",
+      "params": {
+        "streak_density": 312,
+        "contrast_alpha": 0.8612312312312312,
+        "brightness_beta": 6.938438438438439
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000004|low_light",
+      "source_sha256": "e0602bd9ee0903c7fa04cbc7106553c97cf285a0f74063fe0ea397e590ae85d0",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000004.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000004_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6603103103103103,
+      "seed": 3827783620,
+      "sha256": "accdc0b146b44ee3ae6407f07c1ff4884a98a3961b474238691492cffe19f954",
+      "params": {
+        "gamma": 2.8206206206206206,
+        "noise_sigma": 5.282482482482482
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000005|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000005.png",
+      "source_sha256": "713e60c2cb4680b463f512dfd3e2e354e714c12c400298e91cf91658fc45e61c",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000005.png",
+      "sha256": "713e60c2cb4680b463f512dfd3e2e354e714c12c400298e91cf91658fc45e61c"
+    },
+    {
+      "item_id": "FOG_56_00000005|fog",
+      "source_sha256": "713e60c2cb4680b463f512dfd3e2e354e714c12c400298e91cf91658fc45e61c",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000005_fog.png",
+      "condition": "fog",
+      "severity": 0.7669169169169169,
+      "seed": 481005833,
+      "sha256": "58ae3a39e8056d029dd3cef7e4e989ac3b49c24835924393ecd2e2af3fc51a08",
+      "params": {
+        "beta": 2.4872172172172173
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000005|rain",
+      "source_sha256": "713e60c2cb4680b463f512dfd3e2e354e714c12c400298e91cf91658fc45e61c",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000005_rain.png",
+      "condition": "rain",
+      "severity": 0.41706706706706703,
+      "seed": 1534971134,
+      "sha256": "937f2458f93e879754045bc0a5fe165ae2d312b48600af75a9b42ad68c93c44a",
+      "params": {
+        "streak_density": 187,
+        "contrast_alpha": 0.9165865865865865,
+        "brightness_beta": 4.17067067067067
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000005|low_light",
+      "source_sha256": "713e60c2cb4680b463f512dfd3e2e354e714c12c400298e91cf91658fc45e61c",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000005.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000005_low_light.png",
+      "condition": "low_light",
+      "severity": 0.405055055055055,
+      "seed": 3204817110,
+      "sha256": "efac9aca87137fd9565d9eb0e9fd5df43034bd4dbb639a2ea3dbad91344c7784",
+      "params": {
+        "gamma": 2.3101101101101102,
+        "noise_sigma": 3.24044044044044
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000006|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000006.png",
+      "source_sha256": "31964e96d835203e52ac2aca2eef4bcbe92e910a9407ac9578810081df7d319d",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000006.png",
+      "sha256": "31964e96d835203e52ac2aca2eef4bcbe92e910a9407ac9578810081df7d319d"
+    },
+    {
+      "item_id": "FOG_56_00000006|fog",
+      "source_sha256": "31964e96d835203e52ac2aca2eef4bcbe92e910a9407ac9578810081df7d319d",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000006_fog.png",
+      "condition": "fog",
+      "severity": 0.818968968968969,
+      "seed": 3822935937,
+      "sha256": "84b193774b2911b4c51f7b8634a58f0c751717f8c0d90e854675d3a8517dbcd5",
+      "params": {
+        "beta": 2.601731731731732
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000006|rain",
+      "source_sha256": "31964e96d835203e52ac2aca2eef4bcbe92e910a9407ac9578810081df7d319d",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000006_rain.png",
+      "condition": "rain",
+      "severity": 0.8154654654654654,
+      "seed": 1266322930,
+      "sha256": "a0216b9e2ef7983a2206599808ca1a0dfdfe2a8e1398dd7f01366d511f4cddeb",
+      "params": {
+        "streak_density": 366,
+        "contrast_alpha": 0.8369069069069069,
+        "brightness_beta": 8.154654654654653
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000006|low_light",
+      "source_sha256": "31964e96d835203e52ac2aca2eef4bcbe92e910a9407ac9578810081df7d319d",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000006.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000006_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4721221221221221,
+      "seed": 1548643244,
+      "sha256": "ec33046a908f895117c227328da6082ad3ac8a6065534a96e18f8dcb7ccf36a9",
+      "params": {
+        "gamma": 2.4442442442442442,
+        "noise_sigma": 3.776976976976977
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000007|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000007.png",
+      "source_sha256": "1754a170c1217738f91cb5e11a5f9b4c985fea33753d04f7b72c736fa194e4a7",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000007.png",
+      "sha256": "1754a170c1217738f91cb5e11a5f9b4c985fea33753d04f7b72c736fa194e4a7"
+    },
+    {
+      "item_id": "FOG_56_00000007|fog",
+      "source_sha256": "1754a170c1217738f91cb5e11a5f9b4c985fea33753d04f7b72c736fa194e4a7",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000007_fog.png",
+      "condition": "fog",
+      "severity": 0.6457957957957958,
+      "seed": 3837570591,
+      "sha256": "3125728531a93ade4e5ef6379e57da58c62fb3b7bbba921cb9dae0b932eaa2e7",
+      "params": {
+        "beta": 2.220750750750751
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000007|rain",
+      "source_sha256": "1754a170c1217738f91cb5e11a5f9b4c985fea33753d04f7b72c736fa194e4a7",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000007_rain.png",
+      "condition": "rain",
+      "severity": 0.49464464464464464,
+      "seed": 1638152289,
+      "sha256": "97c074300ceca74b54d9bd6d50fe04c2df9ad4674fbd780e34da319de4689918",
+      "params": {
+        "streak_density": 222,
+        "contrast_alpha": 0.9010710710710711,
+        "brightness_beta": 4.946446446446446
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000007|low_light",
+      "source_sha256": "1754a170c1217738f91cb5e11a5f9b4c985fea33753d04f7b72c736fa194e4a7",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000007.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000007_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7694194194194194,
+      "seed": 206564838,
+      "sha256": "531574a02ea91158525f4ebde95b306c5ed2fa52f399bce75bb8caad8d5e9226",
+      "params": {
+        "gamma": 3.0388388388388385,
+        "noise_sigma": 6.155355355355355
+      },
+      "ambiguous_annotations": [
+        {
+          "annotation_index": 0,
+          "class_id": 0,
+          "bbox": [
+            0.464503,
+            0.766851,
+            0.03232,
+            0.037569
+          ],
+          "reason": "Atmospheric scattering reduces local contrast below human/detector discrimination threshold"
+        }
+      ],
+      "label_ambiguity_flag": true
+    },
+    {
+      "item_id": "FOG_56_00000008|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000008.png",
+      "source_sha256": "a9a072bbf5a22784d59e653c8735a3035407c226e28efc9b46596b9b319fbb52",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000008.png",
+      "sha256": "a9a072bbf5a22784d59e653c8735a3035407c226e28efc9b46596b9b319fbb52"
+    },
+    {
+      "item_id": "FOG_56_00000008|fog",
+      "source_sha256": "a9a072bbf5a22784d59e653c8735a3035407c226e28efc9b46596b9b319fbb52",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000008_fog.png",
+      "condition": "fog",
+      "severity": 0.6553053053053053,
+      "seed": 3243386610,
+      "sha256": "6c2a7e4bbeaa6657d4dd861c753a9b963281cdd9f3068b515c0858ae681eb5c7",
+      "params": {
+        "beta": 2.241671671671672
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000008|rain",
+      "source_sha256": "a9a072bbf5a22784d59e653c8735a3035407c226e28efc9b46596b9b319fbb52",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000008_rain.png",
+      "condition": "rain",
+      "severity": 0.4526026026026026,
+      "seed": 2390664205,
+      "sha256": "7290a2233cabad7c41906add835c616078212175490a16932e463db741319c16",
+      "params": {
+        "streak_density": 203,
+        "contrast_alpha": 0.9094794794794795,
+        "brightness_beta": 4.526026026026026
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000008|low_light",
+      "source_sha256": "a9a072bbf5a22784d59e653c8735a3035407c226e28efc9b46596b9b319fbb52",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000008.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000008_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5021521521521521,
+      "seed": 824335304,
+      "sha256": "a487005b289b1ed15dd3e1250bd75c24b7f9092adb82c063443ada40398b51ff",
+      "params": {
+        "gamma": 2.5043043043043043,
+        "noise_sigma": 4.017217217217217
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000009|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000009.png",
+      "source_sha256": "dc8011bffd6846012312e1ccc42fd4b6a23f3f9977490881b9f201f71532e698",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000009.png",
+      "sha256": "dc8011bffd6846012312e1ccc42fd4b6a23f3f9977490881b9f201f71532e698"
+    },
+    {
+      "item_id": "FOG_56_00000009|fog",
+      "source_sha256": "dc8011bffd6846012312e1ccc42fd4b6a23f3f9977490881b9f201f71532e698",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000009_fog.png",
+      "condition": "fog",
+      "severity": 0.42707707707707704,
+      "seed": 35026154,
+      "sha256": "68b33cb521c1ac7697e57a0e0727e307de4829626746ccfe8cfb14df5cf8e8c4",
+      "params": {
+        "beta": 1.7395695695695697
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000009|rain",
+      "source_sha256": "dc8011bffd6846012312e1ccc42fd4b6a23f3f9977490881b9f201f71532e698",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000009_rain.png",
+      "condition": "rain",
+      "severity": 0.4841341341341341,
+      "seed": 3876952268,
+      "sha256": "5740c5ea4e3b249a3da9ed8fdf48fa5c03acf638379a3737eca22b40383763ea",
+      "params": {
+        "streak_density": 217,
+        "contrast_alpha": 0.9031731731731731,
+        "brightness_beta": 4.841341341341341
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000009|low_light",
+      "source_sha256": "dc8011bffd6846012312e1ccc42fd4b6a23f3f9977490881b9f201f71532e698",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000009.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000009_low_light.png",
+      "condition": "low_light",
+      "severity": 0.44759759759759754,
+      "seed": 2009351195,
+      "sha256": "d726b26fe253cf1749f951d8196730b3299df116297838c71996e02338469bb0",
+      "params": {
+        "gamma": 2.3951951951951953,
+        "noise_sigma": 3.5807807807807803
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000010|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000010.png",
+      "source_sha256": "8f06763d676a05caed45ffad9255eddfc361df8b9109d408e9d8ad93caad9c27",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000010.png",
+      "sha256": "8f06763d676a05caed45ffad9255eddfc361df8b9109d408e9d8ad93caad9c27"
+    },
+    {
+      "item_id": "FOG_56_00000010|fog",
+      "source_sha256": "8f06763d676a05caed45ffad9255eddfc361df8b9109d408e9d8ad93caad9c27",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000010_fog.png",
+      "condition": "fog",
+      "severity": 0.4445945945945946,
+      "seed": 690289189,
+      "sha256": "eba3ed01384797fa7f69553184fd3aaad30058187577a38b7d6c7890592a95f2",
+      "params": {
+        "beta": 1.7781081081081083
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000010|rain",
+      "source_sha256": "8f06763d676a05caed45ffad9255eddfc361df8b9109d408e9d8ad93caad9c27",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000010_rain.png",
+      "condition": "rain",
+      "severity": 0.5867367367367367,
+      "seed": 492667473,
+      "sha256": "dddf313ba86a5340f41f77be10dc43fe804ddcb620f99656dbf3845063a1651f",
+      "params": {
+        "streak_density": 264,
+        "contrast_alpha": 0.8826526526526527,
+        "brightness_beta": 5.8673673673673665
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000010|low_light",
+      "source_sha256": "8f06763d676a05caed45ffad9255eddfc361df8b9109d408e9d8ad93caad9c27",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000010.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000010_low_light.png",
+      "condition": "low_light",
+      "severity": 0.39854854854854854,
+      "seed": 3535392097,
+      "sha256": "ede2ab9ca36b550ff511efb29a12cfe9d69a0f2994851320c9179a74997d24a6",
+      "params": {
+        "gamma": 2.297097097097097,
+        "noise_sigma": 3.1883883883883883
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000011|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000011.png",
+      "source_sha256": "30cd1b5174bd943de1994b60c4a31d37a61c534dc21b3887dcd476f542ced213",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000011.png",
+      "sha256": "30cd1b5174bd943de1994b60c4a31d37a61c534dc21b3887dcd476f542ced213"
+    },
+    {
+      "item_id": "FOG_56_00000011|fog",
+      "source_sha256": "30cd1b5174bd943de1994b60c4a31d37a61c534dc21b3887dcd476f542ced213",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000011_fog.png",
+      "condition": "fog",
+      "severity": 0.4926426426426426,
+      "seed": 3888421285,
+      "sha256": "b8d1ff7ea9a5e4265beef07839c629ab732ce08dd9162135091293d233da300a",
+      "params": {
+        "beta": 1.8838138138138139
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000011|rain",
+      "source_sha256": "30cd1b5174bd943de1994b60c4a31d37a61c534dc21b3887dcd476f542ced213",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000011_rain.png",
+      "condition": "rain",
+      "severity": 0.7373873873873873,
+      "seed": 3765704774,
+      "sha256": "49035e6a3882075d6658703c10047ff8f2f9d4d0cfd87c16e20cbbfe77687e56",
+      "params": {
+        "streak_density": 331,
+        "contrast_alpha": 0.8525225225225226,
+        "brightness_beta": 7.3738738738738725
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000011|low_light",
+      "source_sha256": "30cd1b5174bd943de1994b60c4a31d37a61c534dc21b3887dcd476f542ced213",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000011.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000011_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5086586586586587,
+      "seed": 3570379317,
+      "sha256": "39b2de492ac4e23a696992a34269269b2f389293712c8d7be02fce3abb4ba76d",
+      "params": {
+        "gamma": 2.5173173173173176,
+        "noise_sigma": 4.069269269269269
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000012|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000012.png",
+      "source_sha256": "a433daff2ef695daebe08fca928a68da97e98c176f72f9860eaaba761616f450",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000012.png",
+      "sha256": "a433daff2ef695daebe08fca928a68da97e98c176f72f9860eaaba761616f450"
+    },
+    {
+      "item_id": "FOG_56_00000012|fog",
+      "source_sha256": "a433daff2ef695daebe08fca928a68da97e98c176f72f9860eaaba761616f450",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000012_fog.png",
+      "condition": "fog",
+      "severity": 0.5256756756756756,
+      "seed": 1770198351,
+      "sha256": "74b11b153b14597b64dfe3dcbf270176b8aecca925c5baefff8fbf9d93a0bb63",
+      "params": {
+        "beta": 1.9564864864864866
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000012|rain",
+      "source_sha256": "a433daff2ef695daebe08fca928a68da97e98c176f72f9860eaaba761616f450",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000012_rain.png",
+      "condition": "rain",
+      "severity": 0.6452952952952953,
+      "seed": 2741270590,
+      "sha256": "5f57b4a593c6e9878a4e44590b508bfd6c729cfe2d7690b66fbd5dbcce03bb31",
+      "params": {
+        "streak_density": 290,
+        "contrast_alpha": 0.870940940940941,
+        "brightness_beta": 6.452952952952953
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000012|low_light",
+      "source_sha256": "a433daff2ef695daebe08fca928a68da97e98c176f72f9860eaaba761616f450",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000012.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000012_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6022522522522522,
+      "seed": 1212719504,
+      "sha256": "92532cf95ae981cb95a1315bc91994a00961ea9a628e0808251d44dfdc640edf",
+      "params": {
+        "gamma": 2.7045045045045044,
+        "noise_sigma": 4.818018018018018
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000013|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000013.png",
+      "source_sha256": "283fa9758281daca2088e4f35d93d2a8b849308267196c50a904217c1dc1960b",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000013.png",
+      "sha256": "283fa9758281daca2088e4f35d93d2a8b849308267196c50a904217c1dc1960b"
+    },
+    {
+      "item_id": "FOG_56_00000013|fog",
+      "source_sha256": "283fa9758281daca2088e4f35d93d2a8b849308267196c50a904217c1dc1960b",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000013_fog.png",
+      "condition": "fog",
+      "severity": 0.6352852852852853,
+      "seed": 2259506570,
+      "sha256": "f45ee12f33d270b9e37e94a70d1613112baef7270c42769197a31c9a5c61ae5a",
+      "params": {
+        "beta": 2.197627627627628
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000013|rain",
+      "source_sha256": "283fa9758281daca2088e4f35d93d2a8b849308267196c50a904217c1dc1960b",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000013_rain.png",
+      "condition": "rain",
+      "severity": 0.7303803803803803,
+      "seed": 2698892760,
+      "sha256": "b3d2084e674ac62b4ecbe46371792c71056e8625b3cd3b117053e7bd113095e4",
+      "params": {
+        "streak_density": 328,
+        "contrast_alpha": 0.8539239239239239,
+        "brightness_beta": 7.303803803803803
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000013|low_light",
+      "source_sha256": "283fa9758281daca2088e4f35d93d2a8b849308267196c50a904217c1dc1960b",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000013.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000013_low_light.png",
+      "condition": "low_light",
+      "severity": 0.5737237237237237,
+      "seed": 1848084447,
+      "sha256": "d4f80ea8209dae7c24ae211f4fb7c5c09e9a92300f8ccfeeaebc45945f809234",
+      "params": {
+        "gamma": 2.6474474474474476,
+        "noise_sigma": 4.58978978978979
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000014|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000014.png",
+      "source_sha256": "80992141dc1722a3f783b2554aa8924530755c697d57f22745ae95cdda6ed484",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000014.png",
+      "sha256": "80992141dc1722a3f783b2554aa8924530755c697d57f22745ae95cdda6ed484"
+    },
+    {
+      "item_id": "FOG_56_00000014|fog",
+      "source_sha256": "80992141dc1722a3f783b2554aa8924530755c697d57f22745ae95cdda6ed484",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000014_fog.png",
+      "condition": "fog",
+      "severity": 0.4355855855855856,
+      "seed": 2587290171,
+      "sha256": "eda56cd77c23e4193c3320f1fa1a21b5df7aaf5a2ff398bccab5ae0a5ff873dd",
+      "params": {
+        "beta": 1.7582882882882884
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000014|rain",
+      "source_sha256": "80992141dc1722a3f783b2554aa8924530755c697d57f22745ae95cdda6ed484",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000014_rain.png",
+      "condition": "rain",
+      "severity": 0.6763263263263263,
+      "seed": 3000713652,
+      "sha256": "1028763fdb5745ad91ae9d3bb7befb4da19f2be064c13221315f4f91b6f72a60",
+      "params": {
+        "streak_density": 304,
+        "contrast_alpha": 0.8647347347347347,
+        "brightness_beta": 6.763263263263263
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000014|low_light",
+      "source_sha256": "80992141dc1722a3f783b2554aa8924530755c697d57f22745ae95cdda6ed484",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000014.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000014_low_light.png",
+      "condition": "low_light",
+      "severity": 0.6788288288288289,
+      "seed": 2160349657,
+      "sha256": "3ca87a6feae31f50fe6ef7512b0aee5c4fa0aa29088daaffafe3247b052dca76",
+      "params": {
+        "gamma": 2.857657657657658,
+        "noise_sigma": 5.430630630630631
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000015|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000015.png",
+      "source_sha256": "906746ffa72a908d6993f8e3f42d96f38c51dc8429c6510a393ac79097ba4891",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000015.png",
+      "sha256": "906746ffa72a908d6993f8e3f42d96f38c51dc8429c6510a393ac79097ba4891"
+    },
+    {
+      "item_id": "FOG_56_00000015|fog",
+      "source_sha256": "906746ffa72a908d6993f8e3f42d96f38c51dc8429c6510a393ac79097ba4891",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000015_fog.png",
+      "condition": "fog",
+      "severity": 0.7704204204204204,
+      "seed": 4280739840,
+      "sha256": "37330853f37cc69dbf37e4ab6623fbfd4612d409a654be054fde5b883a9ec312",
+      "params": {
+        "beta": 2.4949249249249252
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000015|rain",
+      "source_sha256": "906746ffa72a908d6993f8e3f42d96f38c51dc8429c6510a393ac79097ba4891",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000015_rain.png",
+      "condition": "rain",
+      "severity": 0.3815315315315315,
+      "seed": 2088522063,
+      "sha256": "c4b3f472313346e415c433ad9d8515a8b1469c322deac2d6072f1ff4fc2cea1c",
+      "params": {
+        "streak_density": 171,
+        "contrast_alpha": 0.9236936936936937,
+        "brightness_beta": 3.815315315315315
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000015|low_light",
+      "source_sha256": "906746ffa72a908d6993f8e3f42d96f38c51dc8429c6510a393ac79097ba4891",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000015.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000015_low_light.png",
+      "condition": "low_light",
+      "severity": 0.4881381381381381,
+      "seed": 500299276,
+      "sha256": "fa79f6ab4659bb1944c2522c38b87f0ef40f5861bf6fed28e8a3cd9e03d6adf9",
+      "params": {
+        "gamma": 2.476276276276276,
+        "noise_sigma": 3.905105105105105
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000016|clean",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000016.png",
+      "source_sha256": "eee81b9524006e944d393c2414bc513f2960063c5d7e9c9b312daab562551259",
+      "source_group": "FOG_56",
+      "condition": null,
+      "severity": 0.0,
+      "seed": 0,
+      "image_path": "data/processed/idd_aw/images/val/FOG_56_00000016.png",
+      "sha256": "eee81b9524006e944d393c2414bc513f2960063c5d7e9c9b312daab562551259"
+    },
+    {
+      "item_id": "FOG_56_00000016|fog",
+      "source_sha256": "eee81b9524006e944d393c2414bc513f2960063c5d7e9c9b312daab562551259",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000016_fog.png",
+      "condition": "fog",
+      "severity": 0.7038538538538539,
+      "seed": 3479980707,
+      "sha256": "2c9b7373d0109246961a4cd5966bc07bdb41152f9dedf12a76bddbfb23a994ee",
+      "params": {
+        "beta": 2.3484784784784787
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000016|rain",
+      "source_sha256": "eee81b9524006e944d393c2414bc513f2960063c5d7e9c9b312daab562551259",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000016_rain.png",
+      "condition": "rain",
+      "severity": 0.4561061061061061,
+      "seed": 3794065212,
+      "sha256": "537e500b21dd4e9a1889595fcd502b3509471b6e657c51be0d6b101ca494ad5e",
+      "params": {
+        "streak_density": 205,
+        "contrast_alpha": 0.9087787787787788,
+        "brightness_beta": 4.561061061061061
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    },
+    {
+      "item_id": "FOG_56_00000016|low_light",
+      "source_sha256": "eee81b9524006e944d393c2414bc513f2960063c5d7e9c9b312daab562551259",
+      "source_group": "FOG_56",
+      "source_image": "data/processed/idd_aw/images/val/FOG_56_00000016.png",
+      "image_path": "experiments/phase2/manifests/idd/heldout/FOG_56_00000016_low_light.png",
+      "condition": "low_light",
+      "severity": 0.7343843843843844,
+      "seed": 494779768,
+      "sha256": "c72aa866119c29c2dd9c821b9d8a3be92d6706dea9eff66f19aee362a58f1904",
+      "params": {
+        "gamma": 2.9687687687687685,
+        "noise_sigma": 5.875075075075075
+      },
+      "ambiguous_annotations": [],
+      "label_ambiguity_flag": false
+    }
+  ]
+}

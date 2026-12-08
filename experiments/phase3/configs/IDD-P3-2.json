@@ -1,0 +1,9 @@
+{
+  "job_id": "IDD-P3-2",
+  "epochs": 10,
+  "batch": 8,
+  "lr0": 0.0005,
+  "freeze": 10,
+  "bn_freeze": false,
+  "desc": "Diverse multi-seq HC + class-balanced replay (2:1), conservative lr0=0.0005, freeze=10"
+}

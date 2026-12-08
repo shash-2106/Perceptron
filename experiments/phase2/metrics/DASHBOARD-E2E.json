@@ -1,0 +1,23 @@
+{
+  "job_id": "DASHBOARD-E2E",
+  "runs": {
+    "idd": {
+      "run_id": "idd-20261201-214407",
+      "status": "completed",
+      "gate_status": "FAIL",
+      "parent_model": "idd-base",
+      "candidate_model": "idd-idd-20261201-214407",
+      "current_model_after": "idd-base",
+      "n_verified": 9
+    },
+    "pcb": {
+      "run_id": "pcb-20261201-214442",
+      "status": "completed",
+      "gate_status": "PASS",
+      "parent_model": "pcb-base",
+      "candidate_model": "pcb-pcb-20261201-214442",
+      "current_model_after": "pcb-pcb-20261201-214442",
+      "n_verified": 10
+    }
+  }
+}

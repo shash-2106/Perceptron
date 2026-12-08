@@ -1,0 +1,12 @@
+{
+  "job_id": "IDD-R1",
+  "replay_ratio": 1.0,
+  "neg_fraction": 0.0,
+  "epochs": 10,
+  "batch": 8,
+  "lr0": 0.002,
+  "freeze": 10,
+  "desc": "Corrected training reference",
+  "n_cases": 24,
+  "device": "mps"
+}

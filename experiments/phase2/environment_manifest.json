@@ -1,0 +1,70 @@
+{
+  "created_at": "2026-12-01T15:16:55+00:00",
+  "git_head": "360e20341dee6ca42b1b04b0bc270039cdbd2b81",
+  "hardware": {
+    "os": "Darwin",
+    "arch": "x86_64",
+    "cpu_count": 10,
+    "total_ram_gb": 16.0,
+    "unified_memory": true,
+    "torch_version": "2.2.2",
+    "cuda_available": false,
+    "cuda_device_name": null,
+    "cuda_vram_gb": null,
+    "mps_built": true,
+    "mps_available": false,
+    "available_devices": [
+      "cpu"
+    ],
+    "recommended_device": "cpu",
+    "safe_batch_cap": 8
+  },
+  "packages": {
+    "python": "3.11.15",
+    "torch": "2.2.2",
+    "ultralytics": "8.4.203",
+    "opencv": "4.9.0",
+    "numpy": "1.26.4",
+    "pyyaml": "6.0.3",
+    "langgraph": "installed"
+  },
+  "checkpoints": {
+    "idd_base": {
+      "path": "iddaw_yolov8m_baseline/weights/best.pt",
+      "sha256": "fd85cedb35d89f1f73ff051577d61a1c817852187dbf9cfa9365d4ae896966f8"
+    },
+    "pcb_base_deeppcb": {
+      "path": "experiments/domain1_pcb/best_trained_pcb.pt",
+      "sha256": "7d4eb168084a1acace29c842019eb0bc5c3820cfb1be0beff79f2365d21e0f82"
+    },
+    "pcb_historical_ieee": {
+      "path": "experiments/domain1_pcb/best.pt",
+      "sha256": "0db64d5214e839711349771889aa1f1a3909e3efffe3e5e8755a2a382ad4de83"
+    }
+  },
+  "datasets": {
+    "idd": {
+      "config": "configs/domain2_idd.yaml",
+      "config_sha256": "7de863aead10f71a2873837d8663e4ed9092717b943e8a0f02316b8e61acf046",
+      "partitions": {
+        "train": 3430,
+        "calibration": 147,
+        "promotion_val": 123,
+        "final_test": 99,
+        "probe": 106
+      }
+    },
+    "pcb": {
+      "config": "configs/domain1_deeppcb.yaml",
+      "config_sha256": "1946d8a4ee13d80b2ad567af29af23637222ccf7927271e26a3e630a8e0ba025",
+      "partitions": {
+        "train": 1200,
+        "calibration": 45,
+        "promotion_val": 75,
+        "final_test": 45,
+        "probe": 135
+      }
+    }
+  },
+  "default_seed": 0
+}

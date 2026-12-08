@@ -11,6 +11,7 @@ def main() -> None:
     serve = sub.add_parser("serve", help="start the Perceptron website")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8600)
+    serve.add_argument("--device", default="auto", help="default compute device (auto, cpu, mps, cuda)")
     for name in ("run", "resume"):
         sub.add_parser(name, help=f"{name} a closed-loop run (used by the website)").add_argument("--run-id",
                                                                                                     required=True)
@@ -18,7 +19,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "serve":
         from src.closed_loop.server import serve as start
-        start(args.host, args.port)
+        start(args.host, args.port, device=args.device)
     elif args.command == "run":
         from src.closed_loop.runner import execute
         execute(args.run_id)

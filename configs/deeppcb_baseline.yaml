@@ -1,0 +1,25 @@
+# Reproducible DeepPCB Baseline Training Configuration
+domain: pcb
+data: configs/domain1_deeppcb.yaml
+base_model: yolov8m.pt
+epochs: 50
+imgsz: 640
+batch: 16
+nbs: 16
+optimizer: SGD
+lr0: 0.01
+lrf: 0.1
+momentum: 0.9
+warmup_epochs: 3
+mosaic: 0.0
+close_mosaic: 0
+freeze: 0
+seed: 42
+deterministic: true
+device: auto
+project: experiments/domain1_pcb
+name: deeppcb_baseline_v1
+notes: >
+  Class order matches DeepPCB/Class.txt and data/processed/pcb/labels:
+  0=open, 1=short, 2=mousebite, 3=spur, 4=copper, 5=pin-hole.
+  Preserves experiments/domain1_pcb/best.pt (IEEE-PCB) as a historical artifact.

@@ -1,0 +1,12 @@
+{
+  "job_id": "IDD-R2",
+  "replay_ratio": 2.0,
+  "neg_fraction": 0.0,
+  "epochs": 10,
+  "batch": 8,
+  "lr0": 0.002,
+  "freeze": 10,
+  "desc": "Balanced replay (2:1)",
+  "n_cases": 24,
+  "device": "mps"
+}
