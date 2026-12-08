@@ -4,11 +4,15 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
+from PIL import Image
 
 from src.agent.adapters import DrivingAdapter, PCBAdapter
 from src.agent.orchestration import build_perception_campaign_graph, make_initial_state
 from src.agent.orchestration_state import AgentCampaignConfig
 from src.storage.hard_case_store import HardCaseStore
+from src.agent.orchestration_comparison import (
+    run_policy_orchestration_comparison,
+)
 
 
 DRIVING_NAMES = {
@@ -530,3 +534,214 @@ def test_only_confirmed_non_review_cases_reach_existing_hard_case_store(tmp_path
     saved = store.list_cases(domain="driving")
     assert len(saved) == 1
     assert saved[0].annotation["metadata"]["human_annotation_approved"] is False
+
+
+def test_all_policies_run_through_shared_campaign_graph(tmp_path: Path):
+    adapters, _, driving_yaml, driving_pt, _, _ = _adapters(tmp_path)
+
+    config = _config(
+        tmp_path,
+        "driving",
+        driving_yaml,
+        driving_pt,
+        campaign_id="three-policy-comparison",
+        transforms=["fog", "rain"],
+        iterations=2,
+    )
+
+    output_path = tmp_path / "policy_comparison.json"
+
+    result = run_policy_orchestration_comparison(
+        config,
+        adapters,
+        output_path=output_path,
+    )
+
+    assert set(result["policy_arms"]) == {
+        "fixed",
+        "random",
+        "adaptive",
+    }
+
+    assert output_path.is_file()
+
+    for policy_name, arm in result["policy_arms"].items():
+        assert arm["status"] == "completed"
+        assert arm["selection_policy"] == policy_name
+        assert arm["campaign_id"] == (
+            f"three-policy-comparison-{policy_name}"
+        )
+
+        assert arm["iterations_completed"] == 2
+        assert len(arm["policy_decisions"]) == 1
+
+        decision = arm["policy_decisions"][0]
+
+        assert decision["policy_name"] == policy_name
+        assert decision["iteration"] == 2
+        assert decision["selected_transformation"] in config.transformations
+
+        assert (
+            arm["final_report"]["selection_policy"] == policy_name
+        )
+
+
+@pytest.mark.parametrize("policy_name", ["fixed", "random", "adaptive"])
+def test_interrupted_campaign_resumes_with_identical_policy_trace(
+    tmp_path: Path,
+    policy_name: str,
+):
+    adapters, _, driving_yaml, driving_pt, _, _ = _adapters(tmp_path)
+
+    
+    driving_images = tmp_path / "driving_data" / "images" / "val"
+    driving_labels = tmp_path / "driving_data" / "labels" / "val"
+
+    for index in (2, 3):
+        image_path = driving_images / f"sample_{index}.png"
+        label_path = driving_labels / f"sample_{index}.txt"
+
+        Image.new("RGB", (64, 64), color=(index * 40, 100, 150)).save(
+            image_path
+        )
+        label_path.write_text(
+            "0 0.5 0.5 0.25 0.25\n",
+            encoding="utf-8",
+        )
+
+    # Reference: uninterrupted execution.
+    reference_config = _config(
+        tmp_path / "reference",
+        "driving",
+        driving_yaml,
+        driving_pt,
+        campaign_id=f"resume-{policy_name}",
+        transforms=["fog", "rain"],
+        iterations=3,
+    ).model_copy(update={"selection_policy": policy_name})
+
+    reference_graph = build_perception_campaign_graph(adapters)
+    reference = reference_graph.invoke(
+        make_initial_state(reference_config)
+    )
+
+    print("REFERENCE ERRORS:", reference.get("errors"))
+    print("REFERENCE STAGE STATUS:", reference.get("stage_status"))
+    print("REFERENCE HISTORY:", reference.get("history"))
+
+    assert reference["status"] == "completed", (
+        f"Reference run failed for {policy_name!r}.\n"
+        f"Errors: {reference.get('errors')}\n"
+        f"Stage status: {reference.get('stage_status')}"
+    )
+
+    # Experiment: execute only until iteration 1 has been persisted.
+    interrupted_config = reference_config.model_copy(
+        update={"output_dir": str(tmp_path / "interrupted" / "artifacts")}
+    )
+
+    interrupted_graph = build_perception_campaign_graph(adapters)
+
+    stream = interrupted_graph.stream(
+        make_initial_state(interrupted_config),
+        stream_mode="updates",
+    )
+
+    stopped_after_first_iteration = False
+    try:
+        for event in stream:
+            if "summarize_iteration" in event:
+                stopped_after_first_iteration = True
+                break
+    finally:
+        # Close the generator at the iteration boundary so no later graph
+        # nodes execute after the simulated interruption.
+        stream.close()
+
+    assert stopped_after_first_iteration
+
+    history_path = (
+        Path(interrupted_config.output_dir)
+        / interrupted_config.campaign_id
+        / "metadata"
+        / "campaign_history.json"
+    )
+
+    persisted = json.loads(history_path.read_text(encoding="utf-8"))
+
+    assert [item["iteration"] for item in persisted["iterations"]] == [1]
+    assert isinstance(persisted["iterations"][0].get("policy_decision"), dict)
+
+    # Resume using the same campaign configuration.
+    resumed = interrupted_graph.invoke(
+        make_initial_state(interrupted_config)
+    )
+
+    assert resumed["status"] == "completed", (
+        f"Resume failed for {policy_name!r}.\n"
+        f"Errors: {resumed.get('errors')}\n"
+        f"Stage status: {resumed.get('stage_status')}\n"
+        f"History: {resumed.get('history')}"
+    )
+    assert len(resumed["history"]) == 3
+
+    # policy_decisions contains PolicyDecision dictionaries directly.
+    reference_trace = [
+        (item["selected_transformation"], item["severity"])
+        for item in reference["policy_decisions"]
+    ]
+
+    resumed_trace = [
+        (item["selected_transformation"], item["severity"])
+        for item in resumed["policy_decisions"]
+    ]
+
+    assert resumed_trace == reference_trace
+
+    assert [
+        item["iteration"] for item in resumed["history"]
+    ] == [1, 2, 3]
+
+
+def test_policy_comparison_keeps_campaign_artifacts_isolated(tmp_path: Path):
+    adapters, _, driving_yaml, driving_pt, _, _ = _adapters(tmp_path)
+
+    config = _config(
+        tmp_path,
+        "driving",
+        driving_yaml,
+        driving_pt,
+        campaign_id="isolation-check",
+        transforms=["fog", "rain"],
+        iterations=2,
+    )
+
+    result = run_policy_orchestration_comparison(config, adapters)
+
+    campaign_ids = {
+        arm["campaign_id"]
+        for arm in result["policy_arms"].values()
+    }
+
+    assert campaign_ids == {
+        "isolation-check-fixed",
+        "isolation-check-random",
+        "isolation-check-adaptive",
+    }
+
+    artifact_dirs = {
+        Path(arm["final_report"]["artifact_dir"]).resolve()
+        for arm in result["policy_arms"].values()
+    }
+
+    assert len(artifact_dirs) == 3
+
+    for arm in result["policy_arms"].values():
+        campaign_dir = Path(arm["final_report"]["artifact_dir"])
+
+        assert (
+            campaign_dir / "metadata" / "campaign_history.json"
+        ).is_file()
+
+        assert (campaign_dir / "final_report.json").is_file()
+
