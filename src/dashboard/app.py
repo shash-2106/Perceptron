@@ -2,6 +2,13 @@
 Perceptron Dashboard: IDD-AW campaign monitoring, stress benchmarking, and interactive perception.
 """
 from pathlib import Path
+import sys
+
+# Ensure repository root is in sys.path before local imports
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from datetime import datetime, timezone
 import html
 import json
@@ -31,8 +38,6 @@ from src.dashboard.workflow_view import (
 # --------------------------------------------------
 # 1. PROJECT PATHS & CONSTANTS
 # --------------------------------------------------
-
-ROOT = Path(__file__).resolve().parents[2]
 API_BASE_URL = os.environ.get("PERCEPTRON_API_URL", "http://127.0.0.1:8765").rstrip("/")
 
 CHECKPOINT = ROOT / "iddaw_yolov8m_baseline" / "weights" / "best.pt"

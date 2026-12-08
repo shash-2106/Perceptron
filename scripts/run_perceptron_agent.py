@@ -8,6 +8,10 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from src.agent.adapters import DrivingAdapter, PCBAdapter
 from src.agent.orchestration import build_perception_campaign_graph, make_initial_state
 from src.agent.orchestration_state import AgentCampaignConfig

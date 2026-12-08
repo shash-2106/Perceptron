@@ -146,7 +146,7 @@ class YoloDomainAdapter(DomainAdapter):
             raise ValueError(f"Dataset configuration has no class names: {dataset_config_path}")
 
         image_paths = [
-            path.resolve()
+            path
             for path in sorted(split_path.rglob("*"))
             if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
         ]
@@ -157,7 +157,7 @@ class YoloDomainAdapter(DomainAdapter):
         for image in image_paths:
             label = self._label_path(image, split_path, label_dir)
             if label.is_file():
-                label_paths[str(image)] = str(label.resolve())
+                label_paths[str(image)] = str(label)
 
         checkpoint = self._resolve_path(
             config.checkpoint_path or self.default_checkpoint
@@ -262,7 +262,7 @@ class YoloDomainAdapter(DomainAdapter):
                 Path(self._label_directory(Path(generator.split_path))),
             )
             if label.is_file():
-                scenario["source_label"] = str(label.resolve())
+                scenario["source_label"] = str(label)
                 scenario["annotation_status"] = "inherited_needs_visual_review"
             else:
                 scenario["annotation_status"] = "unavailable"

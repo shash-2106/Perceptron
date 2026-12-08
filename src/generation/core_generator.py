@@ -266,9 +266,9 @@ class CoreGenerator:
             if not path.is_file() or path.suffix.lower() not in _IMAGE_SUFFIXES:
                 continue
             if cv2.imread(str(path), cv2.IMREAD_COLOR) is None:
-                self._invalid_images.append(path.resolve())
+                self._invalid_images.append(path)
             else:
-                self._valid_images.append(path.resolve())
+                self._valid_images.append(path)
 
     def _config_payload(self) -> dict[str, Any]:
         payload = self.config.model_dump(mode="json")
@@ -314,11 +314,14 @@ class CoreGenerator:
                 source_image = attempt.get("source_image")
                 transformation = attempt.get("transformation")
                 if source_image and transformation:
-                    used.add((str(Path(source_image).resolve()), str(transformation)))
+                    used.add((str(source_image), str(transformation)))
         return used
 
     def _sample_seed(self, source: Path, transformation: str) -> int:
-        relative_source = source.relative_to(self.split_path).as_posix()
+        try:
+            relative_source = source.relative_to(self.split_path).as_posix()
+        except ValueError:
+            relative_source = source.name
         seed_input = f"{self.config.seed}|{relative_source}|{transformation}".encode("utf-8")
         return int.from_bytes(hashlib.blake2b(seed_input, digest_size=4).digest(), "big")
 
