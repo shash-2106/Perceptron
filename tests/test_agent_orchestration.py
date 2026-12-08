@@ -178,6 +178,7 @@ def test_shared_workflow_persists_iteration_history_and_final_report(tmp_path: P
     assert [record["iteration"] for record in result["history"]] == [1, 2]
 
 
+
 def test_driving_campaign_adapts_conditions_between_iterations(tmp_path: Path):
     adapters, _, driving_yaml, driving_pt, _, _ = _adapters(tmp_path)
     config = _config(
@@ -192,23 +193,71 @@ def test_driving_campaign_adapts_conditions_between_iterations(tmp_path: Path):
 
     result = build_perception_campaign_graph(adapters).invoke(make_initial_state(config))
     history = result["history"]
-    first_decision = history[0]["adaptive_decision"]
-    second_decision = history[1]["adaptive_decision"]
+
+    first_decision = history[0]["policy_decision"]
+    second_decision = history[1]["policy_decision"]
 
     assert result["status"] == "completed"
+
     assert {
         scenario["transformation"] for scenario in history[0]["scenarios"]
     } == {"fog", "rain"}
+
+    assert first_decision["policy_name"] == "adaptive"
+    assert second_decision["policy_name"] == "adaptive"
+
     assert first_decision["iteration"] == 2
     assert second_decision["iteration"] == 3
+
     assert {
         scenario["transformation"] for scenario in history[1]["scenarios"]
-    } == set(first_decision["selected_transformations"])
+    } == {first_decision["selected_transformation"]}
+
     assert {
         scenario["transformation"] for scenario in history[2]["scenarios"]
-    } == set(second_decision["selected_transformations"])
-    assert len(result["adaptive_decisions"]) == 2
-    assert result["final_report"]["adaptive_decisions"] == result["adaptive_decisions"]
+    } == {second_decision["selected_transformation"]}
+
+    assert len(result["policy_decisions"]) == 2
+    assert result["final_report"]["policy_decisions"] == result["policy_decisions"]
+
+
+@pytest.mark.parametrize("policy_name", ["fixed", "random", "adaptive"])
+def test_campaign_uses_configured_selection_policy(
+    tmp_path: Path, policy_name: str
+):
+    adapters, _, driving_yaml, driving_pt, _, _ = _adapters(tmp_path)
+
+    config = _config(
+        tmp_path,
+        "driving",
+        driving_yaml,
+        driving_pt,
+        campaign_id=f"policy-{policy_name}",
+        transforms=["fog", "rain"],
+        iterations=2,
+    ).model_copy(update={"selection_policy": policy_name})
+
+    result = build_perception_campaign_graph(adapters).invoke(
+        make_initial_state(config)
+    )
+
+    assert result["status"] == "completed"
+    assert result["final_report"]["selection_policy"] == policy_name
+
+    decisions = result["policy_decisions"]
+    assert len(decisions) == 1
+    assert decisions[0]["policy_name"] == policy_name
+    assert decisions[0]["iteration"] == 2
+
+    selected = decisions[0]["selected_transformation"]
+    assert selected in adapters["driving"].get_available_transformations()
+
+    second_iteration_transforms = {
+        scenario["transformation"]
+        for scenario in result["history"][1]["scenarios"]
+    }
+    assert second_iteration_transforms == {selected}
+
 
 
 def test_one_compiled_graph_runs_both_domains_without_state_leakage(tmp_path: Path):

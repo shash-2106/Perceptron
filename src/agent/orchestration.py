@@ -12,9 +12,11 @@ from typing import Any, Callable, Mapping
 from langgraph.graph import END, START, StateGraph
 
 from src.agent.adapters import DomainAdapter
-from src.agent.adaptive_policy import AdaptiveDecision, aggregate_paired_evidence, decide_next_condition
+from src.agent.adaptive_policy import AdaptiveDecision, aggregate_paired_evidence
 from src.agent.dashboard_contract import append_campaign_event, write_campaign_dashboard_snapshot
 from src.agent.orchestration_state import AgentCampaignConfig, AgentCampaignState
+from src.agent.policy_factory import create_policy
+from src.agent.policy_interface import PolicyContext, PolicyDecision
 from src.evaluation.regression_gate import evaluate_regression
 
 
@@ -157,7 +159,12 @@ def build_perception_campaign_graph(
 
     def _event_payload(stage_name: str, updates: dict[str, Any]) -> dict[str, Any]:
         if stage_name == "adaptive_decision":
-            return {"decision": updates.get("adaptive_decision", {})}
+            return {
+                "decision": updates.get(
+                    "policy_decision",
+                    updates.get("adaptive_decision", {}),
+                )
+            }
         if stage_name == "generate_scenarios":
             scenarios = updates.get("scenarios", [])
             return {
@@ -195,6 +202,9 @@ def build_perception_campaign_graph(
         }.get(stage_name, stage_name)
 
     def _iteration_summary(state: AgentCampaignState) -> dict[str, Any]:
+        policy_decision = state.get("policy_decision")
+        adaptive_decision = state.get("adaptive_decision")
+
         return {
             "iteration": state["iteration"],
             "domain": state["domain"],
@@ -211,9 +221,16 @@ def build_perception_campaign_graph(
             "evaluation": state.get("evaluation_result", {}),
             "adaptive_evidence": aggregate_paired_evidence(state.get("failure_analysis", [])),
             "regression": state.get("regression_result", {}),
+            "policy_decision": (
+                policy_decision
+                if isinstance(policy_decision, dict)
+                and policy_decision.get("iteration") == state["iteration"] + 1
+                else None
+            ),
             "adaptive_decision": (
-                state.get("adaptive_decision")
-                if state.get("adaptive_decision", {}).get("iteration") == state["iteration"] + 1
+                adaptive_decision
+                if isinstance(adaptive_decision, dict)
+                and adaptive_decision.get("iteration") == state["iteration"] + 1
                 else None
             ),
             "stage_status": state.get("stage_status", {}),
@@ -252,7 +269,11 @@ def build_perception_campaign_graph(
                     prior_config = json.loads(config_path.read_text(encoding="utf-8"))
                 except (OSError, json.JSONDecodeError) as exc:
                     raise ValueError(f"Could not read campaign config {config_path}: {exc}") from exc
-                if prior_config != serialized_config:
+                normalized_prior_config = AgentCampaignConfig.model_validate(
+                    prior_config
+                ).model_dump(mode="json")
+
+                if normalized_prior_config != serialized_config:
                     raise ValueError(
                         f"Campaign {config.campaign_id!r} already exists with a different configuration"
                     )
@@ -280,28 +301,64 @@ def build_perception_campaign_graph(
                 for item in history
                 if isinstance(item.get("adaptive_decision"), dict)
             ]
+
+            policy_decisions = [
+                item["policy_decision"]
+                for item in history
+                if isinstance(item.get("policy_decision"), dict)
+            ]
+
             active_transformations = list(config.transformations)
             active_severity = config.severity
+
             if 1 < iteration <= config.max_iterations:
-                prior_decision = next(
+                prior_policy_decision = next(
                     (
-                        item["adaptive_decision"]
+                        item["policy_decision"]
                         for item in reversed(history)
-                        if isinstance(item.get("adaptive_decision"), dict)
-                        and item["adaptive_decision"].get("iteration") == iteration
+                        if isinstance(item.get("policy_decision"), dict)
+                        and item["policy_decision"].get("iteration") == iteration
                     ),
                     None,
                 )
-                if prior_decision:
-                    validated = AdaptiveDecision.model_validate(prior_decision)
-                    active_transformations = list(validated.selected_transformations)
-                    active_severity = validated.severity
+
+                # Prefer the generic policy decision for newly executed iterations.
+                if prior_policy_decision:
+                    validated_policy = PolicyDecision(**prior_policy_decision)
+                    active_transformations = [
+                        validated_policy.selected_transformation
+                    ]
+                    active_severity = validated_policy.severity
+
                 else:
-                    prior_warnings.append({
-                        "stage": "adaptive_decision",
-                        "iteration": iteration,
-                        "reason": "No persisted decision for the next iteration; using configured initial conditions.",
-                    })
+                    # Fall back to the legacy adaptive decision format.
+                    prior_adaptive_decision = next(
+                        (
+                            item["adaptive_decision"]
+                            for item in reversed(history)
+                            if isinstance(item.get("adaptive_decision"), dict)
+                            and item["adaptive_decision"].get("iteration") == iteration
+                        ),
+                        None,
+                    )
+
+                    if prior_adaptive_decision:
+                        validated_adaptive = AdaptiveDecision.model_validate(
+                            prior_adaptive_decision
+                        )
+                        active_transformations = list(
+                            validated_adaptive.selected_transformations
+                        )
+                        active_severity = validated_adaptive.severity
+                    else:
+                        prior_warnings.append({
+                            "stage": "policy_decision",
+                            "iteration": iteration,
+                            "reason": (
+                                "No persisted policy decision for the next iteration; "
+                                "using configured initial conditions."
+                            ),
+                        })
             updates = {
                 "config": serialized_config,
                 "campaign_id": config.campaign_id,
@@ -319,6 +376,8 @@ def build_perception_campaign_graph(
                 "active_transformations": active_transformations,
                 "active_severity": active_severity,
                 "adaptive_decisions": adaptive_decisions,
+                "policy_decisions": policy_decisions,
+                "selection_policy": config.selection_policy,
             }
             append_campaign_event(
                 campaign_dir,
@@ -329,6 +388,7 @@ def build_perception_campaign_graph(
                 payload={
                     "objective": config.objective,
                     "domain": config.domain,
+                    "selection_policy": config.selection_policy,
                     "max_iterations": config.max_iterations,
                     "initial_transformations": config.transformations,
                     "dataset_config": str(config.dataset_config),
@@ -509,36 +569,70 @@ def build_perception_campaign_graph(
 
     def adaptive_decision(state: AgentCampaignState) -> dict[str, Any]:
         config = AgentCampaignConfig.model_validate(state["config"])
-        decision = decide_next_condition(
+
+        policy = create_policy(config.selection_policy)
+
+        context = PolicyContext(
             campaign_id=state["campaign_id"],
-            objective=config.objective,
-            next_iteration=state["iteration"] + 1,
+            iteration=state["iteration"] + 1,
             seed=config.seed,
-            current_severity=state.get("active_severity", config.severity),
-            supported_transformations=list(adapter_for(state).get_available_transformations()),
-            history=state.get("history", []),
+            supported_transformations=tuple(
+                adapter_for(state).get_available_transformations()
+            ),
+            objective=config.objective,
+            current_severity=state.get(
+                "active_severity",
+                config.severity,
+            ),
+            history=tuple(state.get("history", [])),
             current_iteration_record=_iteration_summary(state),
         )
-        return {"adaptive_decision": decision.model_dump(mode="json")}
+
+        decision = policy.select(context)
+        context.validate_decision(decision)
+
+        return {
+            "policy_decision": decision.to_dict(),
+        }
 
     def validate_adaptive_decision(state: AgentCampaignState) -> dict[str, Any]:
-        decision = AdaptiveDecision.model_validate(state["adaptive_decision"])
+        decision = PolicyDecision(**state["policy_decision"])
         config = AgentCampaignConfig.model_validate(state["config"])
+
         supported = set(adapter_for(state).get_available_transformations())
-        if decision.campaign_id != state["campaign_id"]:
-            raise ValueError("Adaptive decision campaign ID does not match the active campaign")
-        if decision.objective != config.objective:
-            raise ValueError("Adaptive decision objective does not match the active campaign")
+
+        if decision.policy_name != config.selection_policy:
+            raise ValueError(
+                "Policy decision does not match the configured selection policy"
+            )
+
         if decision.iteration != state["iteration"] + 1:
-            raise ValueError("Adaptive decision does not target the next campaign iteration")
-        if not set(decision.selected_transformations).issubset(supported):
-            raise ValueError("Adaptive decision selected an unsupported transformation")
-        decisions = [*state.get("adaptive_decisions", []), decision.model_dump(mode="json")]
+            raise ValueError(
+                "Policy decision does not target the next campaign iteration"
+            )
+
+        if decision.seed != config.seed:
+            raise ValueError(
+                "Policy decision seed does not match the campaign seed"
+            )
+
+        if decision.selected_transformation not in supported:
+            raise ValueError(
+                "Policy decision selected an unsupported transformation"
+            )
+
+        decisions = [
+            *state.get("policy_decisions", []),
+            decision.to_dict(),
+        ]
+
         return {
-            "adaptive_decision": decision.model_dump(mode="json"),
-            "active_transformations": list(decision.selected_transformations),
+            "policy_decision": decision.to_dict(),
+            "active_transformations": [
+                decision.selected_transformation
+            ],
             "active_severity": decision.severity,
-            "adaptive_decisions": decisions,
+            "policy_decisions": decisions,
         }
 
     def finalize(state: AgentCampaignState) -> dict[str, Any]:
@@ -572,6 +666,11 @@ def build_perception_campaign_graph(
             "initial_transformations": AgentCampaignConfig.model_validate(
                 state["config"]
             ).transformations,
+            "selection_policy": state.get(
+                "selection_policy",
+                AgentCampaignConfig.model_validate(state["config"]).selection_policy,
+            ),
+            "policy_decisions": state.get("policy_decisions", []),
             "adaptive_decisions": state.get("adaptive_decisions", []),
             "final_regression": state.get("regression_result", {
                 "status": "unavailable",
@@ -714,6 +813,7 @@ def build_perception_campaign_graph(
             "evaluation_result": {},
             "regression_result": {},
             "adaptive_decision": {},
+            "policy_decision": {},
         }
 
     workflow.add_node("next_iteration", guarded("next_iteration", next_iteration))
