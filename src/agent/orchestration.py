@@ -352,7 +352,7 @@ def build_perception_campaign_graph(
                         active_severity = validated_adaptive.severity
                     else:
                         prior_warnings.append({
-                            "stage": "policy_decision",
+                            "stage": "adaptive_decision",
                             "iteration": iteration,
                             "reason": (
                                 "No persisted policy decision for the next iteration; "

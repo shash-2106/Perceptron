@@ -133,6 +133,26 @@ def _read_events(path: Path, campaign_id: str) -> list[CampaignEvent]:
     return events
 
 
+def _adaptive_record(item: dict[str, Any]) -> dict[str, Any] | None:
+    """Return an iteration's adaptive decision in the shape the dashboard displays."""
+    if isinstance(item.get("adaptive_decision"), dict):
+        return item["adaptive_decision"]
+    policy = item.get("policy_decision")
+    if not isinstance(policy, dict) or policy.get("policy_name") != "adaptive":
+        return None
+    detail = policy.get("evidence", {})
+    return {
+        **detail,
+        "iteration": policy["iteration"],
+        "selected_transformations": [policy["selected_transformation"]],
+        "severity": policy["severity"],
+        "reason": policy["reason"],
+        "strategy": policy["strategy"],
+        "seed": policy["seed"],
+        "evidence": detail.get("adaptive_evidence", []),
+    }
+
+
 def load_campaign_dashboard_data(
     output_dir: str | Path,
     campaign_id: str,
@@ -162,9 +182,9 @@ def load_campaign_dashboard_data(
         raise ValueError(f"Final report does not match campaign ID {campaign_id!r}")
 
     adaptive_decisions = [
-        item["adaptive_decision"]
+        decision
         for item in iterations
-        if isinstance(item, dict) and isinstance(item.get("adaptive_decision"), dict)
+        if isinstance(item, dict) and (decision := _adaptive_record(item)) is not None
     ]
     performance_series: dict[str, list[dict[str, Any]]] = {
         metric: [] for metric in ("precision", "recall", "f1", "mAP50", "mAP50_95")
